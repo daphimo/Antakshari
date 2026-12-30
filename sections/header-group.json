@@ -14,16 +14,6 @@
     "announce_bP8rtJ": {
       "type": "announce",
       "blocks": {
-        "announcement_hXiiCr": {
-          "type": "announcement",
-          "settings": {
-            "custom_icon": "",
-            "text": "Start-up by IIT & IIM Alumnus",
-            "link_label": "",
-            "link": "shopify://policies/shipping-policy",
-            "open_new_tab": true
-          }
-        },
         "announcement_NnNfT8": {
           "type": "announcement",
           "settings": {
