@@ -45,6 +45,7 @@
         {% assign title = settings.empty_state_collection.title | default: default_title %}
         {% assign products = collection.products %}
       {% endif %}
+      {% assign products = products | where: 'available', true %}
 
       {% capture children %}
         {% for product in products %}

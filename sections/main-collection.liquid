@@ -97,8 +97,9 @@
       {% endif %}
 
       {% paginate collection.products by products_per_page %}
+        {% assign available_collection_products = collection.products | where: 'available', true %}
         {% capture children %}
-          {% for product in collection.products %}
+          {% for product in available_collection_products %}
             <li
               id="{{ section.id }}-{{ product.id }}"
               class="product-grid__item product-grid__item--{{ forloop.index0 }}"
@@ -119,7 +120,7 @@
         {% render 'product-grid',
           section: section,
           children: children,
-          products: collection.products,
+          products: available_collection_products,
           paginate: paginate,
           enable_infinite_scroll: section.settings.enable_infinite_scroll
         %}

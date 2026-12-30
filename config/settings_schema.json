@@ -150,6 +150,11 @@
         "label": "Upsell product"
       },
       {
+        "type": "collection",
+        "id": "cart_drawer_upsell_collection",
+        "label": "Upsell collection"
+      },
+      {
         "type": "text",
         "id": "cart_drawer_upsell_button_label",
         "default": "+ Add",

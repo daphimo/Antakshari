@@ -19,6 +19,9 @@ import {
   StandardEvents,
 } from '@shopify/events';
 
+const atcDebug = (...details) => console.log('[ATC DEBUG]', ...details);
+const atcDebugError = (...details) => console.error('[ATC DEBUG]', ...details);
+
 /** @typedef {import('./utilities').TextComponent} TextComponent */
 
 /**
@@ -341,10 +344,22 @@ export class CartItemsComponent extends createViewEventElement(Component) {
   #handleCartUpdate = (event) => {
     if (event.target === this) return;
 
+    atcDebug('Cart items component received cart update event', {
+      sectionId: this.sectionId,
+      isDrawer: this.isDrawer,
+      hasPromise: Boolean(event.promise),
+      action: event.action,
+    });
+
     event.promise
       ?.then(async ({ detail }) => {
         const sections = detail?.sections;
         const cartItemsHtml = sections?.[this.sectionId];
+        atcDebug('Cart items update promise resolved', {
+          sectionId: this.sectionId,
+          didError: detail?.didError,
+          matchingSectionHtmlFound: Boolean(cartItemsHtml),
+        });
         // Animate empty → non-empty in the drawer (possible in squeeze mode
         // where the page is interactive alongside the open drawer). This also
         // needs the response stylesheet because it adds the cart summary markup.
@@ -357,6 +372,7 @@ export class CartItemsComponent extends createViewEventElement(Component) {
         };
 
         if (cartItemsHtml) {
+          atcDebug('Updating cart drawer/cart items from response section', { sectionId: this.sectionId });
           const existingKeys = new Set(this.refs.cartItemRows?.map((row) => row.dataset.key) ?? []);
 
           if (wasEmptyCartDrawer) {
@@ -384,7 +400,7 @@ export class CartItemsComponent extends createViewEventElement(Component) {
         }
       })
       .catch((error) => {
-        if (error?.name !== 'AbortError') console.warn('[cart-items] Event promise rejected:', error);
+        if (error?.name !== 'AbortError') atcDebugError('Cart items update event promise rejected', error);
       });
   };
 

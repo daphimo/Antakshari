@@ -1,5 +1,12 @@
 {% liquid
   assign upsell_products = settings.cart_drawer_upsell_product
+  if settings.cart_drawer_upsell_collection != blank
+    if upsell_products == blank
+      assign upsell_products = settings.cart_drawer_upsell_collection.products
+    else
+      assign upsell_products = upsell_products | concat: settings.cart_drawer_upsell_collection.products
+    endif
+  endif
 %}
 
 {% capture upsell_cards %}

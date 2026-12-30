@@ -54,6 +54,9 @@
       {%- unless cart.empty? -%}
         <div class="cart-page__summary">
           {%- content_for 'block', id: 'cart-page-summary', type: '_cart-summary' -%}
+          {% if settings.cart_drawer_upsell_product != blank or settings.cart_drawer_upsell_collection != blank %}
+            {% render 'cart-drawer-upsell' %}
+          {% endif %}
         </div>
       {%- endunless -%}
 
@@ -62,6 +65,28 @@
   </div>
 {% endcapture %}
 {% render 'cart-items-component', children: cart_items_children, section_id: section.id %}
+
+{% unless cart.empty? %}
+  {% if settings.cart_drawer_upsell_product != blank or settings.cart_drawer_upsell_collection != blank %}
+    {{ 'cart-drawer-enhancements.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'cart-drawer-enhancements.js' | asset_url }}" type="module" fetchpriority="low"></script>
+  {% endif %}
+
+  {% assign recovery_number = section.settings.whatsapp_recovery_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' %}
+  {% if recovery_number != blank %}
+    {% capture recovery_message %}Want us to WhatsApp your cart?{% for item in cart.items %} {{ item.product.title }} ({{ item.quantity }}){% endfor %} {{ shop.url }}{{ routes.cart_url }}{% endcapture %}
+    <cart-exit-recovery>
+      <aside class="cart-recovery-prompt" data-cart-recovery hidden aria-labelledby="CartRecoveryTitle-{{ section.id }}">
+        <div class="cart-recovery-prompt__card" role="dialog" aria-modal="false">
+          <button class="cart-recovery-prompt__dismiss" type="button" data-cart-recovery-dismiss aria-label="Dismiss">×</button>
+          <p id="CartRecoveryTitle-{{ section.id }}">Want us to WhatsApp your cart?</p>
+          <a class="button button-secondary" href="https://wa.me/{{ recovery_number }}?text={{ recovery_message | strip | url_encode }}" target="_blank" rel="noopener noreferrer">Continue in WhatsApp</a>
+        </div>
+      </aside>
+    </cart-exit-recovery>
+    <script src="{{ 'cart-exit-recovery.js' | asset_url }}" defer></script>
+  {% endif %}
+{% endunless %}
 
 {% stylesheet %}
   .cart-page {
@@ -96,6 +121,47 @@
 
   .cart-page__summary {
     padding-top: var(--padding-xl);
+  }
+
+  .cart-recovery-prompt {
+    position: fixed;
+    z-index: var(--layer-temporary);
+    inset: auto 16px 16px auto;
+    max-width: min(360px, calc(100vw - 32px));
+  }
+
+  .cart-recovery-prompt[hidden] {
+    display: none;
+  }
+
+  .cart-recovery-prompt__card {
+    position: relative;
+    padding: var(--padding-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--style-border-radius-popover);
+    background: var(--color-background);
+    box-shadow: var(--shadow-popover);
+  }
+
+  .cart-recovery-prompt__card p {
+    margin: 0 28px var(--margin-md) 0;
+    font-family: var(--font-heading--family);
+  }
+
+  .cart-recovery-prompt__dismiss {
+    position: absolute;
+    inset: 8px 8px auto auto;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+
+  .cart-recovery-prompt__card .button {
+    width: 100%;
   }
 
   .cart-page__title + .cart-page__items {
@@ -200,6 +266,12 @@
       "id": "text_color",
       "label": "t:settings.text_color",
       "placeholder": "t:settings.default"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_recovery_number",
+      "label": "WhatsApp cart recovery number",
+      "info": "Use the country code and number without the plus sign. Leave blank to disable the cart recovery prompt."
     },
     {
       "type": "header",

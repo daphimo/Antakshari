@@ -46,7 +46,7 @@
   >
     <div
       class="sticky-add-to-cart__bar color-custom-popover"
-      data-stuck="false"
+      data-stuck="true"
       ref="stickyBar"
       role="region"
       aria-label="{{ 'products.product.sticky_add_to_cart' | t }}"
@@ -234,12 +234,6 @@
   .sticky-add-to-cart__bar[data-stuck='true'] {
     transform: translateX(-50%) translateY(0%);
     opacity: 1;
-  }
-
-  sticky-add-to-cart:not([data-variant-available='true']) .sticky-add-to-cart__bar {
-    opacity: 0;
-    transform: translateX(-50%) translateY(calc(100% + 40px));
-    display: none;
   }
 
   .sticky-add-to-cart__info[data-has-image='false'] {

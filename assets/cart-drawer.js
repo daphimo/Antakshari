@@ -2,6 +2,9 @@ import { Component } from '@theme/component';
 import { StandardEvents } from '@shopify/events';
 import { DrawerOpenEvent } from '@theme/theme-drawer';
 
+const atcDebug = (...details) => console.log('[ATC DEBUG]', ...details);
+const atcDebugError = (...details) => console.error('[ATC DEBUG]', ...details);
+
 /**
  * A custom element that manages cart drawer behavior within a `<theme-drawer>`.
  *
@@ -67,6 +70,14 @@ class CartDrawerComponent extends Component {
    */
   #handleCartLinesUpdate = (event) => {
     const shouldAutoOpen = this.hasAttribute('auto-open') && event.action === 'add' && !this.#themeDrawer?.isOpen;
+    atcDebug('Cart drawer observed CartLinesUpdateEvent', {
+      action: event.action,
+      shouldAutoOpen,
+      drawerComponentFound: Boolean(this),
+      themeDrawerFound: Boolean(this.#themeDrawer),
+      currentlyOpen: Boolean(this.#themeDrawer?.isOpen),
+      eventTarget: event.target,
+    });
 
     // When the event originates inside an open MODAL <dialog> (e.g. quick-add),
     // defer the auto-open until that dialog's native `close` fires so its focus
@@ -79,6 +90,7 @@ class CartDrawerComponent extends Component {
 
     event.promise
       ?.then(async ({ detail }) => {
+        atcDebug('Cart drawer event promise resolved', { didError: detail?.didError, detail });
         const settle = () => requestAnimationFrame(() => this.#updateStickyState());
 
         if (!shouldAutoOpen || detail?.didError) {
@@ -93,7 +105,17 @@ class CartDrawerComponent extends Component {
         });
 
         const openAndSettle = () => {
-          if (!this.#themeDrawer?.isOpen) this.#themeDrawer?.open();
+          atcDebug('Attempting to open cart drawer', {
+            drawerFound: Boolean(this.#themeDrawer),
+            alreadyOpen: Boolean(this.#themeDrawer?.isOpen),
+          });
+          try {
+            if (!this.#themeDrawer?.isOpen) this.#themeDrawer?.open();
+            atcDebug('Cart drawer open method executed', { isOpen: Boolean(this.#themeDrawer?.isOpen) });
+          } catch (error) {
+            atcDebugError('Cart drawer open method threw', error);
+            throw error;
+          }
           settle();
         };
 
@@ -104,7 +126,7 @@ class CartDrawerComponent extends Component {
         }
       })
       .catch((error) => {
-        if (error?.name !== 'AbortError') console.warn('[cart-drawer] Event promise rejected:', error);
+        if (error?.name !== 'AbortError') atcDebugError('Cart drawer event promise rejected', error);
       });
   };
 

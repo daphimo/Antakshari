@@ -14,6 +14,40 @@ const ERROR_BUTTON_REENABLE_DELAY = 1000;
 // Success message display duration for screen readers
 const SUCCESS_MESSAGE_DISPLAY_DURATION = 5000;
 
+const atcDebug = (...details) => console.log('[ATC DEBUG]', ...details);
+const atcDebugError = (...details) => console.error('[ATC DEBUG]', ...details);
+let atcClickTraceInstalled = false;
+
+function installAtcClickTrace() {
+  if (atcClickTraceInstalled) return;
+  atcClickTraceInstalled = true;
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target instanceof Element
+        ? event.target.closest(
+            'sticky-add-to-cart button[ref="addToCartButton"], product-form-component add-to-cart-component button[ref="addToCartButton"]'
+          )
+        : null;
+      if (!target) return;
+
+      const context = target.closest('sticky-add-to-cart') ? 'sticky' : 'main';
+      atcDebug(`${context} click observed at document capture`, {
+        defaultPreventedAtCapture: event.defaultPrevented,
+        target,
+      });
+      queueMicrotask(() => {
+        atcDebug(`${context} click dispatch finished`, {
+          defaultPrevented: event.defaultPrevented,
+          propagationStopped: event.cancelBubble,
+        });
+      });
+    },
+    true
+  );
+  atcDebug('Document capture click trace installed');
+}
+
 /**
  * @typedef {HTMLElement & {
  *   source: Element,
@@ -38,7 +72,12 @@ export class AddToCartComponent extends Component {
   connectedCallback() {
     super.connectedCallback();
 
+    installAtcClickTrace();
     this.addEventListener('pointerenter', this.#preloadImage);
+    atcDebug('Add-to-cart click handler registered', {
+      context: this.closest('product-form-component') && !this.closest('product-card') ? 'main' : 'other',
+      component: this,
+    });
   }
 
   disconnectedCallback() {
@@ -70,25 +109,43 @@ export class AddToCartComponent extends Component {
    */
   handleClick(event) {
     const form = this.closest('form');
-    if (!form?.checkValidity()) return;
+    const context = this.closest('product-form-component') && !this.closest('product-card') ? 'main' : 'other';
+    atcDebug(`${context === 'main' ? 'Main' : 'Other'} button clicked; click handler executed`, {
+      context,
+      defaultPrevented: event.defaultPrevented,
+      insideProductForm: Boolean(this.closest('product-form-component')),
+      insideValidForm: Boolean(form),
+      buttonDisabled: this.refs.addToCartButton.disabled,
+      button: event.currentTarget,
+    });
+    const formIsValid = form?.checkValidity() ?? false;
+    atcDebug('Main product form validity checked', { formFound: Boolean(form), formIsValid });
+    if (!formIsValid) return;
 
     // Check if adding would exceed max before animating
     const productForm = /** @type {ProductFormComponent | null} */ (this.closest('product-form-component'));
+    if (productForm?.dataset.cartRequestInProgress === 'true') return;
     const quantitySelector = productForm?.refs.quantitySelector;
     if (quantitySelector?.canAddToCart) {
       const validation = quantitySelector.canAddToCart();
       // Don't animate if it would exceed max
       if (!validation.canAdd) {
+        atcDebug('Main click blocked by quantity validation', validation);
         return;
       }
     }
     if (this.refs.addToCartButton.dataset.puppet !== 'true') {
-      const animationEnabled = this.dataset.addToCartAnimation === 'true';
-      if (animationEnabled && !event.target.closest('.quick-add-modal')) {
-        this.#animateFlyToCart();
-      }
-      this.animateAddToCart();
+      this.triggerPurchaseAnimation(event.target.closest('button') ?? this.refs.addToCartButton);
     }
+  }
+
+  /** Runs the theme's existing add-button feedback and fly-to-cart animation. */
+  triggerPurchaseAnimation(sourceButton = this.refs.addToCartButton) {
+    const animationEnabled = this.dataset.addToCartAnimation === 'true';
+    if (animationEnabled && !this.closest('.quick-add-modal')) {
+      this.#animateFlyToCart(sourceButton);
+    }
+    this.animateAddToCart();
   }
 
   #preloadImage = () => {
@@ -102,13 +159,22 @@ export class AddToCartComponent extends Component {
   /**
    * Animates the fly to cart animation.
    */
-  #animateFlyToCart() {
+  #animateFlyToCart(sourceButton = this.refs.addToCartButton) {
     const { addToCartButton } = this.refs;
     const cartIcon = document.querySelector('.header-actions__cart-icon');
 
     const image = this.dataset.productVariantMedia;
 
-    if (!cartIcon || !addToCartButton || !image) return;
+    atcDebug('Fly-to-cart handler triggered', {
+      imageFound: Boolean(image),
+      cartIconFound: Boolean(cartIcon),
+      productImage: image,
+    });
+
+    if (!cartIcon || !addToCartButton || !image) {
+      atcDebug('Fly-to-cart not started: required element or image missing');
+      return;
+    }
 
     const flyToCartElement = /** @type {FlyToCart} */ (document.createElement('fly-to-cart'));
 
@@ -119,10 +185,11 @@ export class AddToCartComponent extends Component {
     flyToCartElement.classList.add(flyToCartClass);
     flyToCartElement.style.setProperty('background-image', `url(${image})`);
     flyToCartElement.style.setProperty('--start-opacity', '0');
-    flyToCartElement.source = addToCartButton;
+    flyToCartElement.source = sourceButton;
     flyToCartElement.destination = cartIcon;
 
     document.body.appendChild(flyToCartElement);
+    atcDebug('Fly-to-cart animation element appended', { source: sourceButton, destination: cartIcon });
   }
 
   /**
@@ -212,6 +279,9 @@ class ProductFormComponent extends Component {
   /** @type {boolean} */
   #variantChangeInProgress = false;
 
+  /** @type {boolean} */
+  #addRequestInProgress = false;
+
   /** @type {number} */
   #variantChangeGeneration = 0;
 
@@ -238,6 +308,13 @@ class ProductFormComponent extends Component {
 
     // Listen for cart updates to sync data-cart-quantity
     document.addEventListener(StandardEvents.cartLinesUpdate, this.#onCartUpdate, { signal });
+    atcDebug('Product form located and initialized', {
+      productId: this.dataset.productId,
+      formFound: Boolean(this.querySelector('form')),
+      mainAddToCartComponentFound: Boolean(this.refs.addToCartButtonContainer),
+      mainButtonFoundViaComponentRef: Boolean(this.refs.addToCartButtonContainer?.refs.addToCartButton),
+      selectedVariantId: this.refs.variantId?.value,
+    });
   }
 
   disconnectedCallback() {
@@ -322,15 +399,46 @@ class ProductFormComponent extends Component {
 
   /** @param {Event} event */
   handleSubmit(event) {
-    event.preventDefault();
+    return this.#submitAddToCart(event);
+  }
 
-    if (this.#variantChangeInProgress) {
-      this.#addToCartQueue.push(this.#createQueuedAddToCartItem());
-      this.refs.addToCartButtonContainer?.animateAddToCart?.();
-      return;
+  /** Starts the same product form submission workflow from the sticky button. */
+  handleStickyAddToCart(sourceButton) {
+    atcDebug('Shared product form submission method identified for sticky button', {
+      productId: this.dataset.productId,
+      formFound: Boolean(this.querySelector('form')),
+      sourceButtonFound: Boolean(sourceButton),
+    });
+    return this.#submitAddToCart(undefined, sourceButton);
+  }
+
+  /** @param {Event | undefined} event @param {HTMLButtonElement | undefined} [sourceButton] */
+  #submitAddToCart(event, sourceButton) {
+    event?.preventDefault();
+
+    atcDebug('Product form submission handler executed', {
+      defaultPrevented: event?.defaultPrevented,
+      productId: this.dataset.productId,
+      formFound: Boolean(this.querySelector('form')),
+      source: sourceButton ? 'sticky' : 'main',
+      requestInProgress: this.#addRequestInProgress,
+      variantChangeInProgress: this.#variantChangeInProgress,
+    });
+
+    if (this.#addRequestInProgress) {
+      atcDebug('Form submit ignored because cart request is already in progress');
+      return false;
     }
 
-    this.#processAddToCart(undefined, undefined, event);
+    if (this.#variantChangeInProgress) {
+      if (this.#addToCartQueue.some((item) => item.generation === this.#variantChangeGeneration)) return false;
+      this.#addToCartQueue.push(this.#createQueuedAddToCartItem());
+      if (sourceButton) this.refs.addToCartButtonContainer?.triggerPurchaseAnimation?.(sourceButton);
+      else this.refs.addToCartButtonContainer?.animateAddToCart?.();
+      return true;
+    }
+
+    return this.#processAddToCart(undefined, undefined, event, sourceButton);
   }
 
   /** @returns {number} */
@@ -356,21 +464,27 @@ class ProductFormComponent extends Component {
    * @param {string} [overrideVariantId]
    * @param {number} [overrideQuantity]
    * @param {Event} [event]
+   * @param {HTMLButtonElement} [sourceButton]
    */
-  #processAddToCart(overrideVariantId, overrideQuantity, event) {
+  #processAddToCart(overrideVariantId, overrideQuantity, event, sourceButton) {
+    if (this.#addRequestInProgress) return false;
+
     const { addToCartTextError } = this.refs;
 
     if (this.#timeout) clearTimeout(this.#timeout);
 
-    const allAddToCartContainers = /** @type {NodeListOf<AddToCartComponent>} */ (
-      this.querySelectorAll('add-to-cart-component')
-    );
+    const allAddToCartContainers = this.refs.addToCartButtonContainer
+      ? [this.refs.addToCartButtonContainer]
+      : Array.from(this.querySelectorAll('add-to-cart-component'));
 
     if (!overrideVariantId) {
       const anyButtonDisabled = Array.from(allAddToCartContainers).some(
         (container) => container.refs.addToCartButton?.disabled
       );
-      if (anyButtonDisabled) return;
+      if (anyButtonDisabled) {
+        atcDebug('Cart submission blocked because product form add-to-cart controls are disabled');
+        return false;
+      }
     }
 
     const form = this.querySelector('form');
@@ -413,7 +527,7 @@ class ProductFormComponent extends Component {
           }
         }, ERROR_BUTTON_REENABLE_DELAY);
 
-        return;
+        return false;
       }
     }
 
@@ -441,31 +555,69 @@ class ProductFormComponent extends Component {
 
     const itemCount = Number(formData.get('quantity')) || Number(this.dataset.quantityDefault);
     const deferredEventPromise = CartLinesUpdateEvent.createPromise();
+    const variantId = String(formData.get('id') || '');
+    const picker = this.#getVariantPicker();
+    const variantTitle = picker?.getAllSelectedOptions?.().map((option) => option.value).join(' / ') || '(not resolved)';
+    atcDebug('Submitting product form data', {
+      productId: this.dataset.productId,
+      variantId,
+      variantTitle,
+      variantAvailable: !this.#isAddToCartDisabled(),
+      quantity: itemCount,
+      sellingPlanId: formData.get('selling_plan'),
+      formData: [...formData.entries()],
+    });
 
+    if (sourceButton) {
+      atcDebug('Starting shared purchase animation from sticky button');
+      this.refs.addToCartButtonContainer?.triggerPurchaseAnimation?.(sourceButton);
+    }
+
+    this.#beginAddToCartRequest();
+
+    atcDebug('Dispatching CartLinesUpdateEvent', { productId: this.dataset.productId, variantId, quantity: itemCount });
     this.dispatchEvent(
       new CartLinesUpdateEvent({
         action: 'add',
         context: 'product',
         lines: [
           {
-            merchandiseId: /** @type {string} */ (formData.get('id')),
+            merchandiseId: variantId,
             quantity: itemCount,
           },
         ],
         promise: deferredEventPromise.promise,
       })
     );
+    atcDebug('CartLinesUpdateEvent dispatch completed', { productId: this.dataset.productId, variantId });
 
     const fetchCfg = fetchConfig('javascript', { body: formData });
-
-    fetch(Theme.routes.cart_add_url, {
+    const endpoint = Theme.routes.cart_add_url;
+    const requestOptions = {
       ...fetchCfg,
       headers: {
         ...fetchCfg.headers,
         Accept: 'text/html',
       },
-    })
-      .then((response) => response.json())
+    };
+
+    atcDebug('Sending cart request', { endpoint, method: requestOptions.method, payload: [...formData.entries()] });
+    fetch(endpoint, requestOptions)
+      .then(async (response) => {
+        atcDebug('Cart API response received', {
+          status: response.status,
+          statusText: response.statusText,
+          headers: Object.fromEntries(response.headers.entries()),
+        });
+        const body = await response.json();
+        atcDebug('Cart API response body', body);
+        if (!response.ok || body?.status) {
+          atcDebugError('Cart API returned an error response', { status: response.status, body });
+        } else {
+          atcDebug('Cart API request succeeded');
+        }
+        return body;
+      })
       .then(async (response) => {
         if (response.status) {
           this.dispatchEvent(
@@ -547,6 +699,11 @@ class ProductFormComponent extends Component {
           // Fetch the updated cart to get the actual total quantity for this variant
           const cart = await this.#refreshCart()
             .then((ajaxCart) => {
+              atcDebug('Cart refresh completed after successful add', {
+                itemCount: ajaxCart?.item_count,
+                cartItems: ajaxCart?.items?.length,
+                drawerFound: Boolean(document.querySelector('cart-drawer-component')),
+              });
               deferredEventPromise.resolve({
                 cart: CartLinesUpdateEvent.createCartFromAjaxResponse(ajaxCart),
                 detail: {
@@ -570,7 +727,7 @@ class ProductFormComponent extends Component {
         }
       })
       .catch((error) => {
-        console.error(error);
+        atcDebugError('Cart request or response processing threw', error);
         deferredEventPromise.reject(error);
 
         this.dispatchEvent(
@@ -581,15 +738,18 @@ class ProductFormComponent extends Component {
         );
       })
       .finally(() => {
+        this.#finishAddToCartRequest();
         if (event) {
           cartPerformance.measureFromEvent('add:user-action', event);
         }
       });
+
+    return true;
   }
 
   /** @param {Array<{variantId: string, quantity: number}>} items */
   #processBatchAddToCart(items) {
-    if (items.length === 0) return;
+    if (items.length === 0 || this.#addRequestInProgress) return;
 
     const { addToCartTextError } = this.refs;
 
@@ -605,7 +765,11 @@ class ProductFormComponent extends Component {
 
     const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
     const deferredEventPromise = CartLinesUpdateEvent.createPromise();
+    atcDebug('Submitting queued cart batch', { productId: this.dataset.productId, items, totalQuantity });
 
+    this.#beginAddToCartRequest();
+
+    atcDebug('Dispatching queued CartLinesUpdateEvent', { productId: this.dataset.productId, items });
     this.dispatchEvent(
       new CartLinesUpdateEvent({
         action: 'add',
@@ -617,6 +781,7 @@ class ProductFormComponent extends Component {
         promise: deferredEventPromise.promise,
       })
     );
+    atcDebug('Queued CartLinesUpdateEvent dispatch completed', { productId: this.dataset.productId, items });
 
     const payload = {
       items: items.map((item) => ({
@@ -627,15 +792,32 @@ class ProductFormComponent extends Component {
       sections_url: window.location.pathname,
     };
 
-    fetch(Theme.routes.cart_add_url, {
+    const endpoint = Theme.routes.cart_add_url;
+    const requestOptions = {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
       body: JSON.stringify(payload),
-    })
-      .then((response) => response.json())
+    };
+    atcDebug('Sending cart batch request', { endpoint, method: requestOptions.method, payload });
+    fetch(endpoint, requestOptions)
+      .then(async (response) => {
+        atcDebug('Cart batch API response received', {
+          status: response.status,
+          statusText: response.statusText,
+          headers: Object.fromEntries(response.headers.entries()),
+        });
+        const body = await response.json();
+        atcDebug('Cart batch API response body', body);
+        if (!response.ok || body?.status) {
+          atcDebugError('Cart batch API returned an error response', { status: response.status, body });
+        } else {
+          atcDebug('Cart batch API request succeeded');
+        }
+        return body;
+      })
       .then(async (response) => {
         if (response.status) {
           this.dispatchEvent(
@@ -688,9 +870,9 @@ class ProductFormComponent extends Component {
           addToCartTextError.removeAttribute('aria-live');
         }
 
-        const allAddToCartContainers = /** @type {NodeListOf<AddToCartComponent>} */ (
-          this.querySelectorAll('add-to-cart-component')
-        );
+        const allAddToCartContainers = this.refs.addToCartButtonContainer
+          ? [this.refs.addToCartButtonContainer]
+          : Array.from(this.querySelectorAll('add-to-cart-component'));
         const anyAddToCartButton = allAddToCartContainers[0]?.refs.addToCartButton;
         if (anyAddToCartButton) {
           const addedTextElement = anyAddToCartButton.querySelector('.add-to-cart-text--added');
@@ -700,6 +882,11 @@ class ProductFormComponent extends Component {
         }
 
         const cart = await this.#refreshCart();
+        atcDebug('Cart refresh completed after successful batch add', {
+          itemCount: cart?.item_count,
+          cartItems: cart?.items?.length,
+          drawerFound: Boolean(document.querySelector('cart-drawer-component')),
+        });
         deferredEventPromise.resolve({
           cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
           detail: {
@@ -715,7 +902,7 @@ class ProductFormComponent extends Component {
         this.#updateCartQuantity(cart);
       })
       .catch((error) => {
-        console.error(error);
+        atcDebugError('Cart batch request or response processing threw', error);
         deferredEventPromise.reject(error);
 
         this.dispatchEvent(
@@ -724,7 +911,18 @@ class ProductFormComponent extends Component {
             code: 'SERVICE_UNAVAILABLE',
           })
         );
-      });
+      })
+      .finally(() => this.#finishAddToCartRequest());
+  }
+
+  #beginAddToCartRequest() {
+    this.#addRequestInProgress = true;
+    this.dataset.cartRequestInProgress = 'true';
+  }
+
+  #finishAddToCartRequest() {
+    this.#addRequestInProgress = false;
+    delete this.dataset.cartRequestInProgress;
   }
 
   /**
@@ -1117,8 +1315,11 @@ class ProductFormComponent extends Component {
    * @returns {boolean}
    */
   #isAddToCartDisabled() {
+    const container = this.refs.addToCartButtonContainer;
+    if (container) return Boolean(container.refs.addToCartButton?.disabled);
+
     const containers = /** @type {NodeListOf<AddToCartComponent>} */ (this.querySelectorAll('add-to-cart-component'));
-    return Array.from(containers).some((container) => container.refs.addToCartButton?.disabled);
+    return Array.from(containers).some((item) => item.refs.addToCartButton?.disabled);
   }
 }
 

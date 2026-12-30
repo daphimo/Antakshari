@@ -71,7 +71,10 @@
           >
             {% if tab_collection != blank and tab_collection.products_count > 0 %}
               <ul class="tabbed-collection__grid" role="list">
-                {% for product in tab_collection.products limit: section.settings.products_to_show %}
+                {% assign displayed_products = 0 %}
+                {% for product in tab_collection.products %}
+                  {% if product.available and displayed_products < section.settings.products_to_show %}
+                    {% assign displayed_products = displayed_products | plus: 1 %}
                   {% liquid
                     assign variant = product.selected_or_first_available_variant
                     assign card_image = variant.featured_image | default: product.featured_image
@@ -139,6 +142,7 @@
                       {% endform %}
                     </product-form-component>
                   </li>
+                  {% endif %}
                 {% endfor %}
               </ul>
             {% else %}

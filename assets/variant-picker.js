@@ -191,6 +191,12 @@ export default class VariantPicker extends Component {
       target = targetElement;
     }
 
+    const optionContainer = target.closest('.variant-option');
+    const selectedValueLabel = optionContainer?.querySelector('[data-option-selected-value]');
+    if (selectedValueLabel && (target instanceof HTMLInputElement || target instanceof HTMLSelectElement)) {
+      selectedValueLabel.textContent = target.value;
+    }
+
     if (target instanceof HTMLInputElement) {
       const fieldsetIndex = Number.parseInt(target.dataset.fieldsetIndex || '');
       const inputIndex = Number.parseInt(target.dataset.inputIndex || '');

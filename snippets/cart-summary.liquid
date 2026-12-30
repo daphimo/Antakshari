@@ -284,9 +284,51 @@
       {{ content_for_additional_checkout_buttons }}
     </div>
   {% endif %}
+
+  {% if request.page_type == 'cart' %}
+    <ul class="cart-checkout-trust" aria-label="Checkout information">
+      <li>
+        <span class="cart-checkout-trust__icon" aria-hidden="true">↺</span>
+        <span>Easy Returns</span>
+      </li>
+      <li>
+        <span class="cart-checkout-trust__icon" aria-hidden="true">✓</span>
+        <span>Secure Payments</span>
+      </li>
+    </ul>
+  {% endif %}
 </div>
 
 {% stylesheet %}
+  .cart-checkout-trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap-sm) var(--gap-lg);
+    margin: var(--margin-sm) 0 0;
+    padding: 0;
+    color: var(--color-foreground-subdued);
+    font-size: var(--font-size--xs);
+    list-style: none;
+  }
+
+  .cart-checkout-trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-2xs);
+  }
+
+  .cart-checkout-trust__icon {
+    display: inline-grid;
+    width: 1.2em;
+    height: 1.2em;
+    place-items: center;
+    border: 1px solid currentcolor;
+    border-radius: 50%;
+    font-size: .85em;
+    line-height: 1;
+  }
+
   .cart-actions {
     display: flex;
     flex-direction: column;

@@ -13,12 +13,6 @@ if (!customElements.get('metaobject-accordion')) {
             this.content.style.height = 'auto';
           }
         });
-
-        if (this.isOpen) {
-          document.querySelectorAll('metaobject-accordion').forEach((accordion) => {
-            if (accordion !== this && accordion.isOpen) accordion.close();
-          });
-        }
       }
 
       toggle() {
@@ -26,10 +20,6 @@ if (!customElements.get('metaobject-accordion')) {
           this.close();
           return;
         }
-
-        document.querySelectorAll('metaobject-accordion').forEach((accordion) => {
-          if (accordion !== this && accordion.isOpen) accordion.close();
-        });
 
         this.open();
       }

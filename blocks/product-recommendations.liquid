@@ -96,7 +96,8 @@
         endif
       %}
       {% capture list_items %}
-        {% for product in products limit: block_settings.max_products %}
+        {% assign available_products = products | where: 'available', true %}
+        {% for product in available_products limit: block_settings.max_products %}
           <div class="resource-list__item">
             {% content_for 'block',
               type: '_product-card',
@@ -117,7 +118,7 @@
         assign slide_content = list_items | strip
         assign slides = slide_content | split: '<!--@list/split-->'
 
-        if products != blank and products.size > 0
+        if available_products != blank and available_products.size > 0
           assign has_recommendations = 'true'
         else
           assign has_recommendations = 'false'

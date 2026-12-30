@@ -1,0 +1,87 @@
+<section class="why-we-exist" style="--why-bg: {{ section.settings.background_color }}; --why-text: {{ section.settings.text_color }}; --why-accent: {{ section.settings.accent_color }};">
+  <div class="why-we-exist__motifs" aria-hidden="true">
+    {% for block in section.blocks %}
+      {% assign mobile_x = block.settings.mobile_x | default: block.settings.position_x %}
+      {% assign mobile_y = block.settings.mobile_y | default: block.settings.position_y %}
+      <span class="why-we-exist__motif{% if block.settings.float %} why-we-exist__motif--float{% endif %}" style="--motif-x: {{ block.settings.position_x }}%; --motif-y: {{ block.settings.position_y }}%; --motif-mobile-x: {{ mobile_x }}%; --motif-mobile-y: {{ mobile_y }}%; --motif-size: {{ block.settings.size }}px; --motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --motif-delay: {{ forloop.index0 | times: -0.7 }}s;" {{ block.shopify_attributes }}>
+        {% if block.settings.image != blank %}
+          {{ block.settings.image | image_url: width: 320 | image_tag: loading: 'lazy', alt: '', class: 'why-we-exist__motif-image' }}
+        {% else %}
+          {% case block.settings.motif_type %}
+            {% when 'diya' %}
+              <svg viewBox="0 0 100 100"><path d="M18 58h64c-5 19-18 29-32 29S23 77 18 58Z"/><path d="M50 12c-14 16-12 27 0 34 12-7 14-18 0-34Z"/><path d="M28 51c7-8 13-8 22 0 9-8 15-8 22 0"/></svg>
+            {% when 'lotus' %}
+              <svg viewBox="0 0 100 100"><path d="M50 12c-13 18-13 31 0 42 13-11 13-24 0-42ZM18 40c-1 21 8 33 25 36 4-17-3-29-25-36Zm64 0c1 21-8 33-25 36-4-17 3-29 25-36ZM25 78c16-8 34-8 50 0-8 10-17 14-25 14s-17-4-25-14Z"/></svg>
+            {% when 'mandala' %}
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="32"/><path d="M50 5c8 12 8 22 0 30C42 27 42 17 50 5Zm0 90c8-12 8-22 0-30-8 8-8 18 0 30ZM5 50c12-8 22-8 30 0-8 8-18 8-30 0Zm90 0c-12-8-22-8-30 0 8 8 18 8 30 0ZM18 18c15 2 22 9 22 20-11 0-18-7-22-20Zm64 64c-15-2-22-9-22-20 11 0 18 7 22 20ZM82 18c-15 2-22 9-22 20 11 0 18-7 22-20ZM18 82c15-2 22-9 22-20-11 0-18 7-22 20Z"/></svg>
+            {% else %}
+              <svg viewBox="0 0 100 100"><path d="M14 14h72v72H14zM14 50h72M50 14v72M24 24l52 52m0-52L24 76"/><circle cx="50" cy="50" r="15"/></svg>
+          {% endcase %}
+        {% endif %}
+      </span>
+    {% endfor %}
+  </div>
+  <div class="why-we-exist__inner">
+    {% if section.settings.eyebrow != blank %}<p class="why-we-exist__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <ul class="why-we-exist__needs">
+      <li>What should I wear for this festival?</li>
+      <li>I want to feel comfortable all day.</li>
+      <li>I want something culturally meaningful.</li>
+      <li>How can I imbibe pride in our heritage into our children?</li>
+      <li>I want to create memories with my family.</li>
+    </ul>
+    <p class="why-we-exist__story">Antakshari was created to help modern Indian families wear their roots through comfortable celebration wear inspired by India's regional crafts, so every festival becomes a moment of connection, belonging, and family pride.</p>
+    {% assign story_url = section.settings.story_url | default: pages['about'].url %}
+    {% if story_url != blank %}<a class="button button-secondary" href="{{ story_url }}">{{ section.settings.story_label | escape }}</a>{% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .why-we-exist { position: relative; isolation: isolate; overflow: hidden; padding: clamp(56px, 8vw, 112px) 20px; background: var(--why-bg, var(--color-background)); color: var(--why-text, var(--color-foreground)); }
+  .why-we-exist__inner { position: relative; z-index: 1; width: min(100%, 880px); margin-inline: auto; text-align: center; }
+  .why-we-exist__eyebrow { margin: 0 0 12px; color: var(--why-accent, var(--color-accent)); font-size: var(--font-size--xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .why-we-exist h2 { margin: 0 0 30px; font-family: var(--font-heading--family); font-size: clamp(2rem, 5vw, 3.5rem); }
+  .why-we-exist__needs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 auto 30px; padding: 0; list-style: none; text-align: left; }
+  .why-we-exist__needs li { padding: 14px 16px; border: 1px solid rgb(var(--color-foreground-rgb) / .12); border-radius: var(--style-border-radius-cards); background: rgb(var(--color-background-rgb) / .72); }
+  .why-we-exist__needs li:last-child { grid-column: 1 / -1; }
+  .why-we-exist__story { max-width: 760px; margin: 0 auto 24px; font-family: var(--font-heading--family); font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.55; }
+  .why-we-exist__motifs { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+  .why-we-exist__motif { position: absolute; left: var(--motif-x); top: var(--motif-y); width: var(--motif-size); height: var(--motif-size); opacity: var(--motif-opacity); color: var(--why-accent, var(--color-accent)); transform: translate(-50%, -50%); }
+  .why-we-exist__motif svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .why-we-exist__motif-image { width: 100%; height: 100%; object-fit: contain; }
+  .why-we-exist__motif--float { animation: why-we-exist-float 7s ease-in-out var(--motif-delay) infinite alternate; }
+  @keyframes why-we-exist-float { to { translate: 0 -12px; rotate: 5deg; } }
+  @media (max-width: 749px) { .why-we-exist__needs { grid-template-columns: 1fr; gap: 8px; } .why-we-exist__needs li:last-child { grid-column: auto; } .why-we-exist__motif { left: var(--motif-mobile-x); top: var(--motif-mobile-y); } }
+  @media (prefers-reduced-motion: reduce) { .why-we-exist__motif--float { animation: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Why We Exist",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Rooted in the moments that bring us together" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why We Exist" },
+    { "type": "url", "id": "story_url", "label": "Our Story page" },
+    { "type": "text", "id": "story_label", "label": "Story link label", "default": "Our Story" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#F7F1E3" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#3d1f15" },
+    { "type": "color", "id": "accent_color", "label": "Motif accent", "default": "#C56B3E" }
+  ],
+  "blocks": [
+    { "type": "motif", "name": "Festive motif", "settings": [
+      { "type": "select", "id": "motif_type", "label": "Motif type", "options": [ { "value": "diya", "label": "Diya" }, { "value": "lotus", "label": "Lotus" }, { "value": "mandala", "label": "Mandala" }, { "value": "textile", "label": "Textile pattern" } ], "default": "mandala" },
+      { "type": "image_picker", "id": "image", "label": "Custom image (optional)" },
+      { "type": "range", "id": "opacity", "label": "Opacity", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 20 },
+      { "type": "range", "id": "position_x", "label": "Desktop horizontal position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 8 },
+      { "type": "range", "id": "position_y", "label": "Desktop vertical position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 20 },
+      { "type": "range", "id": "mobile_x", "label": "Mobile horizontal position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 12 },
+      { "type": "range", "id": "mobile_y", "label": "Mobile vertical position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 10 },
+      { "type": "range", "id": "size", "label": "Size", "min": 24, "max": 180, "step": 4, "unit": "px", "default": 80 },
+      { "type": "checkbox", "id": "float", "label": "Subtle floating animation", "default": true }
+    ] }
+  ],
+  "max_blocks": 8,
+  "presets": [ { "name": "Why We Exist", "category": "Text", "blocks": [ { "type": "motif", "settings": { "motif_type": "mandala", "position_x": 8, "position_y": 20, "mobile_x": 10, "mobile_y": 10, "size": 80, "opacity": 25 } }, { "type": "motif", "settings": { "motif_type": "diya", "position_x": 90, "position_y": 22, "mobile_x": 90, "mobile_y": 15, "size": 72, "opacity": 20 } }, { "type": "motif", "settings": { "motif_type": "lotus", "position_x": 12, "position_y": 82, "mobile_x": 8, "mobile_y": 90, "size": 72, "opacity": 20 } }, { "type": "motif", "settings": { "motif_type": "textile", "position_x": 88, "position_y": 80, "mobile_x": 92, "mobile_y": 90, "size": 88, "opacity": 15 } } ] } ]
+}
+{% endschema %}

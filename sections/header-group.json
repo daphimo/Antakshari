@@ -14,13 +14,23 @@
     "announce_bP8rtJ": {
       "type": "announce",
       "blocks": {
+        "announcement_hXiiCr": {
+          "type": "announcement",
+          "settings": {
+            "custom_icon": "",
+            "text": "Start-up by IIT & IIM Alumnus",
+            "link_label": "",
+            "link": "shopify://policies/shipping-policy",
+            "open_new_tab": true
+          }
+        },
         "announcement_NnNfT8": {
           "type": "announcement",
           "settings": {
             "custom_icon": "",
-            "text": "🪔 Festive Collections Live",
+            "text": "1000+ satisfied families",
             "link_label": "",
-            "link": "shopify://collections/onam",
+            "link": "shopify://collections/festivals",
             "open_new_tab": false
           }
         },
@@ -28,7 +38,7 @@
           "type": "announcement",
           "settings": {
             "custom_icon": "",
-            "text": "Free shipping Pan-India",
+            "text": "Free Shipping pan-India for purchase above INR 1000",
             "link_label": "",
             "link": "",
             "open_new_tab": false
@@ -36,6 +46,7 @@
         }
       },
       "block_order": [
+        "announcement_hXiiCr",
         "announcement_NnNfT8",
         "announcement_JC3jYE"
       ],

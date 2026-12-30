@@ -49,6 +49,7 @@
           {% for _id in order_ids %}
             {% assign int_id = _id | times: 1 %}
             {% assign product = products | find: 'id', int_id %}
+            {% if product.available %}
             <li
               class="predictive-search-results__card predictive-search-results__card--product"
               ref="recentlyViewedItems[]"
@@ -62,9 +63,11 @@
                 product_view_context: 'search'
               %}
             </li>
+            {% endif %}
           {% endfor %}
         {% else %}
           {% for product in products limit: limit %}
+            {% if product.available %}
             <li
               class="predictive-search-results__card predictive-search-results__card--product"
               ref="recentlyViewedItems[]"
@@ -78,6 +81,7 @@
                 product_view_context: 'search'
               %}
             </li>
+            {% endif %}
           {% endfor %}
         {% endif %}
       </ul>
@@ -93,6 +97,7 @@
         assign limit = limit | default: 8
       %}
       {% for product in products limit: limit %}
+        {% if product.available %}
         <li
           class="predictive-search-results__card predictive-search-results__card--product"
           ref="resultsItems[]"
@@ -106,6 +111,7 @@
             product_view_context: 'search'
           %}
         </li>
+        {% endif %}
       {% endfor %}
     </ul>
   {% endif %}

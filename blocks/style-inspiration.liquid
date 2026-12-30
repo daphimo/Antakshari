@@ -39,7 +39,7 @@
             </div>
           {% endif %}
           {% if design_artisan_story.value != blank %}
-            <div><dt>Design / Artisan Story</dt><dd>{{ design_artisan_story.value | escape | newline_to_br }}</dd></div>
+            <div><dt>Design / Artisan Story</dt><dd class="rte">{{ design_artisan_story | metafield_tag }}</dd></div>
           {% endif %}
         </dl>
       </div>

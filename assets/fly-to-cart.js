@@ -1,6 +1,9 @@
 import { yieldToMainThread } from '@theme/utilities';
 import { Component } from '@theme/component';
 
+const atcDebug = (...details) => console.log('[ATC DEBUG]', ...details);
+const atcDebugError = (...details) => console.error('[ATC DEBUG]', ...details);
+
 /**
  * FlyToCart custom element for animating product images to cart
  * This component creates a visual effect of a product "flying" to the cart when added
@@ -17,6 +20,10 @@ class FlyToCart extends Component {
 
   connectedCallback() {
     super.connectedCallback();
+    atcDebug('Fly-to-cart custom element connected', {
+      sourceFound: Boolean(this.source),
+      destinationFound: Boolean(this.destination),
+    });
     const intersectionObserver = new IntersectionObserver((entries) => {
       /** @type {DOMRectReadOnly | null} */
       let sourceRect = null;
@@ -32,7 +39,16 @@ class FlyToCart extends Component {
       });
 
       if (sourceRect && destinationRect) {
-        this.#animate(sourceRect, destinationRect);
+        atcDebug('Fly-to-cart animation starting', { sourceRect, destinationRect });
+        this.#animate(sourceRect, destinationRect).catch((error) => {
+          atcDebugError('Fly-to-cart animation failed', error);
+          throw error;
+        });
+      } else {
+        atcDebugError('Fly-to-cart animation could not start; source or destination rect missing', {
+          sourceFound: Boolean(sourceRect),
+          destinationFound: Boolean(destinationRect),
+        });
       }
 
       intersectionObserver.disconnect();
@@ -71,6 +87,7 @@ class FlyToCart extends Component {
     await yieldToMainThread();
 
     await Promise.allSettled(this.getAnimations().map((a) => a.finished));
+    atcDebug('Fly-to-cart animation completed');
     this.remove();
   };
 }

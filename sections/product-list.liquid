@@ -32,7 +32,8 @@
   {% capture list_items %}
     {% if section.settings.collection != blank and shop.products_count != 0 %}
       {% paginate section.settings.collection.products by max_items %}
-        {% for product in section.settings.collection.products limit: max_items %}
+        {% assign available_products = section.settings.collection.products | where: 'available', true %}
+        {% for product in available_products limit: max_items %}
         <div
           class="resource-list__item"
         >

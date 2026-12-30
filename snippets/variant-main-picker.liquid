@@ -81,11 +81,8 @@
             class="variant-option"
             data-testid="variant-option-single"
           >
-            {{- bundle_option_label | default: product_option.name | escape -}}
-            <span
-              class="variant-option__swatch-value"
-              data-testid="variant-option-single-value"
-            >
+            {{- bundle_option_label | default: product_option.name | escape -}}:
+            <span class="variant-option__selected-value variant-option__swatch-value" data-testid="variant-option-single-value" data-option-selected-value>
               {{- product_option.selected_value -}}
             </span>
           </div>
@@ -97,10 +94,8 @@
             {{ option_id_attribute }}
           >
             <legend>
-              {{ bundle_option_label | default: product_option.name | escape -}}
-              {%- if variant_style == 'swatch' -%}
-                <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
-              {%- endif %}
+              {{ bundle_option_label | default: product_option.name | escape -}}:
+              <span class="variant-option__selected-value variant-option__swatch-value" data-option-selected-value>{{ product_option.selected_value }}</span>
             </legend>
             {%- for product_option_value in product_option.values -%}
               {% if product_option_value.size > longest_value and option_id_attribute %}
@@ -194,7 +189,8 @@
 
           <div class="variant-option variant-option--dropdowns">
             <label for="Option-{{ block.id }}-{{ forloop.index0 }}">
-              {{- bundle_option_label | default: product_option.name | escape -}}
+              {{- bundle_option_label | default: product_option.name | escape -}}:
+              <span class="variant-option__selected-value variant-option__swatch-value" data-option-selected-value>{{ product_option.selected_value }}</span>
             </label>
             <div
               class="variant-option__select-wrapper"

@@ -9,6 +9,21 @@
  */
 {
   "sections": {
+    "why_we_exist": {
+      "type": "why-we-exist",
+      "blocks": {
+        "motif_mandala": { "type": "motif", "settings": { "motif_type": "mandala", "position_x": 8, "position_y": 20, "mobile_x": 10, "mobile_y": 10, "size": 80, "opacity": 25, "float": true } },
+        "motif_diya": { "type": "motif", "settings": { "motif_type": "diya", "position_x": 92, "position_y": 22, "mobile_x": 90, "mobile_y": 14, "size": 72, "opacity": 20, "float": true } },
+        "motif_lotus": { "type": "motif", "settings": { "motif_type": "lotus", "position_x": 12, "position_y": 82, "mobile_x": 8, "mobile_y": 90, "size": 72, "opacity": 20, "float": true } },
+        "motif_textile": { "type": "motif", "settings": { "motif_type": "textile", "position_x": 88, "position_y": 80, "mobile_x": 92, "mobile_y": 90, "size": 88, "opacity": 15, "float": true } }
+      },
+      "block_order": ["motif_mandala", "motif_diya", "motif_lotus", "motif_textile"],
+      "settings": { "story_url": "shopify://pages/about", "story_label": "Our Story" }
+    },
+    "shop_bestsellers": {
+      "type": "shop-bestsellers",
+      "settings": { "heading": "Shop Bestsellers", "subtitle": "Customer-favorite festive styles, made for meaningful celebrations.", "product_count": 8, "columns": 4, "mobile_columns": "2", "image_ratio": "4 / 5", "show_collection_link": true, "sale_badge": "Special price", "empty_message": "Choose a collection in this section’s settings to feature bestsellers.", "background_color": "#F7F1E3" }
+    },
     "hero_slider_horizon_tgC4cE": {
       "type": "hero-slider-horizon",
       "blocks": {
@@ -677,6 +692,36 @@
     "festival_calendar_tEEzee": {
       "type": "festival-calendar",
       "blocks": {
+        "festival_FgYRcr": {
+          "type": "festival",
+          "settings": {
+            "image": "shopify://shop_images/Wedding_Image.png",
+            "release_date": "2026-11-14",
+            "enable_sale": true,
+            "festival_name": "Wedding Collection",
+            "link": "shopify://collections/wedding"
+          }
+        },
+        "festival_g3NNq8": {
+          "type": "festival",
+          "settings": {
+            "image": "shopify://shop_images/Diwali_Glow__Diyas_Rangoli_and_Fireworks.png",
+            "release_date": "NOV 08",
+            "enable_sale": true,
+            "festival_name": "Diwali",
+            "link": "shopify://collections/diwali"
+          }
+        },
+        "festival_kRJqi8": {
+          "type": "festival",
+          "settings": {
+            "image": "shopify://shop_images/Diwali_Moonlit_Puja_Thali.png",
+            "release_date": "OCT 29",
+            "enable_sale": true,
+            "festival_name": "Karwa Chauth",
+            "link": "shopify://collections/karwa-chauth-edit"
+          }
+        },
         "festival_dQzKwc": {
           "type": "festival",
           "settings": {
@@ -749,6 +794,9 @@
         }
       },
       "block_order": [
+        "festival_FgYRcr",
+        "festival_g3NNq8",
+        "festival_kRJqi8",
         "festival_dQzKwc",
         "festival_zg9rFk",
         "festival_epBYLM",
@@ -1050,278 +1098,6 @@
         "padding_bottom": 76
       }
     },
-    "product_list_ExE9XX": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "group_iWNkip": {
-              "type": "group",
-              "name": "t:names.group",
-              "settings": {
-                "responsive": "both",
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "text_zCG7zB": {
-                  "type": "text",
-                  "name": "t:names.text",
-                  "settings": {
-                    "text": "<p>From our Family's wardrobe</p>",
-                    "width": "fit-content",
-                    "max_width": "none",
-                    "alignment": "left",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1.125rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "{{ settings.color_palette.color15 }}",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "text_XCmrhC": {
-                  "type": "text",
-                  "name": "t:names.heading",
-                  "settings": {
-                    "text": "<p>Most Loved for Celebrations</p>",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "#6b1f2a",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "text_zCG7zB",
-                "text_XCmrhC"
-              ]
-            },
-            "product_list_button_aU9G4A": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "group_iWNkip",
-            "product_list_button_aU9G4A"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "background_color": "#ffffff",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 16,
-            "padding-block-start": 10,
-            "padding-block-end": 10,
-            "padding-inline-start": 10,
-            "padding-inline-end": 10
-          },
-          "blocks": {
-            "product_card_gallery_XpRWRw": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "portrait",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 14,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_dApJKe": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_yTmppf": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_XpRWRw",
-            "product_title_dApJKe",
-            "price_yTmppf"
-          ]
-        }
-      },
-      "name": "t:names.products_carousel",
-      "settings": {
-        "collection": "best-sellers",
-        "layout_type": "carousel",
-        "carousel_on_mobile": false,
-        "max_products": 6,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      }
-    },
     "slider_collection_Yhd6Uf": {
       "type": "slider-collection",
       "blocks": {
@@ -1336,7 +1112,7 @@
         "collection_card_3MbWTw": {
           "type": "collection_card",
           "settings": {
-            "collection": "lehengas",
+            "collection": "sarees",
             "title": "",
             "link": ""
           }
@@ -1480,7 +1256,7 @@
       "settings": {
         "accessibility_label": "",
         "eyebrow": "",
-        "heading": "Trusted by 200+ families",
+        "heading": "Trusted by 1000+ families",
         "background": "{{ settings.color_palette.background }}",
         "card_background": "#fcfaf5",
         "heading_color": "#6b1f2a",
@@ -1731,10 +1507,11 @@
   },
   "order": [
     "hero_slider_horizon_tgC4cE",
+    "why_we_exist",
+    "shop_bestsellers",
     "festival_calendar_tEEzee",
     "section_AkXQkb",
     "premium_collection_list_P8eXQr",
-    "product_list_ExE9XX",
     "slider_collection_Yhd6Uf",
     "trust_badges_home",
     "regional_MJ3Kwa",

@@ -61,6 +61,7 @@
 
 .metaobject-accordion__content {
   overflow: hidden;
+  overflow-anchor: none;
   transition: height 300ms ease;
 }
 

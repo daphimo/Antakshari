@@ -164,6 +164,13 @@
 
   /* Desktop styles */
   @media screen and (min-width: 750px) {
+    /* The gallery is sticky on desktop only when product details are configured as sticky. */
+    .product-information__grid:not(:has(.product-details.sticky-content--desktop))
+      .product-information__media
+      > .sticky-content {
+      position: static;
+    }
+
     .product-information__grid {
       grid-column: 2;
     }
