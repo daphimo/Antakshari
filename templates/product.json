@@ -693,12 +693,13 @@
               "name": "Icon With Text",
               "settings": {
                 "text": "<p>Easy Returns</p>",
+                "custom_icon": "shopify://shop_images/truck-svgrepo-com.svg",
                 "icon": "return",
                 "icon_size": 24,
                 "icon_color": "",
                 "text_size": 14,
                 "text_color": "",
-                "padding_top": 10,
+                "padding_top": 25,
                 "padding_bottom": 10
               },
               "blocks": {}
@@ -708,6 +709,7 @@
               "name": "Icon With Text",
               "settings": {
                 "text": "<p>Secure Payments</p>",
+                "custom_icon": "shopify://shop_images/payment-card-svgrepo-com.svg",
                 "icon": "return",
                 "icon_size": 24,
                 "icon_color": "",
