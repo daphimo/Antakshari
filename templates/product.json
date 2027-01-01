@@ -692,12 +692,28 @@
               "type": "icon-with-text",
               "name": "Icon With Text",
               "settings": {
-                "text": "<p>Text content goes here</p>",
-                "icon": "none",
+                "text": "<p>Easy Returns</p>",
+                "icon": "return",
                 "icon_size": 24,
                 "icon_color": "",
                 "text_size": 14,
                 "text_color": "",
+                "padding_top": 10,
+                "padding_bottom": 10
+              },
+              "blocks": {}
+            },
+            "icon_with_text_ECm7xr": {
+              "type": "icon-with-text",
+              "name": "Icon With Text",
+              "settings": {
+                "text": "<p>Secure Payments</p>",
+                "icon": "return",
+                "icon_size": 24,
+                "icon_color": "",
+                "text_size": 14,
+                "text_color": "",
+                "padding_top": 10,
                 "padding_bottom": 10
               },
               "blocks": {}
@@ -721,7 +737,8 @@
             "care_profile_xTATRR",
             "claims_certifications_m8NwrU",
             "complete_the_look_C8wgRt",
-            "icon_with_text_mDULRC"
+            "icon_with_text_mDULRC",
+            "icon_with_text_ECm7xr"
           ]
         }
       },
