@@ -687,6 +687,20 @@
                 "border_color": "#dfd0bf"
               },
               "blocks": {}
+            },
+            "icon_with_text_mDULRC": {
+              "type": "icon-with-text",
+              "name": "Icon With Text",
+              "settings": {
+                "text": "<p>Text content goes here</p>",
+                "icon": "none",
+                "icon_size": 24,
+                "icon_color": "",
+                "text_size": 14,
+                "text_color": "",
+                "padding_bottom": 10
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -706,7 +720,8 @@
             "design_craftsmanship_C93b9e",
             "care_profile_xTATRR",
             "claims_certifications_m8NwrU",
-            "complete_the_look_C8wgRt"
+            "complete_the_look_C8wgRt",
+            "icon_with_text_mDULRC"
           ]
         }
       },
@@ -920,9 +935,9 @@
                       "static": true,
                       "settings": {
                         "style_class": "button-custom",
-                        "custom_button_background": "#6B1F2A",
-                        "custom_button_text": "#FFFFFF",
-                        "custom_button_border": "#6B1F2A"
+                        "custom_button_background": "#6b1f2a",
+                        "custom_button_text": "#ffffff",
+                        "custom_button_border": "#6b1f2a"
                       },
                       "blocks": {}
                     },
