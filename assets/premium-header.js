@@ -119,6 +119,9 @@ class PremiumHeader {
           this.closeAllMenus();
         } else {
           this.closeDrawer();
+          this.navItems.forEach((item) => {
+            if (item.classList.contains('is-open')) this.positionGrandchildMenu(item);
+          });
         }
       },
       { signal: this.signal }
@@ -247,14 +250,29 @@ class PremiumHeader {
     });
 
     item.classList.add('is-open');
+    this.positionGrandchildMenu(item);
     item.querySelector('[data-nav-trigger]')?.setAttribute('aria-expanded', 'true');
     this.root.classList.add('is-menu-open');
     this.overlay?.setAttribute('aria-hidden', 'false');
   }
 
+  positionGrandchildMenu(item) {
+    if (!item.classList.contains('premium-header__menu-item--grandchildren')) return;
+
+    item.classList.remove('is-right-aligned');
+    const panel = item.querySelector('.premium-header__dropdown--grandchildren');
+    if (!panel) return;
+
+    const panelBounds = panel.getBoundingClientRect();
+    if (panelBounds.right > window.innerWidth - 12) {
+      item.classList.add('is-right-aligned');
+    }
+  }
+
   closeMenu(item, updateRoot = true) {
     window.clearTimeout(this.hoverTimers.get(item));
     item.classList.remove('is-open');
+    item.classList.remove('is-right-aligned');
     item.querySelector('[data-nav-trigger]')?.setAttribute('aria-expanded', 'false');
 
     if (updateRoot && !this.root.querySelector('[data-nav-item].is-open')) {

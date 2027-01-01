@@ -59,9 +59,11 @@
                   </summary>
 
                   <div class="premium-drawer__panel">
+                    {% unless link.url contains '#' %}
                     <a href="{{ link.url }}" class="premium-drawer__parent-link">
-                      View all {{ link.title }} <span aria-hidden="true">→</span>
+                      View all {{ link.title }} <svg class="premium-menu-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-6-6 6 6-6 6" /></svg>
                     </a>
+                    {% endunless %}
 
                     {% if promotion_mega_block != blank %}
                       {% render 'premium-mega-menu-promotions',
@@ -85,7 +87,7 @@
                               <details class="premium-drawer__nested-details">
                                 <summary>
                                   <span>{{ childlink.title }}</span>
-                                  <span aria-hidden="true">+</span>
+                                  <svg class="premium-drawer__nested-toggle-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1v10M1 6h10"></path></svg>
                                 </summary>
                                 <ul role="list">
                                   <li><a href="{{ childlink.url }}">View all {{ childlink.title }}</a></li>

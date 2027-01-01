@@ -54,7 +54,7 @@
 
     {% if block.settings.show_view_all %}
       <a href="{{ menu_link.url }}" class="premium-drawer__view-all">
-        View all {{ menu_link.title }} <span aria-hidden="true">→</span>
+        View all {{ menu_link.title }} <svg class="premium-menu-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-6-6 6 6-6 6" /></svg>
       </a>
     {% endif %}
   </div>
@@ -78,7 +78,7 @@
 
         {% if block.settings.show_view_all %}
           <a href="{{ menu_link.url }}" class="premium-mega-menu__view-all">
-            View all <span aria-hidden="true">→</span>
+            View all <svg class="premium-menu-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-6-6 6 6-6 6" /></svg>
           </a>
         {% endif %}
       </div>
@@ -99,7 +99,7 @@
                 {% else %}
                   {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
                 {% endif %}
-                <span class="premium-mega-menu__collection-arrow" aria-hidden="true">↗</span>
+                <span class="premium-mega-menu__collection-arrow" aria-hidden="true"><svg class="premium-menu-arrow-icon premium-menu-arrow-icon--diagonal" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
               </div>
               <span class="premium-mega-menu__collection-title">{{ collection.title }}</span>
             </a>

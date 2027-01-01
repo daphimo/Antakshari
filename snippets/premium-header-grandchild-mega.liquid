@@ -1,0 +1,51 @@
+{% comment %}
+  Compact desktop mega menu for navigation items with third-level links.
+
+  Parameters:
+  - menu_link
+  - panel_id
+{% endcomment %}
+
+<div id="{{ panel_id }}" class="premium-header__dropdown premium-header__dropdown--grandchildren" data-nav-panel>
+  <div class="premium-header__dropdown-content premium-header__grandchild-content">
+   {% unless menu_link.url contains '#' %}
+    <a href="{{ menu_link.url }}" class="premium-header__dropdown-view-all">
+      <span>View all {{ menu_link.title }}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    {% endunless %}
+
+    <div class="premium-header__grandchild-columns">
+      {% for childlink in menu_link.links %}
+        {% if childlink.links != blank %}
+          <div class="premium-header__grandchild-column premium-header__grandchild-column--priority">
+            <a href="{{ childlink.url }}" class="premium-header__grandchild-title">{{ childlink.title }}</a>
+            <ul role="list">
+              {% for grandchildlink in childlink.links %}
+                <li><a href="{{ grandchildlink.url }}">{{ grandchildlink.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      {% assign has_normal_links = false %}
+      {% for childlink in menu_link.links %}
+        {% if childlink.links == blank %}
+          {% assign has_normal_links = true %}
+        {% endif %}
+      {% endfor %}
+      {% if has_normal_links %}
+        <div class="premium-header__grandchild-column premium-header__grandchild-column--normal">
+          <ul role="list">
+            {% for childlink in menu_link.links %}
+              {% if childlink.links == blank %}
+                <li><a href="{{ childlink.url }}">{{ childlink.title }}</a></li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

@@ -56,7 +56,7 @@
 .gift-card__code,
 .gift-card__text-wrapper h1,
 .gift-card__price h2 {
-  font-family: var(--font-paragraph--family);
+
   font-style: var(--font-paragraph--style);
   font-weight: var(--font-paragraph--weight);
   text-align: center;

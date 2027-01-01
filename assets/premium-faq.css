@@ -5,7 +5,7 @@
 .premium-faq--stacked .premium-faq__intro { position: static; max-width: 760px; margin: 0 auto 50px; text-align: center; }
 .premium-faq__intro--center { text-align: center; }
 .premium-faq__eyebrow { margin: 0 0 12px; color: var(--pf-accent); font-size: 11px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
-.premium-faq__heading { margin: 0; font-family: var(--font-heading--family); font-size: clamp(30px, 4vw, var(--pf-heading-size)); font-weight: var(--font-heading--weight); letter-spacing: -.035em; line-height: 1.05; }
+.premium-faq__heading { margin: 0; font-size: clamp(30px, 4vw, var(--pf-heading-size)); font-weight: var(--font-heading--weight); letter-spacing: -.035em; line-height: 1.05; }
 .premium-faq__description { max-width: 480px; margin-top: 20px; color: var(--pf-muted); font-size: 15px; line-height: 1.75; }
 .premium-faq__intro--center .premium-faq__description, .premium-faq--stacked .premium-faq__description { margin-inline: auto; }
 .premium-faq__description > * { margin: 0; }
@@ -19,7 +19,7 @@
 .premium-faq__category:first-child { margin-top: 0; }
 .premium-faq__category--center { text-align: center; }
 .premium-faq__category-eyebrow { display: block; margin-bottom: 6px; color: var(--pf-accent); font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-.premium-faq__category-heading { margin: 0; font-family: var(--font-heading--family); font-size: clamp(22px, 2vw, 29px); font-weight: 600; line-height: 1.15; }
+.premium-faq__category-heading { margin: 0; font-size: clamp(22px, 2vw, 29px); font-weight: 600; line-height: 1.15; }
 .premium-faq__category-text { max-width: 600px; margin-top: 8px; color: var(--pf-muted); font-size: 13px; line-height: 1.65; }
 .premium-faq__category--center .premium-faq__category-text { margin-inline: auto; }
 .premium-faq__category-text > * { margin: 0; }

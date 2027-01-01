@@ -26,7 +26,7 @@
               <details class="premium-drawer__nested-details">
                 <summary>
                   <span>{{ childlink.title }}</span>
-                  <span aria-hidden="true">+</span>
+                  <svg class="premium-drawer__nested-toggle-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1v10M1 6h10"></path></svg>
                 </summary>
                 <ul role="list">
                   <li><a href="{{ childlink.url }}">View all {{ childlink.title }}</a></li>
@@ -91,7 +91,7 @@
           <div class="premium-mega-menu__description rte">{{ block.settings.description }}</div>
         {% endif %}
         <a href="{{ menu_link.url }}" class="premium-mega-menu__view-all">
-          View all <span aria-hidden="true">→</span>
+          View all <svg class="premium-menu-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-6-6 6 6-6 6" /></svg>
         </a>
       </div>
 

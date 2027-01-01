@@ -37,13 +37,13 @@
       {
         "type": "text",
         "id": "cart_assurance_shipping_text",
-        "default": "Fast Shipping",
+        "default": "Easy Returns",
         "label": "Shipping assurance"
       },
       {
         "type": "text",
         "id": "cart_assurance_payment_text",
-        "default": "Risk Free Buying",
+        "default": "Secure Payments",
         "label": "Payment assurance"
       },
       {

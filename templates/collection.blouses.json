@@ -9,108 +9,147 @@
  */
 {
   "sections": {
-    "collection_banner": {
-      "type": "collection-banner",
+    "festive_split_hero_D63mHn": {
+      "type": "festive-split-hero",
       "blocks": {
-        "collection_GnX3W3": {
-          "type": "collection",
-          "disabled": true,
+        "slide_DMP6e8": {
+          "type": "slide",
           "settings": {
-            "color_ni": "#000000",
-            "color_oi": "#ffffff",
-            "preset": "h3"
+            "image": "shopify://shop_images/20261230_Hero_Section_Festive_Indian_Family_Celebration.png",
+            "alt_text": "Wear Your Roots. Celebrate Together."
           }
         },
-        "text_tXJxiy": {
-          "type": "text",
+        "slide_kKwRLe": {
+          "type": "slide",
           "settings": {
-            "title": "Celebrate Festivals.",
-            "color_ni": "#000000",
-            "color_oi": "#ffffff",
-            "preset": "h2"
+            "image": "shopify://shop_images/20261230_Hero_Section_Festive_Indian_Family_Celebration.png",
+            "alt_text": "Wear Your Roots. Celebrate Together."
           }
         },
-        "text_dyDewM": {
-          "type": "text",
+        "slide_9cGbzC": {
+          "type": "slide",
           "settings": {
-            "title": "Create Memories.",
-            "color_ni": "#000000",
-            "color_oi": "#ffffff",
-            "preset": "h2"
+            "image": "shopify://shop_images/20261230_Hero_Section_Festive_Indian_Family_Celebration.png",
+            "alt_text": "Wear Your Roots. Celebrate Together."
           }
         },
-        "text_9zHbJC": {
-          "type": "text",
+        "intro_DiHmhD": {
+          "type": "intro",
           "settings": {
-            "title": "<em>Carry Culture Forward</em>",
-            "color_ni": "#f99a03",
-            "color_oi": "#f99a03",
-            "preset": "h2"
+            "text": "Festive wear for the whole family",
+            "alignment": "center",
+            "text_color": "#f7f1e3",
+            "font_size": 15,
+            "mobile_font_size": 13,
+            "label_background": "#6b1f2a",
+            "label_shape": "pill",
+            "show_motif": false,
+            "motif": "diamond"
           }
         },
-        "text_with_image_8jgX4q": {
-          "type": "text_with_image",
+        "heading_Cbb66c": {
+          "type": "heading",
           "settings": {
-            "text": "Curated For the Entire Family",
-            "icon": "check",
-            "icon_color": "#d88a00",
-            "text_color": "#ffffff",
-            "icon_size": 18,
-            "text_size": 14,
-            "padding": 16,
-            "gap": 6
+            "text": "Wear Your Roots. Celebrate Together.",
+            "heading_level": "h1",
+            "alignment": "center",
+            "text_color": "#000000",
+            "font_size": 40,
+            "mobile_font_size": 38,
+            "line_height": 105
           }
         },
-        "text_with_image_JknX4d": {
-          "type": "text_with_image",
+        "subheading_LJJVjB": {
+          "type": "subheading",
           "settings": {
-            "text": "Comfortable All-day Festive Wear",
-            "icon": "check",
-            "icon_color": "#d88a00",
-            "text_color": "#ffffff",
-            "icon_size": 18,
-            "text_size": 14,
-            "padding": 0,
-            "gap": 6
+            "text": "Every festival deserves to become a family memory.",
+            "alignment": "center",
+            "text_color": "#000000",
+            "font_size": 26,
+            "mobile_font_size": 20
           }
         },
-        "text_with_image_yD4YPr": {
-          "type": "text_with_image",
+        "divider_pQjPHL": {
+          "type": "divider",
           "settings": {
-            "text": "Inspired By India's Regional Crafts",
-            "icon": "check",
-            "icon_color": "#d88a00",
-            "text_color": "#ffffff",
-            "icon_size": 18,
-            "text_size": 14,
-            "padding": 0,
-            "gap": 6
+            "enabled": true,
+            "motif_image": "shopify://shop_images/lotus-svgrepo-com_f748792c-09b5-4add-a5ed-ec8a1dcfaa84.svg",
+            "motif": "lotus",
+            "motif_color": "#6b1f2a",
+            "line_color": "#6b1f2a",
+            "width": 80,
+            "motif_size": 36,
+            "alignment": "center",
+            "spacing": 16
+          }
+        },
+        "description_ng4pXF": {
+          "type": "description",
+          "settings": {
+            "text": "<p>Comfortable celebration wear for women, men and children, inspired by India's beautiful regional crafts and traditions.</p>",
+            "alignment": "center",
+            "text_color": "#000000",
+            "font_size": 17,
+            "mobile_font_size": 15,
+            "line_height": 145
+          }
+        },
+        "button_wQ4bWP": {
+          "type": "button",
+          "settings": {
+            "padding_bottom": 10,
+            "alignment": "left",
+            "button_1_enabled": true,
+            "button_1_label": "Shop Bestsellers",
+            "button_1_url": "shopify://collections/best-sellers",
+            "button_1_style": "primary",
+            "button_1_background_color": "#6b1f2a",
+            "button_1_text_color": "#f7f1e3",
+            "button_1_border_color": "#6b1f2a",
+            "button_1_hover_background_color": "#5a1a24",
+            "button_1_hover_text_color": "#f7f1e3",
+            "button_1_font_size": 16,
+            "button_1_show_arrow": true,
+            "button_1_icon_position": "right",
+            "button_2_enabled": true,
+            "button_2_label": "Explore Collections",
+            "button_2_url": "shopify://collections",
+            "button_2_style": "secondary",
+            "button_2_background_color": "#6b1f2a",
+            "button_2_text_color": "#6b1f2a",
+            "button_2_border_color": "#6b1f2a",
+            "button_2_hover_background_color": "#f7f1e3",
+            "button_2_hover_text_color": "#6b1f2a",
+            "button_2_font_size": 16,
+            "button_2_show_arrow": false,
+            "button_2_icon_position": "right"
           }
         }
       },
       "block_order": [
-        "collection_GnX3W3",
-        "text_tXJxiy",
-        "text_dyDewM",
-        "text_9zHbJC",
-        "text_with_image_8jgX4q",
-        "text_with_image_JknX4d",
-        "text_with_image_yD4YPr"
+        "slide_DMP6e8",
+        "slide_kKwRLe",
+        "slide_9cGbzC",
+        "intro_DiHmhD",
+        "heading_Cbb66c",
+        "subheading_LJJVjB",
+        "divider_pQjPHL",
+        "description_ng4pXF",
+        "button_wQ4bWP"
       ],
+      "name": "Festive split hero",
       "settings": {
-        "desktop_banner_image": "shopify://shop_images/ChatGPT_Image_Jul_26_2026_01_11_03_AM.png",
-        "mobile_banner_image": "shopify://shop_images/hero-family-updated_1.png",
-        "enable_overlay": true,
-        "overlay_color": "#2a1f1a",
-        "color_ni": "#000000",
-        "color_oi": "#ffffff",
-        "overlay_opacity": 60,
-        "content_alignment": "left",
-        "title_color": "#fcfaf5",
-        "breadcrumb_color": "#fcfaf5",
-        "max_width": 1600,
-        "horizontal_padding": 32,
-        "vertical_spacing": 56
+        "content_position": "right",
+        "panel_color": "#f7f1e3",
+        "bottom_padding": 0,
+        "image_height": 720,
+        "content_alignment": "center",
+        "autoplay": true,
+        "autoplay_interval": 6,
+        "show_pagination": false,
+        "image_overlay": 0,
+        "show_section_motif": false,
+        "slider_label": "Festive collection images"
       }
     },
     "product_list_4ggTCU": {
@@ -1651,7 +1690,7 @@
     }
   },
   "order": [
-    "collection_banner",
+    "festive_split_hero_D63mHn",
     "product_list_4ggTCU",
     "product_list_gyLHgN",
     "product_list_4bR3Ar",

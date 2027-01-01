@@ -12,10 +12,12 @@
   data-nav-panel
 >
   <div class="premium-header__dropdown-content">
+    {% unless menu_link.url contains '#' %}
     <a href="{{ menu_link.url }}" class="premium-header__dropdown-view-all">
       <span>View all {{ menu_link.title }}</span>
       <span aria-hidden="true">→</span>
     </a>
+    {% endunless %}
 
     <ul class="premium-header__dropdown-list" role="list">
       {% for childlink in menu_link.links %}

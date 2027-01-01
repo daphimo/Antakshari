@@ -1,0 +1,202 @@
+{% liquid
+  assign icon_color = block.settings.icon_color
+  assign text_color = block.settings.text_color
+  if icon_color == blank or icon_color == 'rgba(0,0,0,0)'
+    assign icon_color = 'currentColor'
+  endif
+  if text_color == blank or text_color == 'rgba(0,0,0,0)'
+    assign text_color = 'currentColor'
+  endif
+%}
+
+<div
+  class="icon-with-text"
+  style="--iwt-icon-size: {{ block.settings.icon_size }}px; --iwt-icon-color: {{ icon_color }}; --iwt-text-size: {{ block.settings.text_size }}px; --iwt-text-color: {{ text_color }}; padding-bottom: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.custom_icon != blank %}
+    <span class="icon-with-text__icon icon-with-text__icon--image" aria-hidden="true">
+      {{ block.settings.custom_icon
+        | image_url: width: 160
+        | image_tag: class: 'icon-with-text__image', alt: '', loading: 'lazy'
+      }}
+    </span>
+  {% elsif block.settings.icon != 'none' %}
+    <span class="icon-with-text__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        {% case block.settings.icon %}
+          {% when 'check' %}
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
+          {% when 'shield' %}
+            <path d="M12 3 19 6v5c0 5-3.2 8-7 10-3.8-2-7-5-7-10V6l7-3Z" />
+            <path d="m9 12 2 2 4-4" />
+          {% when 'truck' %}
+            <path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z" />
+            <circle cx="7.5" cy="18" r="1.5" />
+            <circle cx="17.5" cy="18" r="1.5" />
+          {% when 'leaf' %}
+            <path d="M20 4C11 4 5 7 5 13a6 6 0 0 0 6 6c6 0 9-6 9-15Z" />
+            <path d="M4 21c3-5 7-8 12-11" />
+          {% when 'star' %}
+            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+          {% when 'heart' %}
+            <path d="M20.8 8.8c0 4.2-8.8 10-8.8 10s-8.8-5.8-8.8-10A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z" />
+          {% when 'gift' %}
+            <path d="M3 10h18v11H3zM2 6h20v4H2zM12 6v15" />
+            <path d="M12 6H8.5a2.5 2.5 0 1 1 2.5-2.5V6Zm0 0h3.5a2.5 2.5 0 1 0-2.5-2.5V6Z" />
+          {% when 'return' %}
+            <path d="M9 7 5 11l4 4" />
+            <path d="M5 11h9a5 5 0 0 1 0 10h-2" />
+            <path d="M5 11a7 7 0 0 1 7-7h5" />
+          {% when 'clock' %}
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+          {% when 'information' %}
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-8h.01" />
+        {% endcase %}
+      </svg>
+    </span>
+  {% endif %}
+
+  {% if block.settings.text != blank %}
+    <div class="icon-with-text__content rte">{{ block.settings.text }}</div>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .icon-with-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--iwt-text-color);
+    font-size: var(--iwt-text-size);
+  }
+
+  .icon-with-text__icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--iwt-icon-size);
+    height: var(--iwt-icon-size);
+    color: var(--iwt-icon-color);
+  }
+
+  .icon-with-text__icon svg,
+  .icon-with-text__image {
+    display: block;
+    width: var(--iwt-icon-size);
+    height: var(--iwt-icon-size);
+    object-fit: contain;
+  }
+
+  .icon-with-text__icon svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icon-with-text__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--iwt-text-color);
+    font-size: var(--iwt-text-size);
+    overflow-wrap: anywhere;
+  }
+
+  .icon-with-text__content > :first-child {
+    margin-block-start: 0;
+  }
+
+  .icon-with-text__content > :last-child {
+    margin-block-end: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Icon with text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Text content goes here</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon",
+      "label": "Custom icon",
+      "info": "Optional. When selected, this image replaces the built-in icon."
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Built-in icon",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "check", "label": "Check" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "leaf", "label": "Leaf" },
+        { "value": "star", "label": "Star" },
+        { "value": "heart", "label": "Heart" },
+        { "value": "gift", "label": "Gift" },
+        { "value": "return", "label": "Return" },
+        { "value": "clock", "label": "Clock" },
+        { "value": "information", "label": "Information" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 12,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 10
+    }
+  ]
+}
+{% endschema %}

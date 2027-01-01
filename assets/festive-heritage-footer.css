@@ -7,7 +7,7 @@
   overflow: hidden;
   color: var(--fhf-text);
   background: var(--fhf-background);
-  font-family: var(--fhf-body-font);
+
   font-size: var(--fhf-body-size);
   font-style: var(--fhf-body-style);
   font-weight: var(--fhf-body-weight);
@@ -93,7 +93,7 @@
 
 .fhf-marquee__text {
   padding-inline: 34px;
-  font-family: var(--fhf-heading-font);
+
   font-size: var(--fhf-marquee-size);
   font-style: var(--fhf-heading-style);
   font-weight: var(--fhf-heading-weight);
@@ -179,7 +179,7 @@
   max-width: 900px;
   margin: 0;
   color: var(--fhf-text);
-  font-family: var(--fhf-heading-font);
+
   font-size: var(--fhf-heading-size);
   font-style: var(--fhf-heading-style);
   font-weight: var(--fhf-heading-weight);
@@ -377,7 +377,7 @@
 
 .fhf-logo__text {
   color: var(--fhf-text);
-  font-family: var(--fhf-heading-font);
+
   font-size: 26px;
   font-style: var(--fhf-heading-style);
   font-weight: var(--fhf-heading-weight);
@@ -440,7 +440,7 @@
 .fhf-menu__heading {
   margin: 0 0 26px;
   color: var(--fhf-accent);
-  font-family: var(--fhf-heading-font);
+
   font-size: var(--fhf-menu-heading-size);
   font-style: var(--fhf-heading-style);
   font-weight: var(--fhf-heading-weight);

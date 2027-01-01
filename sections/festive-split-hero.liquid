@@ -44,6 +44,7 @@
                 <li
                   class="festive-split-hero__slide splide__slide"
                   data-block-id="{{ block.id }}"
+                  style="padding-bottom: {{ block.settings.padding_bottom }}px;"
                   {{ block.shopify_attributes }}
                 >
                   {{
@@ -91,7 +92,7 @@
             %}
             <div
               class="festive-split-hero__intro festive-split-hero__intro--{{ block.settings.label_shape }}"
-              style="--fsh-text-color: {{ intro_color }}; --fsh-label-background: {{ intro_background }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px;"
+              style="padding-bottom: {{ block.settings.padding_bottom }}px; --fsh-text-color: {{ intro_color }}; --fsh-label-background: {{ intro_background }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px;"
               {{ block.shopify_attributes }}
             >
               {% if block.settings.show_motif -%}
@@ -108,18 +109,10 @@
           {% when 'heading' %}
             {% liquid
               assign heading_color = block.settings.text_color
-              assign heading_font = 'var(--font-heading--family)'
-              if block.settings.font_role == 'body'
-                assign heading_font = 'var(--font-body--family)'
-              elsif block.settings.font_role == 'subheading'
-                assign heading_font = 'var(--font-subheading--family)'
-              elsif block.settings.font_role == 'accent'
-                assign heading_font = 'var(--font-accent--family)'
-              endif
             %}
             <{{ block.settings.heading_level }}
               class="festive-split-hero__heading"
-              style="--fsh-text-color: {{ heading_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fsh-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fsh-font-family: {{ heading_font }};"
+              style="padding-bottom: {{ block.settings.padding_bottom }}px; --fsh-text-color: {{ heading_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fsh-line-height: {{ block.settings.line_height | divided_by: 100.0 }};"
               {{ block.shopify_attributes }}
             >
               {{- block.settings.text -}}
@@ -131,7 +124,7 @@
             %}
             <div
               class="festive-split-hero__subheading"
-              style="--fsh-text-color: {{ subheading_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px;"
+              style="padding-bottom: {{ block.settings.padding_bottom }}px; --fsh-text-color: {{ subheading_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px;"
               {{ block.shopify_attributes }}
             >
               {{ block.settings.text }}
@@ -143,7 +136,7 @@
             %}
             <div
               class="festive-split-hero__description"
-              style="--fsh-text-color: {{ description_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fsh-line-height: {{ block.settings.line_height | divided_by: 100.0 }};"
+              style="padding-bottom: {{ block.settings.padding_bottom }}px; --fsh-text-color: {{ description_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fsh-line-height: {{ block.settings.line_height | divided_by: 100.0 }};"
               {{ block.shopify_attributes }}
             >
               {{ block.settings.text }}
@@ -151,50 +144,80 @@
 
           {% when 'button' %}
             {% liquid
-              assign button_bg = block.settings.background_color
-              assign button_text = block.settings.text_color
-              assign button_border = block.settings.border_color
-              if block.settings.style == 'outline'
-                assign button_bg = 'transparent'
+              assign button_1_bg = block.settings.button_1_background_color
+              assign button_1_text = block.settings.button_1_text_color
+              assign button_1_border = block.settings.button_1_border_color
+              assign button_1_class = 'filled'
+              if block.settings.button_1_style == 'secondary'
+                assign button_1_bg = 'transparent'
+                assign button_1_class = 'outline'
+              endif
+              assign button_2_bg = block.settings.button_2_background_color
+              assign button_2_text = block.settings.button_2_text_color
+              assign button_2_border = block.settings.button_2_border_color
+              assign button_2_class = 'filled'
+              if block.settings.button_2_style == 'secondary'
+                assign button_2_bg = 'transparent'
+                assign button_2_class = 'outline'
+              endif
+              assign button_alignment = 'center'
+              if block.settings.alignment == 'left'
+                assign button_alignment = 'flex-start'
+              elsif block.settings.alignment == 'right'
+                assign button_alignment = 'flex-end'
               endif
             %}
-            {% if block.settings.label != blank %}
-              {% liquid
-                assign button_alignment = 'center'
-                if block.settings.alignment == 'left'
-                  assign button_alignment = 'flex-start'
-                elsif block.settings.alignment == 'right'
-                  assign button_alignment = 'flex-end'
-                endif
-              %}
-              <div class="festive-split-hero__button-wrap" style="--fsh-button-align: {{ button_alignment }};">
-                {% if block.settings.url != blank -%}
-                  <a
-                    class="festive-split-hero__button festive-split-hero__button--{{ block.settings.style }}"
-                    href="{{ block.settings.url }}"
-                    style="--fsh-button-bg: {{ button_bg }}; --fsh-button-text: {{ button_text }}; --fsh-button-border: {{ button_border }}; --fsh-button-font-size: {{ block.settings.font_size }}px;"
-                    {{ block.shopify_attributes }}
-                  >
-                {% else -%}
-                  <span
-                    class="festive-split-hero__button festive-split-hero__button--{{ block.settings.style }}"
-                    aria-disabled="true"
-                    style="--fsh-button-bg: {{ button_bg }}; --fsh-button-text: {{ button_text }}; --fsh-button-border: {{ button_border }}; --fsh-button-font-size: {{ block.settings.font_size }}px;"
-                    {{ block.shopify_attributes }}
-                  >
-                {%- endif %}
-                {{ block.settings.label }}
-                {% if block.settings.show_arrow %}
-                  <svg
-                    class="festive-split-hero__button-arrow festive-split-hero__button-arrow--{{ block.settings.icon_position }}"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+            {% if block.settings.button_1_enabled or block.settings.button_2_enabled %}
+              <div
+                class="festive-split-hero__button-wrap"
+                style="padding-bottom: {{ block.settings.padding_bottom }}px; --fsh-button-align: {{ button_alignment }};"
+                {{ block.shopify_attributes }}
+              >
+                {% if block.settings.button_1_enabled and block.settings.button_1_label != blank %}
+                  {% if block.settings.button_1_url != blank %}
+                    <a
+                      class="festive-split-hero__button festive-split-hero__button--{{ button_1_class }}"
+                      href="{{ block.settings.button_1_url }}"
+                      style="--fsh-button-bg: {{ button_1_bg }}; --fsh-button-text: {{ button_1_text }}; --fsh-button-border: {{ button_1_border }}; --fsh-button-hover-bg: {{ block.settings.button_1_hover_background_color }}; --fsh-button-hover-text: {{ block.settings.button_1_hover_text_color }}; --fsh-button-font-size: {{ block.settings.button_1_font_size }}px;"
+                    >
+                  {% else %}
+                    <span
+                      class="festive-split-hero__button festive-split-hero__button--{{ button_1_class }}"
+                      aria-disabled="true"
+                      style="--fsh-button-bg: {{ button_1_bg }}; --fsh-button-text: {{ button_1_text }}; --fsh-button-border: {{ button_1_border }}; --fsh-button-hover-bg: {{ block.settings.button_1_hover_background_color }}; --fsh-button-hover-text: {{ block.settings.button_1_hover_text_color }}; --fsh-button-font-size: {{ block.settings.button_1_font_size }}px;"
+                    >
+                  {% endif %}
+                    {{ block.settings.button_1_label }}
+                    {% if block.settings.button_1_show_arrow %}
+                      <svg class="festive-split-hero__button-arrow festive-split-hero__button-arrow--{{ block.settings.button_1_icon_position }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    {% endif %}
+                  {% if block.settings.button_1_url != blank %}</a>{% else %}</span>{% endif %}
                 {% endif %}
-                {% if block.settings.url != blank %}</a>{% else %}</span>{% endif %}
+
+                {% if block.settings.button_2_enabled and block.settings.button_2_label != blank %}
+                  {% if block.settings.button_2_url != blank %}
+                    <a
+                      class="festive-split-hero__button festive-split-hero__button--{{ button_2_class }}"
+                      href="{{ block.settings.button_2_url }}"
+                      style="--fsh-button-bg: {{ button_2_bg }}; --fsh-button-text: {{ button_2_text }}; --fsh-button-border: {{ button_2_border }}; --fsh-button-hover-bg: {{ block.settings.button_2_hover_background_color }}; --fsh-button-hover-text: {{ block.settings.button_2_hover_text_color }}; --fsh-button-font-size: {{ block.settings.button_2_font_size }}px;"
+                    >
+                  {% else %}
+                    <span
+                      class="festive-split-hero__button festive-split-hero__button--{{ button_2_class }}"
+                      aria-disabled="true"
+                      style="--fsh-button-bg: {{ button_2_bg }}; --fsh-button-text: {{ button_2_text }}; --fsh-button-border: {{ button_2_border }}; --fsh-button-hover-bg: {{ block.settings.button_2_hover_background_color }}; --fsh-button-hover-text: {{ block.settings.button_2_hover_text_color }}; --fsh-button-font-size: {{ block.settings.button_2_font_size }}px;"
+                    >
+                  {% endif %}
+                    {{ block.settings.button_2_label }}
+                    {% if block.settings.button_2_show_arrow %}
+                      <svg class="festive-split-hero__button-arrow festive-split-hero__button-arrow--{{ block.settings.button_2_icon_position }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    {% endif %}
+                  {% if block.settings.button_2_url != blank %}</a>{% else %}</span>{% endif %}
+                {% endif %}
               </div>
             {% endif %}
 
@@ -202,7 +225,7 @@
             {% if block.settings.enabled %}
               <div
                 class="festive-split-hero__divider festive-split-hero__divider--{{ block.settings.alignment }}"
-                style="--fsh-divider-width: {{ block.settings.width }}%; --fsh-motif-size: {{ block.settings.motif_size }}px; --fsh-line-color: {{ block.settings.line_color }}; --fsh-motif-color: {{ block.settings.motif_color }}; --fsh-divider-space: {{ block.settings.spacing }}px;"
+                style="padding-bottom: {{ block.settings.padding_bottom }}px; --fsh-divider-width: {{ block.settings.width }}%; --fsh-motif-size: {{ block.settings.motif_size }}px; --fsh-line-color: {{ block.settings.line_color }}; --fsh-motif-color: {{ block.settings.motif_color }}; --fsh-divider-space: {{ block.settings.spacing }}px;"
                 {{ block.shopify_attributes }}
               >
                 <span class="festive-split-hero__divider-line"></span>
@@ -214,7 +237,7 @@
           {% when 'floating_motif' %}
             <div
               class="festive-split-hero__floating-motif{% if block.settings.animate %} festive-split-hero__floating-motif--animate{% endif %}"
-              style="--fsh-motif-color: {{ block.settings.color }}; --fsh-motif-width: {{ block.settings.width }}px; --fsh-motif-top: {{ block.settings.top }}%; --fsh-motif-side: {{ block.settings.side }}%; --fsh-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fsh-motif-rotation: {{ block.settings.rotation }}deg;"
+              style="padding-bottom: {{ block.settings.padding_bottom }}px; --fsh-motif-color: {{ block.settings.color }}; --fsh-motif-width: {{ block.settings.width }}px; --fsh-motif-top: {{ block.settings.top }}%; --fsh-motif-side: {{ block.settings.side }}%; --fsh-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fsh-motif-rotation: {{ block.settings.rotation }}deg;"
               aria-hidden="true"
               {{ block.shopify_attributes }}
             >
@@ -347,6 +370,16 @@
       "name": "Image slide",
       "settings": [
         {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
+        {
           "type": "image_picker",
           "id": "image",
           "label": "Image"
@@ -363,6 +396,16 @@
       "type": "intro",
       "name": "Intro label",
       "settings": [
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
         {
           "type": "inline_richtext",
           "id": "text",
@@ -474,6 +517,16 @@
       "name": "Heading",
       "settings": [
         {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
+        {
           "type": "inline_richtext",
           "id": "text",
           "label": "Heading",
@@ -498,30 +551,6 @@
             }
           ],
           "default": "h1"
-        },
-        {
-          "type": "select",
-          "id": "font_role",
-          "label": "Font",
-          "options": [
-            {
-              "value": "heading",
-              "label": "Heading"
-            },
-            {
-              "value": "body",
-              "label": "Body"
-            },
-            {
-              "value": "subheading",
-              "label": "Subheading"
-            },
-            {
-              "value": "accent",
-              "label": "Accent"
-            }
-          ],
-          "default": "heading"
         },
         {
           "type": "select",
@@ -586,6 +615,16 @@
       "name": "Subheading",
       "settings": [
         {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
+        {
           "type": "inline_richtext",
           "id": "text",
           "label": "Text",
@@ -643,6 +682,16 @@
       "type": "description",
       "name": "Description",
       "settings": [
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
         {
           "type": "richtext",
           "id": "text",
@@ -709,18 +758,17 @@
     },
     {
       "type": "button",
-      "name": "CTA button",
+      "name": "CTA buttons",
       "settings": [
         {
-          "type": "inline_richtext",
-          "id": "label",
-          "label": "Label",
-          "default": "Shop bestsellers"
-        },
-        {
-          "type": "url",
-          "id": "url",
-          "label": "Link"
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
         },
         {
           "type": "select",
@@ -743,42 +791,75 @@
           "default": "center"
         },
         {
+          "type": "header",
+          "content": "Button 1"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_1_enabled",
+          "label": "Enable button 1",
+          "default": true
+        },
+        {
+          "type": "inline_richtext",
+          "id": "button_1_label",
+          "label": "Text",
+          "default": "Shop bestsellers"
+        },
+        {
+          "type": "url",
+          "id": "button_1_url",
+          "label": "Link"
+        },
+        {
           "type": "select",
-          "id": "style",
+          "id": "button_1_style",
           "label": "Style",
           "options": [
             {
-              "value": "filled",
-              "label": "Filled"
+              "value": "primary",
+              "label": "Primary"
             },
             {
-              "value": "outline",
-              "label": "Outline"
+              "value": "secondary",
+              "label": "Secondary"
             }
           ],
-          "default": "filled"
+          "default": "primary"
         },
         {
           "type": "color",
-          "id": "background_color",
+          "id": "button_1_background_color",
           "label": "Background color",
           "default": "#6B1F2A"
         },
         {
           "type": "color",
-          "id": "text_color",
+          "id": "button_1_text_color",
           "label": "Text color",
           "default": "#f7f1e3"
         },
         {
           "type": "color",
-          "id": "border_color",
+          "id": "button_1_border_color",
           "label": "Border color",
           "default": "#6B1F2A"
         },
         {
+          "type": "color",
+          "id": "button_1_hover_background_color",
+          "label": "Hover background color",
+          "default": "#5a1a24"
+        },
+        {
+          "type": "color",
+          "id": "button_1_hover_text_color",
+          "label": "Hover text color",
+          "default": "#f7f1e3"
+        },
+        {
           "type": "range",
-          "id": "font_size",
+          "id": "button_1_font_size",
           "label": "Font size",
           "min": 14,
           "max": 22,
@@ -788,13 +869,112 @@
         },
         {
           "type": "checkbox",
-          "id": "show_arrow",
+          "id": "button_1_show_arrow",
           "label": "Show arrow icon",
           "default": true
         },
         {
           "type": "select",
-          "id": "icon_position",
+          "id": "button_1_icon_position",
+          "label": "Icon position",
+          "options": [
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "header",
+          "content": "Button 2"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_2_enabled",
+          "label": "Enable button 2",
+          "default": true
+        },
+        {
+          "type": "inline_richtext",
+          "id": "button_2_label",
+          "label": "Text",
+          "default": "Explore collections"
+        },
+        {
+          "type": "url",
+          "id": "button_2_url",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "button_2_style",
+          "label": "Style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            }
+          ],
+          "default": "secondary"
+        },
+        {
+          "type": "color",
+          "id": "button_2_background_color",
+          "label": "Background color",
+          "default": "#6B1F2A"
+        },
+        {
+          "type": "color",
+          "id": "button_2_text_color",
+          "label": "Text color",
+          "default": "#6B1F2A"
+        },
+        {
+          "type": "color",
+          "id": "button_2_border_color",
+          "label": "Border color",
+          "default": "#6B1F2A"
+        },
+        {
+          "type": "color",
+          "id": "button_2_hover_background_color",
+          "label": "Hover background color",
+          "default": "#f7f1e3"
+        },
+        {
+          "type": "color",
+          "id": "button_2_hover_text_color",
+          "label": "Hover text color",
+          "default": "#6B1F2A"
+        },
+        {
+          "type": "range",
+          "id": "button_2_font_size",
+          "label": "Font size",
+          "min": 14,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "checkbox",
+          "id": "button_2_show_arrow",
+          "label": "Show arrow icon",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "button_2_icon_position",
           "label": "Icon position",
           "options": [
             {
@@ -814,6 +994,16 @@
       "type": "divider",
       "name": "Motif divider",
       "settings": [
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
         {
           "type": "checkbox",
           "id": "enabled",
@@ -914,6 +1104,16 @@
       "type": "floating_motif",
       "name": "Floating motif",
       "settings": [
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
         {
           "type": "select",
           "id": "motif",
@@ -1029,18 +1229,10 @@
           "type": "description"
         },
         {
-          "type": "button"
-        },
-        {
-          "type": "button",
-          "settings": {
-            "label": "Explore collections",
-            "style": "outline",
-            "show_arrow": false
-          }
-        },
-        {
           "type": "floating_motif"
+        },
+        {
+          "type": "button"
         }
       ]
     }

@@ -58,7 +58,7 @@
 
 .split-editorial__number {
   color: var(--ses-main-text);
-  font-family: Georgia, "Times New Roman", serif;
+
   font-size: var(--ses-number-size);
   font-weight: 400;
   line-height: 1;
@@ -97,7 +97,7 @@
 .split-editorial__heading {
   max-width: 700px;
   color: var(--ses-main-text);
-  font-family: Georgia, "Times New Roman", serif;
+
   font-size: clamp(
     var(--ses-heading-min-size),
     5vw,
@@ -141,7 +141,7 @@
 .split-editorial__description {
   margin-bottom: 30px;
   color: var(--ses-aside-text);
-  font-family: Georgia, "Times New Roman", serif;
+
   font-size: var(--ses-description-size);
   font-weight: 400;
   line-height: 1.55;
@@ -169,17 +169,7 @@
   transform: translate(4px, -4px);
 }
 
-.split-editorial-section--theme-fonts .split-editorial__number,
-.split-editorial-section--theme-fonts .split-editorial__heading,
-.split-editorial-section--theme-fonts .split-editorial__description {
-  font-family: var(--font-heading-family, inherit);
-}
 
-.split-editorial-section--theme-fonts .split-editorial__label-text,
-.split-editorial-section--theme-fonts .split-editorial__caption,
-.split-editorial-section--theme-fonts .split-editorial__link {
-  font-family: var(--font-body-family, inherit);
-}
 
 @supports not (color: color-mix(in srgb, white 50%, transparent)) {
   .split-editorial__label {

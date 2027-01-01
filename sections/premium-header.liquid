@@ -119,6 +119,13 @@
                 assign has_custom_mega = true
               endif
 
+              assign has_grandchildren = false
+              for childlink in link.links
+                if childlink.links != blank
+                  assign has_grandchildren = true
+                endif
+              endfor
+
               assign has_panel = false
               if has_custom_mega or link.links != blank
                 assign has_panel = true
@@ -128,7 +135,7 @@
             %}
 
             <li
-              class="premium-header__menu-item{% if has_custom_mega %} premium-header__menu-item--mega{% endif %}{% if link.current or link.child_active %} is-active{% endif %}"
+              class="premium-header__menu-item{% if has_custom_mega or has_grandchildren %} premium-header__menu-item--mega{% endif %}{% if has_grandchildren %} premium-header__menu-item--grandchildren{% endif %}{% if link.current or link.child_active %} is-active{% endif %}"
               data-nav-item
               data-menu-handle="{{ link_handle }}"
             >
@@ -168,6 +175,11 @@
                   section: section,
                   panel_id: panel_id,
                   drawer: false
+                %}
+              {% elsif has_grandchildren %}
+                {% render 'premium-header-grandchild-mega',
+                  menu_link: link,
+                  panel_id: panel_id
                 %}
               {% elsif link.links != blank %}
                 {% render 'premium-header-dropdown', menu_link: link, panel_id: panel_id %}

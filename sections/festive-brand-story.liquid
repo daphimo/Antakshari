@@ -35,7 +35,7 @@
         {% case block.type %}
           {% when 'divider' %}
             {% if block.settings.visible %}
-            <div class="festive-brand-story__divider festive-brand-story__divider--{{ block.settings.alignment }}" style="--fbs-divider-width: {{ block.settings.width }}%; --fbs-divider-motif-size: {{ block.settings.motif_size }}px; --fbs-divider-motif-color: {{ block.settings.motif_color }}; --fbs-divider-line-color: {{ block.settings.line_color }}; --fbs-divider-space-before: {{ block.settings.spacing_top }}px; --fbs-divider-space-after: {{ block.settings.spacing_bottom }}px;" {{ block.shopify_attributes }}>
+            <div class="festive-brand-story__divider festive-brand-story__divider--{{ block.settings.alignment }}" style="padding-bottom: {{ block.settings.padding_bottom }}px; --fbs-divider-width: {{ block.settings.width }}%; --fbs-divider-motif-size: {{ block.settings.motif_size }}px; --fbs-divider-motif-color: {{ block.settings.motif_color }}; --fbs-divider-line-color: {{ block.settings.line_color }}; --fbs-divider-space-before: {{ block.settings.spacing_top }}px; --fbs-divider-space-after: {{ block.settings.spacing_bottom }}px;" {{ block.shopify_attributes }}>
                 <span class="festive-brand-story__divider-line" aria-hidden="true"></span>
                 {% if block.settings.motif_image != blank %}{{ block.settings.motif_image | image_url: width: 240 | image_tag: class: 'festive-brand-story__divider-icon festive-brand-story__divider-image', alt: '', loading: 'lazy' }}{% else %}{% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__divider-icon' %}{% endif %}
                 <span class="festive-brand-story__divider-line" aria-hidden="true"></span>
@@ -43,28 +43,28 @@
             {% endif %}
 
           {% when 'heading' %}
-            <{{ block.settings.heading_tag }} class="festive-brand-story__heading" style="--fbs-text-color: {{ block.settings.text_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-max-width: {{ block.settings.max_width }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</{{ block.settings.heading_tag }}>
+            <{{ block.settings.heading_tag }} class="festive-brand-story__heading" style="padding-bottom: {{ block.settings.padding_bottom }}px; --fbs-text-color: {{ block.settings.text_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-max-width: {{ block.settings.max_width }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</{{ block.settings.heading_tag }}>
 
           {% when 'supporting_heading' %}
-            <div class="festive-brand-story__supporting-heading" style="--fbs-text-color: {{ block.settings.text_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }};" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            <div class="festive-brand-story__supporting-heading" style="padding-bottom: {{ block.settings.padding_bottom }}px; --fbs-text-color: {{ block.settings.text_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }};" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
 
           {% when 'question' %}
-            <div class="festive-brand-story__question" style="--fbs-text-color: {{ block.settings.text_color }}; --fbs-icon-color: {{ block.settings.icon_color }}; --fbs-icon-background: color-mix(in srgb, {{ block.settings.icon_background }} {{ block.settings.icon_background_opacity }}%, var(--color-background)); --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-icon-size: {{ block.settings.icon_size }}px; --fbs-icon-container-size: {{ block.settings.icon_container_size }}px; --fbs-question-gap: {{ block.settings.icon_text_gap }}px; --fbs-text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
+            <div class="festive-brand-story__question" style="padding-bottom: {{ block.settings.padding_bottom }}px; --fbs-text-color: {{ block.settings.text_color }}; --fbs-icon-color: {{ block.settings.icon_color }}; --fbs-icon-background: color-mix(in srgb, {{ block.settings.icon_background }} {{ block.settings.icon_background_opacity }}%, var(--color-background)); --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-icon-size: {{ block.settings.icon_size }}px; --fbs-icon-container-size: {{ block.settings.icon_container_size }}px; --fbs-question-gap: {{ block.settings.icon_text_gap }}px; --fbs-text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
               <span class="festive-brand-story__question-icon" aria-hidden="true">{% if block.settings.custom_icon != blank %}{{ block.settings.custom_icon | image_url: width: 160 | image_tag: class: 'festive-brand-story__question-image', alt: '', loading: 'lazy', style: 'width: var(--fbs-icon-size); height: auto; max-width: 100%; max-height: var(--fbs-icon-size); object-fit: contain;' }}{% else %}{% render 'festive-brand-story-icon', icon: block.settings.icon, class: 'festive-brand-story__question-svg' %}{% endif %}</span>
               <span class="festive-brand-story__question-text">{{ block.settings.text }}</span>
             </div>
 
           {% when 'brand_heading' %}
-            <{{ block.settings.heading_tag }} class="festive-brand-story__brand-heading" style="--fbs-text-color: {{ block.settings.text_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }};" {{ block.shopify_attributes }}>{{ block.settings.text }}</{{ block.settings.heading_tag }}>
+            <{{ block.settings.heading_tag }} class="festive-brand-story__brand-heading" style="padding-bottom: {{ block.settings.padding_bottom }}px; --fbs-text-color: {{ block.settings.text_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }};" {{ block.shopify_attributes }}>{{ block.settings.text }}</{{ block.settings.heading_tag }}>
 
           {% when 'brand_description' %}
-            <div class="festive-brand-story__description rte" style="--fbs-text-color: {{ block.settings.text_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-max-width: {{ block.settings.max_width }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            <div class="festive-brand-story__description rte" style="padding-bottom: {{ block.settings.padding_bottom }}px; --fbs-text-color: {{ block.settings.text_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-max-width: {{ block.settings.max_width }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
 
           {% when 'highlight' %}
-            <div class="festive-brand-story__highlight{% unless block.settings.show_border %} festive-brand-story__highlight--no-border{% endunless %}" style="--fbs-text-color: {{ block.settings.text_color }}; --fbs-highlight-background: color-mix(in srgb, {{ block.settings.background_color }} {{ block.settings.background_opacity }}%, var(--color-background)); --fbs-highlight-border: {{ block.settings.border_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-highlight-padding-x: {{ block.settings.padding_horizontal }}px; --fbs-highlight-padding-y: {{ block.settings.padding_vertical }}px; --fbs-highlight-radius: {{ block.settings.border_radius }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            <div class="festive-brand-story__highlight{% unless block.settings.show_border %} festive-brand-story__highlight--no-border{% endunless %}" style="padding-bottom: {{ block.settings.padding_bottom }}px; --fbs-text-color: {{ block.settings.text_color }}; --fbs-highlight-background: color-mix(in srgb, {{ block.settings.background_color }} {{ block.settings.background_opacity }}%, var(--color-background)); --fbs-highlight-border: {{ block.settings.border_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-highlight-padding-x: {{ block.settings.padding_horizontal }}px; --fbs-highlight-padding-y: {{ block.settings.padding_vertical }}px; --fbs-highlight-radius: {{ block.settings.border_radius }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
 
           {% when 'buttons' %}
-            <div class="festive-brand-story__buttons festive-brand-story__buttons--{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+            <div class="festive-brand-story__buttons festive-brand-story__buttons--{{ block.settings.alignment }}" style="padding-bottom: {{ block.settings.padding_bottom }}px;" {{ block.shopify_attributes }}>
               {% for button_number in (1..2) %}
                 {% capture label_key %}button_{{ button_number }}_label{% endcapture %}
                 {% capture link_key %}button_{{ button_number }}_link{% endcapture %}
@@ -72,14 +72,33 @@
                 {% capture text_color_key %}button_{{ button_number }}_text_color{% endcapture %}
                 {% capture background_color_key %}button_{{ button_number }}_background_color{% endcapture %}
                 {% if block.settings[label_key] != blank %}
-                  <a class="festive-brand-story__button festive-brand-story__button--{{ block.settings[style_key] }}" href="{{ block.settings[link_key] | default: '#' }}" style="--fbs-button-text: {{ block.settings[text_color_key] }}; --fbs-button-background: {{ block.settings[background_color_key] }};">{{ block.settings[label_key] }}</a>
+                  {% liquid
+                    assign button_bg = block.settings[background_color_key]
+                    assign button_text = block.settings[text_color_key]
+                    assign button_border = block.settings[background_color_key]
+                    assign button_style = block.settings[style_key]
+                    if button_style == 'outline'
+                      assign button_bg = 'transparent'
+                    else
+                      assign button_style = 'filled'
+                    endif
+                    assign button_alignment = 'center'
+                    if block.settings.alignment == 'left'
+                      assign button_alignment = 'flex-start'
+                    elsif block.settings.alignment == 'right'
+                      assign button_alignment = 'flex-end'
+                    endif
+                  %}
+                  <div class="festive-brand-story__button-wrap" style="--fbs-button-align: {{ button_alignment }};">
+                    <a class="festive-brand-story__button festive-brand-story__button--{{ button_style }}" href="{{ block.settings[link_key] | default: '#' }}" style="--fbs-button-bg: {{ button_bg }}; --fbs-button-text: {{ button_text }}; --fbs-button-border: {{ button_border }};">{{ block.settings[label_key] }}</a>
+                  </div>
                 {% endif %}
               {% endfor %}
             </div>
 
           {% when 'floating_motif' %}
             {% if section.settings.show_floating_motifs %}
-            <span class="festive-brand-story__floating-motif{% if block.settings.animate %} festive-brand-story__floating-motif--animated{% endif %}" style="--fbs-motif-color: {{ block.settings.color }}; --fbs-motif-width: {{ block.settings.width }}px; --fbs-motif-height: {{ block.settings.height }}px; --fbs-motif-x: {{ block.settings.position_x }}%; --fbs-motif-y: {{ block.settings.position_y }}%; --fbs-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fbs-motif-rotation: {{ block.settings.rotation }}deg;" aria-hidden="true" {{ block.shopify_attributes }}>{% if block.settings.motif_image != blank %}{{ block.settings.motif_image | image_url: width: 480 | image_tag: class: 'festive-brand-story__floating-svg festive-brand-story__floating-image', alt: '', loading: 'lazy' }}{% else %}{% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__floating-svg' %}{% endif %}</span>
+            <span class="festive-brand-story__floating-motif{% if block.settings.animate %} festive-brand-story__floating-motif--animated{% endif %}" style="padding-bottom: {{ block.settings.padding_bottom }}px; --fbs-motif-color: {{ block.settings.color }}; --fbs-motif-width: {{ block.settings.width }}px; --fbs-motif-height: {{ block.settings.height }}px; --fbs-motif-x: {{ block.settings.position_x }}%; --fbs-motif-y: {{ block.settings.position_y }}%; --fbs-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fbs-motif-rotation: {{ block.settings.rotation }}deg;" aria-hidden="true" {{ block.shopify_attributes }}>{% if block.settings.motif_image != blank %}{{ block.settings.motif_image | image_url: width: 480 | image_tag: class: 'festive-brand-story__floating-svg festive-brand-story__floating-image', alt: '', loading: 'lazy' }}{% else %}{% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__floating-svg' %}{% endif %}</span>
             {% endif %}
         {% endcase %}
       {% endfor %}
@@ -225,6 +244,16 @@
       "name": "Motif divider",
       "settings": [
         {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
+        {
           "type": "checkbox",
           "id": "visible",
           "label": "Show divider",
@@ -338,6 +367,16 @@
       "type": "heading",
       "name": "Main heading",
       "settings": [
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
         {
           "type": "inline_richtext",
           "id": "text",
@@ -461,6 +500,16 @@
       "name": "Supporting heading",
       "settings": [
         {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
+        {
           "type": "inline_richtext",
           "id": "text",
           "label": "Text",
@@ -552,6 +601,16 @@
       "type": "question",
       "name": "Question / feature item",
       "settings": [
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
         {
           "type": "inline_richtext",
           "id": "text",
@@ -739,6 +798,16 @@
       "name": "Brand heading",
       "settings": [
         {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
+        {
           "type": "inline_richtext",
           "id": "text",
           "label": "Heading",
@@ -851,6 +920,16 @@
       "name": "Brand description",
       "settings": [
         {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
+        {
           "type": "richtext",
           "id": "text",
           "label": "Description",
@@ -928,6 +1007,16 @@
       "type": "highlight",
       "name": "Highlighted statement",
       "settings": [
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
         {
           "type": "richtext",
           "id": "text",
@@ -1079,6 +1168,16 @@
       "name": "Floating motif",
       "settings": [
         {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
+        {
           "type": "select",
           "id": "motif",
           "label": "Motif",
@@ -1185,6 +1284,16 @@
       "type": "buttons",
       "name": "Buttons (up to 2)",
       "settings": [
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "px",
+          "default": 10
+        },
         { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
         { "type": "text", "id": "button_1_label", "label": "Button 1 label", "default": "Shop now" },
         { "type": "url", "id": "button_1_link", "label": "Button 1 link" },

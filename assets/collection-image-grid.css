@@ -25,7 +25,7 @@
 .collection-image-grid__heading {
   margin: 0 0 28px;
   color: var(--cig-heading-color);
-  font-family: var(--font-heading--family);
+
   font-size: var(--cig-heading-size);
   font-weight: var(--cig-heading-weight);
   line-height: 1.15;
@@ -142,7 +142,7 @@
 .collection-image-grid__name {
   margin: 12px 0 0;
   color: var(--cig-name-color);
-  font-family: var(--font-body--family);
+
   font-size: var(--cig-name-size);
   font-weight: var(--cig-name-weight);
   line-height: 1.35;
