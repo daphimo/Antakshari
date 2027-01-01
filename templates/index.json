@@ -1123,6 +1123,183 @@
         "padding-block-end": 48
       }
     },
+    "festive_brand_story_xxL7rR": {
+      "type": "festive-brand-story",
+      "blocks": {
+        "divider_mbjzGq": {
+          "type": "divider",
+          "settings": {
+            "visible": true,
+            "motif": "lotus",
+            "motif_color": "gold",
+            "line_color": "gold",
+            "width": 80,
+            "motif_size": 36,
+            "alignment": "center",
+            "spacing_top": 8,
+            "spacing_bottom": 8
+          }
+        },
+        "heading_XqXqyX": {
+          "type": "heading",
+          "settings": {
+            "text": "Every Festival Has a Story. Make It Yours.",
+            "heading_tag": "h2",
+            "alignment": "center",
+            "text_color": "scheme",
+            "font_size": 40,
+            "mobile_font_size": 32,
+            "font_weight": "600",
+            "line_height": 110,
+            "max_width": 760
+          }
+        },
+        "supporting_heading_raJymn": {
+          "type": "supporting_heading",
+          "settings": {
+            "text": "The little things that make a festival special...",
+            "alignment": "center",
+            "text_color": "scheme",
+            "font_size": 24,
+            "mobile_font_size": 20,
+            "font_weight": "500",
+            "line_height": 130
+          }
+        },
+        "question_LnBrXP": {
+          "type": "question",
+          "settings": {
+            "text": "Add a question or feature",
+            "icon": "lotus",
+            "icon_color": "accent",
+            "icon_background": "gold",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "scheme",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "divider_mqnMaX": {
+          "type": "divider",
+          "settings": {
+            "visible": true,
+            "motif": "lotus",
+            "motif_color": "gold",
+            "line_color": "gold",
+            "width": 80,
+            "motif_size": 36,
+            "alignment": "center",
+            "spacing_top": 8,
+            "spacing_bottom": 8
+          }
+        },
+        "brand_heading_UzH7Px": {
+          "type": "brand_heading",
+          "settings": {
+            "text": "We created Antakshari for exactly these moments.",
+            "heading_tag": "h3",
+            "alignment": "center",
+            "text_color": "scheme",
+            "font_size": 23,
+            "mobile_font_size": 20,
+            "font_weight": "600",
+            "line_height": 130
+          }
+        },
+        "brand_description_C3yjGN": {
+          "type": "brand_description",
+          "settings": {
+            "text": "<p>Antakshari brings modern Indian families together through comfortable celebration wear inspired by India’s rich regional crafts and traditions.</p>",
+            "alignment": "center",
+            "text_color": "scheme",
+            "font_size": 17,
+            "mobile_font_size": 15,
+            "line_height": 150,
+            "max_width": 680
+          }
+        },
+        "highlight_hy6PTX": {
+          "type": "highlight",
+          "settings": {
+            "text": "<p>So you can wear your roots, celebrate your heritage, and create memories that your family will cherish for generations.</p>",
+            "alignment": "center",
+            "text_color": "accent",
+            "background_color": "gold",
+            "background_opacity": 15,
+            "font_size": 19,
+            "mobile_font_size": 17,
+            "font_weight": "500",
+            "line_height": 140,
+            "padding_horizontal": 24,
+            "padding_vertical": 16,
+            "border_radius": 16,
+            "show_border": false,
+            "border_color": "scheme"
+          }
+        },
+        "divider_HJhNhz": {
+          "type": "divider",
+          "settings": {
+            "visible": true,
+            "motif": "lotus",
+            "motif_color": "gold",
+            "line_color": "gold",
+            "width": 80,
+            "motif_size": 36,
+            "alignment": "center",
+            "spacing_top": 8,
+            "spacing_bottom": 8
+          }
+        },
+        "floating_motif_hgkwAD": {
+          "type": "floating_motif",
+          "settings": {
+            "motif": "flower",
+            "color": "gold",
+            "width": 100,
+            "height": 100,
+            "opacity": 15,
+            "rotation": 0,
+            "position_x": 90,
+            "position_y": 10,
+            "animate": false
+          }
+        }
+      },
+      "block_order": [
+        "divider_mbjzGq",
+        "heading_XqXqyX",
+        "supporting_heading_raJymn",
+        "question_LnBrXP",
+        "divider_mqnMaX",
+        "brand_heading_UzH7Px",
+        "brand_description_C3yjGN",
+        "highlight_hy6PTX",
+        "divider_HJhNhz",
+        "floating_motif_hgkwAD"
+      ],
+      "name": "Festive brand story",
+      "settings": {
+        "color_scheme": "",
+        "image": "shopify://shop_images/20261230_Why_we_exist_Image_Mother_and_Daughter_Creating_a_Festive_Rangoli.png",
+        "image_alt": "",
+        "image_width": 50,
+        "minimum_height": 720,
+        "mobile_image_height": 360,
+        "content_alignment": "center",
+        "image_position": "left",
+        "bottom_padding": 24,
+        "content_padding_horizontal": 48,
+        "content_padding_vertical": 56,
+        "show_floating_motifs": true
+      }
+    },
     "hero_slider_horizon_tgC4cE": {
       "type": "hero-slider-horizon",
       "blocks": {
@@ -2957,6 +3134,7 @@
     "product_list_4ggTCU",
     "product_list_kVPBRP",
     "product_list_76rgcc",
+    "festive_brand_story_xxL7rR",
     "hero_slider_horizon_tgC4cE",
     "festival_calendar_tEEzee",
     "section_AkXQkb",
