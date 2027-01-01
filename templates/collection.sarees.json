@@ -438,37 +438,13 @@
         "collection_FtQMYY": {
           "type": "collection",
           "settings": {
-            "collection": "",
-            "image_alt": ""
-          }
-        },
-        "collection_qEbeKt": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image_alt": ""
-          }
-        },
-        "collection_DGM9GJ": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image_alt": ""
-          }
-        },
-        "collection_7NUDia": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
+            "collection": "ganesh-chaturthi",
             "image_alt": ""
           }
         }
       },
       "block_order": [
-        "collection_FtQMYY",
-        "collection_qEbeKt",
-        "collection_DGM9GJ",
-        "collection_7NUDia"
+        "collection_FtQMYY"
       ],
       "name": "Collection image grid",
       "settings": {
@@ -485,12 +461,12 @@
         "heading_size_mobile": 28,
         "heading_weight": "600",
         "heading_alignment": "left",
-        "show_collection_name": true,
+        "show_collection_name": false,
         "collection_name_color": "",
         "collection_name_size": 18,
         "collection_name_weight": "500",
         "collection_name_alignment": "left",
-        "image_shape": "round",
+        "image_shape": "portrait",
         "creative_shape": "wave",
         "columns_desktop": 4,
         "columns_mobile": 2,
