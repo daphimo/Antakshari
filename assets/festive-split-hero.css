@@ -47,7 +47,7 @@ festive-split-hero.festive-split-hero {
 .festive-split-hero__description,
 .festive-split-hero__divider { flex: 0 0 100%; margin: 0; text-align: var(--fsh-text-align, center); color: var(--fsh-text-color, var(--fsh-foreground)); }
 .festive-split-hero__intro { display: flex; flex-direction: column; align-items: center; gap: var(--gap-xs); font-family: var(--font-accent--family); font-size: var(--fsh-font-size); line-height: 1.25; }
-.festive-split-hero__intro-label { display: inline-block; max-width: 100%; padding: var(--padding-xs) var(--padding-xl); border-radius: var(--style-border-radius-pills); background: var(--fsh-label-background); color: var(--fsh-text-color); text-transform: uppercase; letter-spacing: var(--letter-spacing-sm); }
+.festive-split-hero__intro-label { width: fit-content; display: inline-block; max-width: 100%; padding: var(--padding-xs) var(--padding-xl); border-radius: var(--style-border-radius-pills); background: var(--fsh-label-background); color: var(--fsh-text-color); text-transform: uppercase; letter-spacing: var(--letter-spacing-sm); }
 .festive-split-hero__intro--rounded .festive-split-hero__intro-label { border-radius: var(--style-border-radius-sm); }
 .festive-split-hero__intro--plain .festive-split-hero__intro-label { padding-inline: 0; background: transparent; }
 .festive-split-hero__intro-motif { width: 2.25rem; height: 2rem; color: var(--color-accent, var(--fsh-foreground)); }
