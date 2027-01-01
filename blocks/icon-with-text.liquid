@@ -11,7 +11,7 @@
 
 <div
   class="icon-with-text"
-  style="--iwt-icon-size: {{ block.settings.icon_size }}px; --iwt-icon-color: {{ icon_color }}; --iwt-text-size: {{ block.settings.text_size }}px; --iwt-text-color: {{ text_color }}; padding-bottom: {{ block.settings.padding_bottom }}px;"
+  style="--iwt-icon-size: {{ block.settings.icon_size }}px; --iwt-icon-color: {{ icon_color }}; --iwt-text-size: {{ block.settings.text_size }}px; --iwt-text-color: {{ text_color }};padding-top: {{ block.settings.padding_top }}px; padding-bottom: {{ block.settings.padding_bottom }}px;"
   {{ block.shopify_attributes }}
 >
   {% if block.settings.custom_icon != blank %}
@@ -186,6 +186,16 @@
       "id": "text_color",
       "label": "Text color",
       "placeholder": "t:settings.default"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 10
     },
     {
       "type": "range",
