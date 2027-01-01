@@ -113,42 +113,6 @@
         "vertical_spacing": 56
       }
     },
-    "promotional_collections": {
-      "type": "promotional-collections",
-      "settings": {
-        "title": "Handpicked Collections",
-        "circle_size": 140,
-        "border_radius": 50,
-        "border_color": "#c9a24c",
-        "hover_effect": "lift",
-        "gap": 28,
-        "max_width": 1600,
-        "padding": 36,
-        "font_size": 15,
-        "background": "{{ settings.color_palette.color8 }}"
-      }
-    },
-    "related_collections_tUWTpq": {
-      "type": "related-collections",
-      "name": "Related collections",
-      "settings": {
-        "visibility": "both",
-        "accessibility_label": "Related collections",
-        "background_color": "#fffbf2",
-        "text_color": "#302a25",
-        "border_color": "#eae2d3",
-        "image_border_color": "#d9b979",
-        "desktop_item_width": 100,
-        "mobile_item_width": 90,
-        "desktop_gap": 24,
-        "mobile_gap": 16,
-        "inner_spacing_desktop": 24,
-        "inner_spacing_mobile": 20,
-        "outer_spacing_desktop": 24,
-        "outer_spacing_mobile": 16,
-        "side_padding": 20
-      }
-    },
     "main": {
       "type": "main-collection",
       "blocks": {
@@ -346,9 +310,9 @@
                       "static": true,
                       "settings": {
                         "style_class": "button-custom",
-                        "custom_button_background": "#6B1F2A",
-                        "custom_button_text": "#FFFFFF",
-                        "custom_button_border": "#6B1F2A"
+                        "custom_button_background": "#6b1f2a",
+                        "custom_button_text": "#ffffff",
+                        "custom_button_border": "#6b1f2a"
                       },
                       "blocks": {}
                     },
@@ -376,6 +340,7 @@
           ]
         }
       },
+      "disabled": true,
       "settings": {
         "enable_filter_bullets": false,
         "enable_sticky_filter_sidebar": true,
@@ -398,34 +363,10 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
-    },
-    "related_collections_dRwahJ": {
-      "type": "related-collections",
-      "name": "Related collections",
-      "settings": {
-        "visibility": "both",
-        "accessibility_label": "Related collections",
-        "background_color": "#fffbf2",
-        "text_color": "#302a25",
-        "border_color": "#eae2d3",
-        "image_border_color": "#d9b979",
-        "desktop_item_width": 100,
-        "mobile_item_width": 90,
-        "desktop_gap": 24,
-        "mobile_gap": 16,
-        "inner_spacing_desktop": 24,
-        "inner_spacing_mobile": 20,
-        "outer_spacing_desktop": 24,
-        "outer_spacing_mobile": 16,
-        "side_padding": 20
-      }
     }
   },
   "order": [
     "collection_banner",
-    "promotional_collections",
-    "related_collections_tUWTpq",
-    "main",
-    "related_collections_dRwahJ"
+    "main"
   ]
 }
