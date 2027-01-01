@@ -438,13 +438,69 @@
         "collection_FtQMYY": {
           "type": "collection",
           "settings": {
-            "collection": "ganesh-chaturthi",
+            "collection": "wedding-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_djPWDq": {
+          "type": "collection",
+          "settings": {
+            "collection": "wedding-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_GmbLY4": {
+          "type": "collection",
+          "settings": {
+            "collection": "wedding-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_GTx6m6": {
+          "type": "collection",
+          "settings": {
+            "collection": "wedding-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_yXhaT9": {
+          "type": "collection",
+          "settings": {
+            "collection": "wedding-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_kiyqkh": {
+          "type": "collection",
+          "settings": {
+            "collection": "wedding-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_8H8jAH": {
+          "type": "collection",
+          "settings": {
+            "collection": "wedding-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_j8ijpD": {
+          "type": "collection",
+          "settings": {
+            "collection": "wedding-sarees",
             "image_alt": ""
           }
         }
       },
       "block_order": [
-        "collection_FtQMYY"
+        "collection_FtQMYY",
+        "collection_djPWDq",
+        "collection_GmbLY4",
+        "collection_GTx6m6",
+        "collection_yXhaT9",
+        "collection_kiyqkh",
+        "collection_8H8jAH",
+        "collection_j8ijpD"
       ],
       "name": "Collection image grid",
       "settings": {
