@@ -97,7 +97,7 @@
         "button_wQ4bWP": {
           "type": "button",
           "settings": {
-            "label": "Shop bestsellers",
+            "label": "Shop Bestsellers",
             "url": "shopify://collections/best-sellers",
             "alignment": "start",
             "style": "filled",
@@ -112,12 +112,12 @@
         "button_T4jXnd": {
           "type": "button",
           "settings": {
-            "label": "Explore collections",
+            "label": "Explore Collections",
             "url": "shopify://collections",
             "alignment": "start",
             "style": "outline",
             "background_color": "#6b1f2a",
-            "text_color": "#6B1F2A",
+            "text_color": "#6b1f2a",
             "border_color": "#6b1f2a",
             "font_size": 16,
             "show_arrow": false,
