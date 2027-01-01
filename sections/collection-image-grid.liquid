@@ -27,7 +27,14 @@
     --cig-name-align: {{ section.settings.collection_name_alignment }};
   "
 >
-  <div class="collection-image-grid__inner section section--page-width">
+  <div class="collection-image-grid__inner 
+    section
+    section--page-width
+    
+    section-resource-list
+    spacing-style
+    gap-style
+  ">
     {% if section.settings.show_eyebrow and section.settings.eyebrow != blank %}
       <p class="collection-image-grid__eyebrow">{{ section.settings.eyebrow }}</p>
     {% endif %}
