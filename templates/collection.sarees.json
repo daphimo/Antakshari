@@ -532,6 +532,258 @@
         "padding_bottom": 48
       }
     },
+    "collection_image_grid_t4R6hW": {
+      "type": "collection-image-grid",
+      "blocks": {
+        "collection_RePi8K": {
+          "type": "collection",
+          "settings": {
+            "collection": "ajrakh-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_J7MiWJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "ajrakh-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_giG7PQ": {
+          "type": "collection",
+          "settings": {
+            "collection": "ajrakh-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_Hd7rgc": {
+          "type": "collection",
+          "settings": {
+            "collection": "ajrakh-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_ztxUPE": {
+          "type": "collection",
+          "settings": {
+            "collection": "ajrakh-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_MNkVgc": {
+          "type": "collection",
+          "settings": {
+            "collection": "ajrakh-sarees",
+            "image_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_RePi8K",
+        "collection_J7MiWJ",
+        "collection_giG7PQ",
+        "collection_Hd7rgc",
+        "collection_ztxUPE",
+        "collection_MNkVgc"
+      ],
+      "name": "Collection image grid",
+      "settings": {
+        "background_color": "#f7f1e3",
+        "text_color": "#000000",
+        "show_eyebrow": true,
+        "eyebrow": "",
+        "eyebrow_color": "",
+        "eyebrow_size": 13,
+        "eyebrow_weight": "500",
+        "eyebrow_alignment": "left",
+        "heading": "Shop by Craft",
+        "heading_color": "",
+        "heading_size": 40,
+        "heading_size_mobile": 28,
+        "heading_weight": "600",
+        "heading_alignment": "left",
+        "show_collection_name": true,
+        "collection_name_color": "",
+        "collection_name_size": 19,
+        "collection_name_weight": "500",
+        "collection_name_alignment": "center",
+        "image_shape": "round",
+        "creative_shape": "wave",
+        "columns_desktop": 6,
+        "columns_mobile": 2,
+        "grid_gap": 20,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "collection_image_grid_bzitKF": {
+      "type": "collection-image-grid",
+      "blocks": {
+        "collection_JNaeWa": {
+          "type": "collection",
+          "settings": {
+            "collection": "bagru-print-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_nmLxEG": {
+          "type": "collection",
+          "settings": {
+            "collection": "bagru-print-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_DXEWX8": {
+          "type": "collection",
+          "settings": {
+            "collection": "bagru-print-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_wPmetw": {
+          "type": "collection",
+          "settings": {
+            "collection": "bagru-print-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_zpKtiQ": {
+          "type": "collection",
+          "settings": {
+            "collection": "bagru-print-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_rGtKM3": {
+          "type": "collection",
+          "settings": {
+            "collection": "bagru-print-sarees",
+            "image_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_JNaeWa",
+        "collection_nmLxEG",
+        "collection_DXEWX8",
+        "collection_wPmetw",
+        "collection_zpKtiQ",
+        "collection_rGtKM3"
+      ],
+      "name": "Collection image grid",
+      "settings": {
+        "background_color": "#f7f1e3",
+        "text_color": "#000000",
+        "show_eyebrow": true,
+        "eyebrow": "",
+        "eyebrow_color": "",
+        "eyebrow_size": 13,
+        "eyebrow_weight": "500",
+        "eyebrow_alignment": "left",
+        "heading": "Shop by Technique",
+        "heading_color": "",
+        "heading_size": 40,
+        "heading_size_mobile": 28,
+        "heading_weight": "600",
+        "heading_alignment": "left",
+        "show_collection_name": true,
+        "collection_name_color": "",
+        "collection_name_size": 19,
+        "collection_name_weight": "500",
+        "collection_name_alignment": "center",
+        "image_shape": "square",
+        "creative_shape": "wave",
+        "columns_desktop": 3,
+        "columns_mobile": 2,
+        "grid_gap": 20,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "collection_image_grid_qmcybE": {
+      "type": "collection-image-grid",
+      "blocks": {
+        "collection_EcfKj8": {
+          "type": "collection",
+          "settings": {
+            "collection": "banaras-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_XCtGMh": {
+          "type": "collection",
+          "settings": {
+            "collection": "banaras-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_AMRdH4": {
+          "type": "collection",
+          "settings": {
+            "collection": "banaras-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_TLrjAy": {
+          "type": "collection",
+          "settings": {
+            "collection": "banaras-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_LQP3zr": {
+          "type": "collection",
+          "settings": {
+            "collection": "banaras-sarees",
+            "image_alt": ""
+          }
+        },
+        "collection_NQHDCD": {
+          "type": "collection",
+          "settings": {
+            "collection": "banaras-sarees",
+            "image_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_EcfKj8",
+        "collection_XCtGMh",
+        "collection_AMRdH4",
+        "collection_TLrjAy",
+        "collection_LQP3zr",
+        "collection_NQHDCD"
+      ],
+      "name": "Collection image grid",
+      "settings": {
+        "background_color": "#f7f1e3",
+        "text_color": "#000000",
+        "show_eyebrow": true,
+        "eyebrow": "",
+        "eyebrow_color": "",
+        "eyebrow_size": 13,
+        "eyebrow_weight": "500",
+        "eyebrow_alignment": "left",
+        "heading": "Shop by Technique",
+        "heading_color": "",
+        "heading_size": 40,
+        "heading_size_mobile": 28,
+        "heading_weight": "600",
+        "heading_alignment": "left",
+        "show_collection_name": true,
+        "collection_name_color": "",
+        "collection_name_size": 19,
+        "collection_name_weight": "500",
+        "collection_name_alignment": "center",
+        "image_shape": "round",
+        "creative_shape": "wave",
+        "columns_desktop": 6,
+        "columns_mobile": 2,
+        "grid_gap": 20,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
     "main": {
       "type": "main-collection",
       "blocks": {
@@ -788,6 +1040,9 @@
     "collection_banner",
     "product_list_4ggTCU",
     "collection_image_grid_nQRCVY",
+    "collection_image_grid_t4R6hW",
+    "collection_image_grid_bzitKF",
+    "collection_image_grid_qmcybE",
     "main"
   ]
 }
