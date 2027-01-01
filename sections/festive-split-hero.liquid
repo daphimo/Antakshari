@@ -11,7 +11,7 @@
 
 <festive-split-hero
   id="FestiveSplitHero-{{ section.id }}"
-  class="festive-split-hero color-{{ section.settings.color_scheme }} festive-split-hero--content-{{ section.settings.content_position }}"
+  class="festive-split-hero festive-split-hero--content-{{ section.settings.content_position }}"
   data-festive-split-hero
   data-section-id="{{ section.id }}"
   data-autoplay="{{ section.settings.autoplay }}"
@@ -19,10 +19,12 @@
   data-content-alignment="{{ section.settings.content_alignment }}"
   role="region"
   aria-label="{{ section.settings.slider_label | escape }}"
-  style="--fsh-min-height: {{ section.settings.image_height }}px; --fsh-bottom-padding: {{ section.settings.bottom_padding }}px; --fsh-overlay-opacity: {{ section.settings.image_overlay | divided_by: 100.0 }}; --fsh-content-alignment: {{ section.settings.content_alignment }};"
+  style="--fsh-panel: {{ section.settings.panel_color }}; --fsh-min-height: {{ section.settings.image_height }}px; --fsh-bottom-padding: {{ section.settings.bottom_padding }}px; --fsh-overlay-opacity: {{ section.settings.image_overlay | divided_by: 100.0 }}; --fsh-content-alignment: {{ section.settings.content_alignment }};"
 >
   {% if section.settings.show_section_motif %}
-    <div class="festive-split-hero__section-motif" aria-hidden="true">{% render 'festive-split-hero-motif', motif: 'flower', class: 'festive-split-hero__section-motif-svg' %}</div>
+    <div class="festive-split-hero__section-motif" aria-hidden="true">
+      {% render 'festive-split-hero-motif', motif: 'flower', class: 'festive-split-hero__section-motif-svg' %}
+    </div>
   {% endif %}
   <div class="festive-split-hero__media" aria-label="{{ section.settings.slider_label | escape }}">
     {% if slide_count > 0 %}
@@ -39,8 +41,13 @@
                   endif
                   assign slide_alt = block.settings.alt_text | default: block.settings.image.alt
                 %}
-                <li class="festive-split-hero__slide splide__slide" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
-                  {{ block.settings.image
+                <li
+                  class="festive-split-hero__slide splide__slide"
+                  data-block-id="{{ block.id }}"
+                  {{ block.shopify_attributes }}
+                >
+                  {{
+                    block.settings.image
                     | image_url: width: 2400
                     | image_tag:
                       widths: '1600, 2000, 2400',
@@ -49,7 +56,9 @@
                       alt: slide_alt,
                       class: 'festive-split-hero__image'
                   }}
-                  {% if section.settings.image_overlay > 0 %}<span class="festive-split-hero__image-overlay" aria-hidden="true"></span>{% endif %}
+                  {% if section.settings.image_overlay > 0 -%}
+                    <span class="festive-split-hero__image-overlay" aria-hidden="true"></span>
+                  {%- endif %}
                 </li>
                 {% assign rendered_slide_count = rendered_slide_count | plus: 1 %}
               {% endif %}
@@ -57,7 +66,11 @@
           </ul>
         </div>
         {% if slide_count > 1 and section.settings.show_pagination %}
-          <div class="festive-split-hero__pagination" data-fsh-pagination aria-label="{{ 'accessibility.slideshow' | t | default: 'Choose a slide' }}"></div>
+          <div
+            class="festive-split-hero__pagination"
+            data-fsh-pagination
+            aria-label="{{ 'accessibility.slideshow' | t | default: 'Choose a slide' }}"
+          ></div>
         {% endif %}
       </div>
     {% elsif request.design_mode %}
@@ -71,44 +84,30 @@
         {% case block.type %}
           {% when 'intro' %}
             {% liquid
-              assign intro_color = 'var(--color-foreground)'
-              if block.settings.text_color == 'accent'
-                assign intro_color = settings.color_palette.color11
-              elsif block.settings.text_color == 'gold'
-                assign intro_color = settings.color_palette.color15
-              elsif block.settings.text_color == 'muted'
-                assign intro_color = 'var(--color-foreground-subdued)'
-              elsif block.settings.text_color == 'background'
-                assign intro_color = 'var(--color-background)'
-              endif
+              assign intro_color = block.settings.text_color
             %}
             {% liquid
-              assign intro_background = 'var(--color-primary-button-background)'
-              if block.settings.label_background == 'terracotta'
-                assign intro_background = settings.color_palette.color11
-              elsif block.settings.label_background == 'gold'
-                assign intro_background = settings.color_palette.color15
-              elsif block.settings.label_background == 'transparent'
-                assign intro_background = 'transparent'
-              endif
+              assign intro_background = block.settings.label_background
             %}
-            <div class="festive-split-hero__intro festive-split-hero__intro--{{ block.settings.label_shape }}" style="--fsh-text-color: {{ intro_color }}; --fsh-label-background: {{ intro_background }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px;" {{ block.shopify_attributes }}>
-              {% if block.settings.show_motif %}{% render 'festive-split-hero-motif', motif: block.settings.motif, class: 'festive-split-hero__intro-motif' %}{% endif %}
-              {% if block.settings.text != blank %}<span class="festive-split-hero__intro-label">{{ block.settings.text }}</span>{% endif %}
+            <div
+              class="festive-split-hero__intro festive-split-hero__intro--{{ block.settings.label_shape }}"
+              style="--fsh-text-color: {{ intro_color }}; --fsh-label-background: {{ intro_background }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px;"
+              {{ block.shopify_attributes }}
+            >
+              {% if block.settings.show_motif -%}
+                {%- render 'festive-split-hero-motif',
+                  motif: block.settings.motif,
+                  class: 'festive-split-hero__intro-motif'
+                -%}
+              {%- endif %}
+              {% if block.settings.text != blank -%}
+                <span class="festive-split-hero__intro-label">{{ block.settings.text }}</span>
+              {%- endif %}
             </div>
 
           {% when 'heading' %}
             {% liquid
-              assign heading_color = 'var(--color-foreground)'
-              if block.settings.text_color == 'accent'
-                assign heading_color = settings.color_palette.color11
-              elsif block.settings.text_color == 'gold'
-                assign heading_color = settings.color_palette.color15
-              elsif block.settings.text_color == 'muted'
-                assign heading_color = 'var(--color-foreground-subdued)'
-              elsif block.settings.text_color == 'background'
-                assign heading_color = 'var(--color-background)'
-              endif
+              assign heading_color = block.settings.text_color
               assign heading_font = 'var(--font-heading--family)'
               if block.settings.font_role == 'body'
                 assign heading_font = 'var(--font-body--family)'
@@ -118,64 +117,45 @@
                 assign heading_font = 'var(--font-accent--family)'
               endif
             %}
-            <{{ block.settings.heading_level }} class="festive-split-hero__heading" style="--fsh-text-color: {{ heading_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fsh-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fsh-font-family: {{ heading_font }};" {{ block.shopify_attributes }}>{{ block.settings.text }}</{{ block.settings.heading_level }}>
+            <{{ block.settings.heading_level }}
+              class="festive-split-hero__heading"
+              style="--fsh-text-color: {{ heading_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fsh-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fsh-font-family: {{ heading_font }};"
+              {{ block.shopify_attributes }}
+            >
+              {{- block.settings.text -}}
+            </{{ block.settings.heading_level }}>
 
           {% when 'subheading' %}
             {% liquid
-              assign subheading_color = 'var(--color-foreground)'
-              if block.settings.text_color == 'accent'
-                assign subheading_color = settings.color_palette.color11
-              elsif block.settings.text_color == 'gold'
-                assign subheading_color = settings.color_palette.color15
-              elsif block.settings.text_color == 'muted'
-                assign subheading_color = 'var(--color-foreground-subdued)'
-              elsif block.settings.text_color == 'background'
-                assign subheading_color = 'var(--color-background)'
-              endif
+              assign subheading_color = block.settings.text_color
             %}
-            <div class="festive-split-hero__subheading" style="--fsh-text-color: {{ subheading_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            <div
+              class="festive-split-hero__subheading"
+              style="--fsh-text-color: {{ subheading_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px;"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.text }}
+            </div>
 
           {% when 'description' %}
             {% liquid
-              assign description_color = 'var(--color-foreground)'
-              if block.settings.text_color == 'accent'
-                assign description_color = settings.color_palette.color11
-              elsif block.settings.text_color == 'gold'
-                assign description_color = settings.color_palette.color15
-              elsif block.settings.text_color == 'muted'
-                assign description_color = 'var(--color-foreground-subdued)'
-              elsif block.settings.text_color == 'background'
-                assign description_color = 'var(--color-background)'
-              endif
+              assign description_color = block.settings.text_color
             %}
-            <div class="festive-split-hero__description" style="--fsh-text-color: {{ description_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fsh-line-height: {{ block.settings.line_height | divided_by: 100.0 }};" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            <div
+              class="festive-split-hero__description"
+              style="--fsh-text-color: {{ description_color }}; --fsh-text-align: {{ block.settings.alignment }}; --fsh-font-size: {{ block.settings.font_size }}px; --fsh-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fsh-line-height: {{ block.settings.line_height | divided_by: 100.0 }};"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.text }}
+            </div>
 
           {% when 'button' %}
             {% liquid
-              assign button_bg = 'var(--color-primary-button-background)'
-              assign button_text = 'var(--color-primary-button-text)'
-              assign button_border = 'var(--color-primary-button-border)'
+              assign button_bg = block.settings.background_color
+              assign button_text = block.settings.text_color
+              assign button_border = block.settings.border_color
               if block.settings.style == 'outline'
                 assign button_bg = 'transparent'
-                assign button_text = 'var(--color-secondary-button-text)'
-                assign button_border = 'var(--color-secondary-button-border)'
-              endif
-              if block.settings.background_color == 'terracotta'
-                assign button_bg = settings.color_palette.color11
-              elsif block.settings.background_color == 'gold'
-                assign button_bg = settings.color_palette.color15
-              endif
-              if block.settings.text_color == 'foreground'
-                assign button_text = 'var(--color-foreground)'
-              elsif block.settings.text_color == 'background'
-                assign button_text = 'var(--color-background)'
-              endif
-              if block.settings.border_color == 'terracotta'
-                assign button_border = settings.color_palette.color11
-              elsif block.settings.border_color == 'gold'
-                assign button_border = settings.color_palette.color15
-              elsif block.settings.border_color == 'foreground'
-                assign button_border = 'var(--color-foreground)'
               endif
             %}
             {% if block.settings.label != blank %}
@@ -188,24 +168,63 @@
                 endif
               %}
               <div class="festive-split-hero__button-wrap" style="--fsh-button-align: {{ button_alignment }};">
-                {% if block.settings.url != blank %}<a class="festive-split-hero__button festive-split-hero__button--{{ block.settings.style }}" href="{{ block.settings.url }}" style="--fsh-button-bg: {{ button_bg }}; --fsh-button-text: {{ button_text }}; --fsh-button-border: {{ button_border }}; --fsh-button-font-size: {{ block.settings.font_size }}px;" {{ block.shopify_attributes }}>
-                {% else %}<span class="festive-split-hero__button festive-split-hero__button--{{ block.settings.style }}" aria-disabled="true" style="--fsh-button-bg: {{ button_bg }}; --fsh-button-text: {{ button_text }}; --fsh-button-border: {{ button_border }}; --fsh-button-font-size: {{ block.settings.font_size }}px;" {{ block.shopify_attributes }}>{% endif %}
-                  {{ block.settings.label }}
-                  {% if block.settings.show_arrow %}<svg class="festive-split-hero__button-arrow festive-split-hero__button-arrow--{{ block.settings.icon_position }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}
+                {% if block.settings.url != blank -%}
+                  <a
+                    class="festive-split-hero__button festive-split-hero__button--{{ block.settings.style }}"
+                    href="{{ block.settings.url }}"
+                    style="--fsh-button-bg: {{ button_bg }}; --fsh-button-text: {{ button_text }}; --fsh-button-border: {{ button_border }}; --fsh-button-font-size: {{ block.settings.font_size }}px;"
+                    {{ block.shopify_attributes }}
+                  >
+                {% else -%}
+                  <span
+                    class="festive-split-hero__button festive-split-hero__button--{{ block.settings.style }}"
+                    aria-disabled="true"
+                    style="--fsh-button-bg: {{ button_bg }}; --fsh-button-text: {{ button_text }}; --fsh-button-border: {{ button_border }}; --fsh-button-font-size: {{ block.settings.font_size }}px;"
+                    {{ block.shopify_attributes }}
+                  >
+                {%- endif %}
+                {{ block.settings.label }}
+                {% if block.settings.show_arrow %}
+                  <svg
+                    class="festive-split-hero__button-arrow festive-split-hero__button-arrow--{{ block.settings.icon_position }}"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                {% endif %}
                 {% if block.settings.url != blank %}</a>{% else %}</span>{% endif %}
               </div>
             {% endif %}
 
           {% when 'divider' %}
             {% if block.settings.enabled %}
-              <div class="festive-split-hero__divider festive-split-hero__divider--{{ block.settings.alignment }}" style="--fsh-divider-width: {{ block.settings.width }}%; --fsh-motif-size: {{ block.settings.motif_size }}px; --fsh-line-color: {{ block.settings.line_color }}; --fsh-motif-color: {{ block.settings.motif_color }}; --fsh-divider-space: {{ block.settings.spacing }}px;" {{ block.shopify_attributes }}>
-                <span class="festive-split-hero__divider-line"></span>{% render 'festive-split-hero-motif', motif: block.settings.motif, class: 'festive-split-hero__divider-motif' %}<span class="festive-split-hero__divider-line"></span>
+              <div
+                class="festive-split-hero__divider festive-split-hero__divider--{{ block.settings.alignment }}"
+                style="--fsh-divider-width: {{ block.settings.width }}%; --fsh-motif-size: {{ block.settings.motif_size }}px; --fsh-line-color: {{ block.settings.line_color }}; --fsh-motif-color: {{ block.settings.motif_color }}; --fsh-divider-space: {{ block.settings.spacing }}px;"
+                {{ block.shopify_attributes }}
+              >
+                <span class="festive-split-hero__divider-line"></span>
+                {%- render 'festive-split-hero-motif',
+                  motif: block.settings.motif,
+                  class: 'festive-split-hero__divider-motif'
+                -%}
+                <span class="festive-split-hero__divider-line"></span>
               </div>
             {% endif %}
 
           {% when 'floating_motif' %}
-            <div class="festive-split-hero__floating-motif{% if block.settings.animate %} festive-split-hero__floating-motif--animate{% endif %}" style="--fsh-motif-color: {{ block.settings.color }}; --fsh-motif-width: {{ block.settings.width }}px; --fsh-motif-top: {{ block.settings.top }}%; --fsh-motif-side: {{ block.settings.side }}%; --fsh-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fsh-motif-rotation: {{ block.settings.rotation }}deg;" aria-hidden="true" {{ block.shopify_attributes }}>
-              {% render 'festive-split-hero-motif', motif: block.settings.motif, class: 'festive-split-hero__floating-svg' %}
+            <div
+              class="festive-split-hero__floating-motif{% if block.settings.animate %} festive-split-hero__floating-motif--animate{% endif %}"
+              style="--fsh-motif-color: {{ block.settings.color }}; --fsh-motif-width: {{ block.settings.width }}px; --fsh-motif-top: {{ block.settings.top }}%; --fsh-motif-side: {{ block.settings.side }}%; --fsh-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fsh-motif-rotation: {{ block.settings.rotation }}deg;"
+              aria-hidden="true"
+              {{ block.shopify_attributes }}
+            >
+              {% render 'festive-split-hero-motif',
+                motif: block.settings.motif,
+                class: 'festive-split-hero__floating-svg'
+              %}
             </div>
         {% endcase %}
       {% endfor %}
@@ -221,105 +240,804 @@
   "tag": "section",
   "class": "section-wrapper",
   "settings": [
-    { "type": "select", "id": "content_position", "label": "Content position", "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }], "default": "right" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
-    { "type": "range", "id": "bottom_padding", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
-    { "type": "range", "id": "image_height", "label": "Desktop minimum height", "min": 420, "max": 960, "step": 20, "unit": "px", "default": 720 },
-    { "type": "select", "id": "content_alignment", "label": "Content vertical alignment", "options": [{ "value": "flex-start", "label": "Top" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Bottom" }], "default": "center" },
-    { "type": "checkbox", "id": "autoplay", "label": "Autoplay image slides", "default": true },
-    { "type": "range", "id": "autoplay_interval", "label": "Autoplay interval", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 },
-    { "type": "checkbox", "id": "show_pagination", "label": "Show image pagination dots", "default": true },
-    { "type": "range", "id": "image_overlay", "label": "Image overlay intensity", "min": 0, "max": 40, "step": 5, "unit": "%", "default": 0 },
-    { "type": "checkbox", "id": "show_section_motif", "label": "Show section corner motif", "default": false },
-    { "type": "text", "id": "slider_label", "label": "Slider accessible label", "default": "Festive collection images" }
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content position",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "color",
+      "id": "panel_color",
+      "label": "Content panel color",
+      "default": "#f7f1e3"
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Desktop minimum height",
+      "min": 420,
+      "max": 960,
+      "step": 20,
+      "unit": "px",
+      "default": 720
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content vertical alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay image slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "label": "Autoplay interval",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show image pagination dots",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "image_overlay",
+      "label": "Image overlay intensity",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_motif",
+      "label": "Show section corner motif",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "slider_label",
+      "label": "Slider accessible label",
+      "default": "Festive collection images"
+    }
   ],
   "blocks": [
-    { "type": "slide", "name": "Image slide", "settings": [
-      { "type": "image_picker", "id": "image", "label": "Image" },
-      { "type": "text", "id": "alt_text", "label": "Image alt text", "info": "Leave blank to use the image's alt text." }
-    ] },
-    { "type": "intro", "name": "Intro label", "settings": [
-      { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Festive wear for the whole family" },
-      { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
-      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "foreground", "label": "Foreground" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }, { "value": "background", "label": "Background" }, { "value": "muted", "label": "Subdued foreground" }], "default": "background" },
-      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 15 },
-      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 13 },
-      { "type": "select", "id": "label_background", "label": "Label background", "options": [{ "value": "scheme", "label": "Scheme primary button" }, { "value": "terracotta", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }, { "value": "transparent", "label": "Transparent" }], "default": "scheme" },
-      { "type": "select", "id": "label_shape", "label": "Label shape", "options": [{ "value": "pill", "label": "Pill" }, { "value": "rounded", "label": "Rounded" }, { "value": "plain", "label": "Plain text" }], "default": "pill" },
-      { "type": "checkbox", "id": "show_motif", "label": "Show motif above label", "default": true },
-      { "type": "select", "id": "motif", "label": "Motif", "options": [{ "value": "lotus", "label": "Lotus" }, { "value": "flower", "label": "Flower" }, { "value": "diamond", "label": "Diamond" }], "default": "lotus" }
-    ] },
-    { "type": "heading", "name": "Heading", "settings": [
-      { "type": "inline_richtext", "id": "text", "label": "Heading", "default": "Wear Your Roots. Celebrate Together." },
-      { "type": "select", "id": "heading_level", "label": "Heading level", "options": [{ "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }], "default": "h1" },
-      { "type": "select", "id": "font_role", "label": "Font", "options": [{ "value": "heading", "label": "Heading" }, { "value": "body", "label": "Body" }, { "value": "subheading", "label": "Subheading" }, { "value": "accent", "label": "Accent" }], "default": "heading" },
-      { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
-      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "foreground", "label": "Foreground" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }, { "value": "background", "label": "Background" }, { "value": "muted", "label": "Subdued foreground" }], "default": "foreground" },
-      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 32, "max": 88, "step": 2, "unit": "px", "default": 56 },
-      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 26, "max": 52, "step": 2, "unit": "px", "default": 38 },
-      { "type": "range", "id": "line_height", "label": "Line height", "min": 90, "max": 140, "step": 5, "unit": "%", "default": 105 }
-    ] },
-    { "type": "subheading", "name": "Subheading", "settings": [
-      { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Every festival deserves to become a family memory." },
-      { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
-      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "foreground", "label": "Foreground" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }, { "value": "background", "label": "Background" }, { "value": "muted", "label": "Subdued foreground" }], "default": "foreground" },
-      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 18, "max": 40, "step": 1, "unit": "px", "default": 26 },
-      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 16, "max": 30, "step": 1, "unit": "px", "default": 20 }
-    ] },
-    { "type": "description", "name": "Description", "settings": [
-      { "type": "richtext", "id": "text", "label": "Description", "default": "<p>Comfortable celebration wear for women, men and children, inspired by India's beautiful regional crafts and traditions.</p>" },
-      { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
-      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "foreground", "label": "Foreground" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }, { "value": "background", "label": "Background" }, { "value": "muted", "label": "Subdued foreground" }], "default": "foreground" },
-      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 14, "max": 24, "step": 1, "unit": "px", "default": 17 },
-      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 14, "max": 20, "step": 1, "unit": "px", "default": 15 },
-      { "type": "range", "id": "line_height", "label": "Line height", "min": 120, "max": 180, "step": 5, "unit": "%", "default": 145 }
-    ] },
-    { "type": "button", "name": "CTA button", "settings": [
-      { "type": "inline_richtext", "id": "label", "label": "Label", "default": "Shop bestsellers" },
-      { "type": "url", "id": "url", "label": "Link" },
-      { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
-      { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "filled", "label": "Filled" }, { "value": "outline", "label": "Outline" }], "default": "filled" },
-      { "type": "select", "id": "background_color", "label": "Background color", "options": [{ "value": "scheme", "label": "Scheme primary button" }, { "value": "terracotta", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }], "default": "scheme" },
-      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "scheme", "label": "Scheme button text" }, { "value": "foreground", "label": "Foreground" }, { "value": "background", "label": "Background" }], "default": "scheme" },
-      { "type": "select", "id": "border_color", "label": "Border color", "options": [{ "value": "scheme", "label": "Scheme button border" }, { "value": "foreground", "label": "Foreground" }, { "value": "terracotta", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }], "default": "scheme" },
-      { "type": "range", "id": "font_size", "label": "Font size", "min": 14, "max": 22, "step": 1, "unit": "px", "default": 16 },
-      { "type": "checkbox", "id": "show_arrow", "label": "Show arrow icon", "default": true },
-      { "type": "select", "id": "icon_position", "label": "Icon position", "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }], "default": "right" }
-    ] },
-    { "type": "divider", "name": "Motif divider", "settings": [
-      { "type": "checkbox", "id": "enabled", "label": "Show divider", "default": true },
-      { "type": "select", "id": "motif", "label": "Motif", "options": [{ "value": "lotus", "label": "Lotus" }, { "value": "flower", "label": "Flower" }, { "value": "diamond", "label": "Diamond" }], "default": "lotus" },
-      { "type": "color", "id": "motif_color", "label": "Motif color", "default": "#E8A53A" },
-      { "type": "color", "id": "line_color", "label": "Line color", "default": "#E8A53A" },
-      { "type": "range", "id": "width", "label": "Width", "min": 40, "max": 100, "step": 5, "unit": "%", "default": 80 },
-      { "type": "range", "id": "motif_size", "label": "Motif size", "min": 20, "max": 56, "step": 2, "unit": "px", "default": 36 },
-      { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
-      { "type": "range", "id": "spacing", "label": "Vertical spacing", "min": 0, "max": 48, "step": 4, "unit": "px", "default": 16 }
-    ] },
-    { "type": "floating_motif", "name": "Floating motif", "settings": [
-      { "type": "select", "id": "motif", "label": "Motif", "options": [{ "value": "lotus", "label": "Lotus" }, { "value": "flower", "label": "Flower" }, { "value": "diamond", "label": "Diamond" }], "default": "flower" },
-      { "type": "color", "id": "color", "label": "Motif color", "default": "#E8A53A" },
-      { "type": "range", "id": "width", "label": "Size", "min": 40, "max": 220, "step": 10, "unit": "px", "default": 120 },
-      { "type": "range", "id": "top", "label": "Vertical position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 10 },
-      { "type": "range", "id": "side", "label": "Horizontal position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 90 },
-      { "type": "range", "id": "opacity", "label": "Opacity", "min": 10, "max": 60, "step": 5, "unit": "%", "default": 20 },
-      { "type": "range", "id": "rotation", "label": "Rotation", "min": -45, "max": 45, "step": 5, "default": 0 },
-      { "type": "checkbox", "id": "animate", "label": "Subtle motion", "default": false }
-    ] }
+    {
+      "type": "slide",
+      "name": "Image slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Image alt text",
+          "info": "Leave blank to use the image's alt text."
+        }
+      ]
+    },
+    {
+      "type": "intro",
+      "name": "Intro label",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Festive wear for the whole family"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#f7f1e3"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Desktop font size",
+          "min": 12,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "mobile_font_size",
+          "label": "Mobile font size",
+          "min": 12,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 13
+        },
+        {
+          "type": "color",
+          "id": "label_background",
+          "label": "Label background",
+          "default": "#6B1F2A"
+        },
+        {
+          "type": "select",
+          "id": "label_shape",
+          "label": "Label shape",
+          "options": [
+            {
+              "value": "pill",
+              "label": "Pill"
+            },
+            {
+              "value": "rounded",
+              "label": "Rounded"
+            },
+            {
+              "value": "plain",
+              "label": "Plain text"
+            }
+          ],
+          "default": "pill"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_motif",
+          "label": "Show motif above label",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "motif",
+          "label": "Motif",
+          "options": [
+            {
+              "value": "lotus",
+              "label": "Lotus"
+            },
+            {
+              "value": "flower",
+              "label": "Flower"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            }
+          ],
+          "default": "lotus"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Heading",
+          "default": "Wear Your Roots. Celebrate Together."
+        },
+        {
+          "type": "select",
+          "id": "heading_level",
+          "label": "Heading level",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            }
+          ],
+          "default": "h1"
+        },
+        {
+          "type": "select",
+          "id": "font_role",
+          "label": "Font",
+          "options": [
+            {
+              "value": "heading",
+              "label": "Heading"
+            },
+            {
+              "value": "body",
+              "label": "Body"
+            },
+            {
+              "value": "subheading",
+              "label": "Subheading"
+            },
+            {
+              "value": "accent",
+              "label": "Accent"
+            }
+          ],
+          "default": "heading"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Desktop font size",
+          "min": 32,
+          "max": 88,
+          "step": 2,
+          "unit": "px",
+          "default": 56
+        },
+        {
+          "type": "range",
+          "id": "mobile_font_size",
+          "label": "Mobile font size",
+          "min": 26,
+          "max": 52,
+          "step": 2,
+          "unit": "px",
+          "default": 38
+        },
+        {
+          "type": "range",
+          "id": "line_height",
+          "label": "Line height",
+          "min": 90,
+          "max": 140,
+          "step": 5,
+          "unit": "%",
+          "default": 105
+        }
+      ]
+    },
+    {
+      "type": "subheading",
+      "name": "Subheading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Every festival deserves to become a family memory."
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Desktop font size",
+          "min": 18,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 26
+        },
+        {
+          "type": "range",
+          "id": "mobile_font_size",
+          "label": "Mobile font size",
+          "min": 16,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description",
+          "default": "<p>Comfortable celebration wear for women, men and children, inspired by India's beautiful regional crafts and traditions.</p>"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Desktop font size",
+          "min": 14,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 17
+        },
+        {
+          "type": "range",
+          "id": "mobile_font_size",
+          "label": "Mobile font size",
+          "min": 14,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "line_height",
+          "label": "Line height",
+          "min": 120,
+          "max": 180,
+          "step": 5,
+          "unit": "%",
+          "default": 145
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "CTA button",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "label",
+          "label": "Label",
+          "default": "Shop bestsellers"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            {
+              "value": "filled",
+              "label": "Filled"
+            },
+            {
+              "value": "outline",
+              "label": "Outline"
+            }
+          ],
+          "default": "filled"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background color",
+          "default": "#6B1F2A"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#f7f1e3"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Border color",
+          "default": "#6B1F2A"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Font size",
+          "min": 14,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "checkbox",
+          "id": "show_arrow",
+          "label": "Show arrow icon",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "icon_position",
+          "label": "Icon position",
+          "options": [
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            }
+          ],
+          "default": "right"
+        }
+      ]
+    },
+    {
+      "type": "divider",
+      "name": "Motif divider",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "Show divider",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "motif",
+          "label": "Motif",
+          "options": [
+            {
+              "value": "lotus",
+              "label": "Lotus"
+            },
+            {
+              "value": "flower",
+              "label": "Flower"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            }
+          ],
+          "default": "lotus"
+        },
+        {
+          "type": "color",
+          "id": "motif_color",
+          "label": "Motif color",
+          "default": "#E8A53A"
+        },
+        {
+          "type": "color",
+          "id": "line_color",
+          "label": "Line color",
+          "default": "#E8A53A"
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "label": "Width",
+          "min": 40,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 80
+        },
+        {
+          "type": "range",
+          "id": "motif_size",
+          "label": "Motif size",
+          "min": 20,
+          "max": 56,
+          "step": 2,
+          "unit": "px",
+          "default": 36
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "range",
+          "id": "spacing",
+          "label": "Vertical spacing",
+          "min": 0,
+          "max": 48,
+          "step": 4,
+          "unit": "px",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "floating_motif",
+      "name": "Floating motif",
+      "settings": [
+        {
+          "type": "select",
+          "id": "motif",
+          "label": "Motif",
+          "options": [
+            {
+              "value": "lotus",
+              "label": "Lotus"
+            },
+            {
+              "value": "flower",
+              "label": "Flower"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            }
+          ],
+          "default": "flower"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Motif color",
+          "default": "#E8A53A"
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "label": "Size",
+          "min": 40,
+          "max": 220,
+          "step": 10,
+          "unit": "px",
+          "default": 120
+        },
+        {
+          "type": "range",
+          "id": "top",
+          "label": "Vertical position",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "side",
+          "label": "Horizontal position",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 90
+        },
+        {
+          "type": "range",
+          "id": "opacity",
+          "label": "Opacity",
+          "min": 10,
+          "max": 60,
+          "step": 5,
+          "unit": "%",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "rotation",
+          "label": "Rotation",
+          "min": -45,
+          "max": 45,
+          "step": 5,
+          "default": 0
+        },
+        {
+          "type": "checkbox",
+          "id": "animate",
+          "label": "Subtle motion",
+          "default": false
+        }
+      ]
+    }
   ],
   "max_blocks": 25,
   "presets": [
-    { "name": "Festive split hero", "category": "Banners", "blocks": [
-      { "type": "slide" },
-      { "type": "intro" },
-      { "type": "heading" },
-      { "type": "subheading" },
-      { "type": "divider" },
-      { "type": "description" },
-      { "type": "button" },
-      { "type": "button", "settings": { "label": "Explore collections", "style": "outline", "show_arrow": false } },
-      { "type": "floating_motif" }
-    ] }
+    {
+      "name": "Festive split hero",
+      "category": "Banners",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "intro"
+        },
+        {
+          "type": "heading"
+        },
+        {
+          "type": "subheading"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "button"
+        },
+        {
+          "type": "button",
+          "settings": {
+            "label": "Explore collections",
+            "style": "outline",
+            "show_arrow": false
+          }
+        },
+        {
+          "type": "floating_motif"
+        }
+      ]
+    }
   ]
 }
 {% endschema %}

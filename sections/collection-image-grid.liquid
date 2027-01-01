@@ -5,8 +5,11 @@
 %}
 
 <section
-  class="collection-image-grid color-{{ section.settings.color_scheme }}"
+  id="CollectionImageGrid-{{ section.id }}"
+  class="collection-image-grid"
   style="
+    --color-background: {{ section.settings.background_color }};
+    --color-foreground: {{ section.settings.text_color }};
     --cig-columns-desktop: {{ section.settings.columns_desktop }};
     --cig-columns-mobile: {{ section.settings.columns_mobile }};
     --cig-gap: {{ section.settings.grid_gap }}px;
@@ -27,7 +30,10 @@
     --cig-name-align: {{ section.settings.collection_name_alignment }};
   "
 >
-  <div class="collection-image-grid__inner section section--page-width">
+  <div
+    class="collection-image-grid__inner section section--page-width section-resource-list spacing-style gap-style"
+    style="display: grid;"
+  >
     {% if section.settings.show_eyebrow and section.settings.eyebrow != blank %}
       <p class="collection-image-grid__eyebrow">{{ section.settings.eyebrow }}</p>
     {% endif %}
@@ -153,10 +159,16 @@
   ],
   "settings": [
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Color scheme",
-      "default": "scheme-1"
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background color",
+      "default": "#f7f1e3"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Default text color",
+      "default": "#000000"
     },
     {
       "type": "checkbox",
@@ -174,7 +186,8 @@
     {
       "type": "color",
       "id": "eyebrow_color",
-      "label": "Eyebrow color"
+      "label": "Eyebrow color",
+      "default": "#333333"
     },
     {
       "type": "range",
@@ -191,10 +204,22 @@
       "id": "eyebrow_weight",
       "label": "Eyebrow font weight",
       "options": [
-        { "value": "400", "label": "Regular" },
-        { "value": "500", "label": "Medium" },
-        { "value": "600", "label": "Semibold" },
-        { "value": "700", "label": "Bold" }
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
       ],
       "default": "500"
     },
@@ -203,9 +228,18 @@
       "id": "eyebrow_alignment",
       "label": "Eyebrow alignment",
       "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "center", "label": "Center" },
-        { "value": "right", "label": "Right" }
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
       ],
       "default": "left"
     },
@@ -218,7 +252,8 @@
     {
       "type": "color",
       "id": "heading_color",
-      "label": "Heading color"
+      "label": "Heading color",
+      "default": "#000000"
     },
     {
       "type": "range",
@@ -245,10 +280,22 @@
       "id": "heading_weight",
       "label": "Heading font weight",
       "options": [
-        { "value": "400", "label": "Regular" },
-        { "value": "500", "label": "Medium" },
-        { "value": "600", "label": "Semibold" },
-        { "value": "700", "label": "Bold" }
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
       ],
       "default": "600"
     },
@@ -257,9 +304,18 @@
       "id": "heading_alignment",
       "label": "Heading alignment",
       "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "center", "label": "Center" },
-        { "value": "right", "label": "Right" }
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
       ],
       "default": "left"
     },
@@ -272,7 +328,8 @@
     {
       "type": "color",
       "id": "collection_name_color",
-      "label": "Collection name color"
+      "label": "Collection name color",
+      "default": "#000000"
     },
     {
       "type": "range",
@@ -289,10 +346,22 @@
       "id": "collection_name_weight",
       "label": "Collection name font weight",
       "options": [
-        { "value": "400", "label": "Regular" },
-        { "value": "500", "label": "Medium" },
-        { "value": "600", "label": "Semibold" },
-        { "value": "700", "label": "Bold" }
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
       ],
       "default": "500",
       "visible_if": "{{ section.settings.show_collection_name }}"
@@ -302,9 +371,18 @@
       "id": "collection_name_alignment",
       "label": "Collection name alignment",
       "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "center", "label": "Center" },
-        { "value": "right", "label": "Right" }
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
       ],
       "default": "left",
       "visible_if": "{{ section.settings.show_collection_name }}"
@@ -314,12 +392,30 @@
       "id": "image_shape",
       "label": "Collection image shape",
       "options": [
-        { "value": "square", "label": "Square" },
-        { "value": "creative", "label": "Creative" },
-        { "value": "round", "label": "Round" },
-        { "value": "portrait", "label": "Portrait" },
-        { "value": "landscape", "label": "Landscape" },
-        { "value": "original", "label": "Original" }
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "creative",
+          "label": "Creative"
+        },
+        {
+          "value": "round",
+          "label": "Round"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        },
+        {
+          "value": "original",
+          "label": "Original"
+        }
       ],
       "default": "portrait"
     },
@@ -328,12 +424,30 @@
       "id": "creative_shape",
       "label": "Creative shape style",
       "options": [
-        { "value": "organic-blob", "label": "Organic blob" },
-        { "value": "arch", "label": "Arch" },
-        { "value": "wave", "label": "Wave" },
-        { "value": "flower", "label": "Flower" },
-        { "value": "diagonal", "label": "Diagonal" },
-        { "value": "random", "label": "Random" }
+        {
+          "value": "organic-blob",
+          "label": "Organic blob"
+        },
+        {
+          "value": "arch",
+          "label": "Arch"
+        },
+        {
+          "value": "wave",
+          "label": "Wave"
+        },
+        {
+          "value": "flower",
+          "label": "Flower"
+        },
+        {
+          "value": "diagonal",
+          "label": "Diagonal"
+        },
+        {
+          "value": "random",
+          "label": "Random"
+        }
       ],
       "default": "random",
       "visible_if": "{{ section.settings.image_shape == 'creative' }}"
@@ -392,10 +506,18 @@
       "name": "Collection image grid",
       "category": "Collections",
       "blocks": [
-        { "type": "collection" },
-        { "type": "collection" },
-        { "type": "collection" },
-        { "type": "collection" }
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
       ]
     }
   ]
