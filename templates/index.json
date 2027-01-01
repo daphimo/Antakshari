@@ -9,6 +9,163 @@
  */
 {
   "sections": {
+    "festive_split_hero_D63mHn": {
+      "type": "festive-split-hero",
+      "blocks": {
+        "slide_DMP6e8": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/20261230_Hero_Section_Festive_Indian_Family_Celebration.png",
+            "alt_text": "Wear Your Roots. Celebrate Together."
+          }
+        },
+        "slide_kKwRLe": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/20261230_Hero_Section_Festive_Indian_Family_Celebration.png",
+            "alt_text": "Wear Your Roots. Celebrate Together."
+          }
+        },
+        "slide_9cGbzC": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/20261230_Hero_Section_Festive_Indian_Family_Celebration.png",
+            "alt_text": "Wear Your Roots. Celebrate Together."
+          }
+        },
+        "intro_DiHmhD": {
+          "type": "intro",
+          "settings": {
+            "text": "Festive wear for the whole family",
+            "alignment": "left",
+            "text_color": "background",
+            "font_size": 15,
+            "mobile_font_size": 13,
+            "label_background": "scheme",
+            "label_shape": "pill",
+            "show_motif": false,
+            "motif": "diamond"
+          }
+        },
+        "heading_Cbb66c": {
+          "type": "heading",
+          "settings": {
+            "text": "Wear Your Roots. Celebrate Together.",
+            "heading_level": "h1",
+            "font_role": "heading",
+            "alignment": "center",
+            "text_color": "foreground",
+            "font_size": 56,
+            "mobile_font_size": 38,
+            "line_height": 105
+          }
+        },
+        "subheading_LJJVjB": {
+          "type": "subheading",
+          "settings": {
+            "text": "Every festival deserves to become a family memory.",
+            "alignment": "center",
+            "text_color": "foreground",
+            "font_size": 26,
+            "mobile_font_size": 20
+          }
+        },
+        "divider_pQjPHL": {
+          "type": "divider",
+          "settings": {
+            "enabled": true,
+            "motif": "lotus",
+            "motif_color": "#E8A53A",
+            "line_color": "#E8A53A",
+            "width": 80,
+            "motif_size": 36,
+            "alignment": "center",
+            "spacing": 16
+          }
+        },
+        "description_ng4pXF": {
+          "type": "description",
+          "settings": {
+            "text": "<p>Comfortable celebration wear for women, men and children, inspired by India's beautiful regional crafts and traditions.</p>",
+            "alignment": "center",
+            "text_color": "foreground",
+            "font_size": 17,
+            "mobile_font_size": 15,
+            "line_height": 145
+          }
+        },
+        "button_wQ4bWP": {
+          "type": "button",
+          "settings": {
+            "label": "Shop bestsellers",
+            "url": "",
+            "alignment": "center",
+            "style": "filled",
+            "background_color": "scheme",
+            "text_color": "scheme",
+            "border_color": "scheme",
+            "font_size": 16,
+            "show_arrow": true,
+            "icon_position": "right"
+          }
+        },
+        "button_T4jXnd": {
+          "type": "button",
+          "settings": {
+            "label": "Explore collections",
+            "url": "",
+            "alignment": "center",
+            "style": "outline",
+            "background_color": "scheme",
+            "text_color": "scheme",
+            "border_color": "scheme",
+            "font_size": 16,
+            "show_arrow": false,
+            "icon_position": "right"
+          }
+        },
+        "floating_motif_qJpafh": {
+          "type": "floating_motif",
+          "settings": {
+            "motif": "flower",
+            "color": "#E8A53A",
+            "width": 120,
+            "top": 10,
+            "side": 90,
+            "opacity": 20,
+            "rotation": 0,
+            "animate": false
+          }
+        }
+      },
+      "block_order": [
+        "slide_DMP6e8",
+        "slide_kKwRLe",
+        "slide_9cGbzC",
+        "intro_DiHmhD",
+        "heading_Cbb66c",
+        "subheading_LJJVjB",
+        "divider_pQjPHL",
+        "description_ng4pXF",
+        "button_wQ4bWP",
+        "button_T4jXnd",
+        "floating_motif_qJpafh"
+      ],
+      "name": "Festive split hero",
+      "settings": {
+        "content_position": "right",
+        "color_scheme": "",
+        "bottom_padding": 0,
+        "image_height": 720,
+        "content_alignment": "center",
+        "autoplay": true,
+        "autoplay_interval": 6,
+        "show_pagination": false,
+        "image_overlay": 0,
+        "show_section_motif": false,
+        "slider_label": "Festive collection images"
+      }
+    },
     "hero_slider_horizon_tgC4cE": {
       "type": "hero-slider-horizon",
       "blocks": {
@@ -759,8 +916,11 @@
       ],
       "name": "Festival calendar",
       "settings": {
+        "color_scheme": "",
         "eyebrow": "This season",
         "heading": "Everything you need for this festival",
+        "desktop_image_ratio": "landscape",
+        "mobile_image_ratio": "portrait",
         "perPageDesktop": 5,
         "perPageMobile": 1.5,
         "perMove": 1,
@@ -1377,9 +1537,9 @@
                       "static": true,
                       "settings": {
                         "style_class": "button-custom",
-                        "custom_button_background": "#6B1F2A",
-                        "custom_button_text": "#FFFFFF",
-                        "custom_button_border": "#6B1F2A"
+                        "custom_button_background": "#6b1f2a",
+                        "custom_button_text": "#ffffff",
+                        "custom_button_border": "#6b1f2a"
                       },
                       "blocks": {}
                     },
@@ -1836,6 +1996,7 @@
     }
   },
   "order": [
+    "festive_split_hero_D63mHn",
     "hero_slider_horizon_tgC4cE",
     "festival_calendar_tEEzee",
     "section_AkXQkb",
