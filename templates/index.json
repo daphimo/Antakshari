@@ -37,7 +37,7 @@
           "type": "intro",
           "settings": {
             "text": "Festive wear for the whole family",
-            "alignment": "left",
+            "alignment": "center",
             "text_color": "background",
             "font_size": 15,
             "mobile_font_size": 13,
@@ -53,7 +53,7 @@
             "text": "Wear Your Roots. Celebrate Together.",
             "heading_level": "h1",
             "font_role": "heading",
-            "alignment": "start",
+            "alignment": "center",
             "text_color": "foreground",
             "font_size": 40,
             "mobile_font_size": 38,
