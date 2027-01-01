@@ -62,6 +62,15 @@
 
 .festive-brand-story__highlight { padding: var(--fbs-highlight-padding-y) var(--fbs-highlight-padding-x); border: var(--style-border-width) solid var(--fbs-highlight-border); border-radius: var(--fbs-highlight-radius); background: var(--fbs-highlight-background); font-family: var(--font-heading--family); font-size: var(--fbs-font-size); font-weight: var(--fbs-font-weight); line-height: var(--fbs-line-height, 1.4); }
 .festive-brand-story__highlight--no-border { border-color: transparent; }
+.festive-brand-story__buttons { display: flex; flex: 0 0 100%; flex-wrap: wrap; gap: var(--gap-sm); }
+.festive-brand-story__buttons--left { justify-content: flex-start; }
+.festive-brand-story__buttons--center { justify-content: center; }
+.festive-brand-story__buttons--right { justify-content: flex-end; }
+.festive-brand-story__button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.75rem 1.5rem; border: 1px solid var(--fbs-button-background); border-radius: var(--style-border-radius-buttons, 0); color: var(--fbs-button-text); background: var(--fbs-button-background); font: inherit; text-align: center; text-decoration: none; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+.festive-brand-story__button--outline { color: var(--fbs-button-text); background: transparent; }
+.festive-brand-story__button:hover { color: var(--fbs-button-background); background: var(--fbs-button-text); }
+.festive-brand-story__button--outline:hover { color: var(--fbs-button-text); background: var(--fbs-button-background); }
+.festive-brand-story__button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .festive-brand-story__floating-motif { position: absolute; z-index: 0; top: var(--fbs-motif-y); left: var(--fbs-motif-x); display: block; width: min(var(--fbs-motif-width), 30%); height: var(--fbs-motif-height); color: var(--fbs-motif-color); opacity: var(--fbs-motif-opacity); transform: translate(-50%, -50%) rotate(var(--fbs-motif-rotation)); pointer-events: none; }
 .festive-brand-story__floating-svg { display: block; width: 100%; height: 100%; }
 .festive-brand-story__floating-image { object-fit: contain; }

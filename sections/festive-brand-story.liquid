@@ -63,6 +63,20 @@
           {% when 'highlight' %}
             <div class="festive-brand-story__highlight{% unless block.settings.show_border %} festive-brand-story__highlight--no-border{% endunless %}" style="--fbs-text-color: {{ block.settings.text_color }}; --fbs-highlight-background: color-mix(in srgb, {{ block.settings.background_color }} {{ block.settings.background_opacity }}%, var(--color-background)); --fbs-highlight-border: {{ block.settings.border_color }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-highlight-padding-x: {{ block.settings.padding_horizontal }}px; --fbs-highlight-padding-y: {{ block.settings.padding_vertical }}px; --fbs-highlight-radius: {{ block.settings.border_radius }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
 
+          {% when 'buttons' %}
+            <div class="festive-brand-story__buttons festive-brand-story__buttons--{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+              {% for button_number in (1..2) %}
+                {% capture label_key %}button_{{ button_number }}_label{% endcapture %}
+                {% capture link_key %}button_{{ button_number }}_link{% endcapture %}
+                {% capture style_key %}button_{{ button_number }}_style{% endcapture %}
+                {% capture text_color_key %}button_{{ button_number }}_text_color{% endcapture %}
+                {% capture background_color_key %}button_{{ button_number }}_background_color{% endcapture %}
+                {% if block.settings[label_key] != blank %}
+                  <a class="festive-brand-story__button festive-brand-story__button--{{ block.settings[style_key] }}" href="{{ block.settings[link_key] | default: '#' }}" style="--fbs-button-text: {{ block.settings[text_color_key] }}; --fbs-button-background: {{ block.settings[background_color_key] }};">{{ block.settings[label_key] }}</a>
+                {% endif %}
+              {% endfor %}
+            </div>
+
           {% when 'floating_motif' %}
             {% if section.settings.show_floating_motifs %}
             <span class="festive-brand-story__floating-motif{% if block.settings.animate %} festive-brand-story__floating-motif--animated{% endif %}" style="--fbs-motif-color: {{ block.settings.color }}; --fbs-motif-width: {{ block.settings.width }}px; --fbs-motif-height: {{ block.settings.height }}px; --fbs-motif-x: {{ block.settings.position_x }}%; --fbs-motif-y: {{ block.settings.position_y }}%; --fbs-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fbs-motif-rotation: {{ block.settings.rotation }}deg;" aria-hidden="true" {{ block.shopify_attributes }}>{% if block.settings.motif_image != blank %}{{ block.settings.motif_image | image_url: width: 480 | image_tag: class: 'festive-brand-story__floating-svg festive-brand-story__floating-image', alt: '', loading: 'lazy' }}{% else %}{% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__floating-svg' %}{% endif %}</span>
@@ -1165,6 +1179,23 @@
           "label": "Subtle animation",
           "default": false
         }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "Buttons (up to 2)",
+      "settings": [
+        { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+        { "type": "text", "id": "button_1_label", "label": "Button 1 label", "default": "Shop now" },
+        { "type": "url", "id": "button_1_link", "label": "Button 1 link" },
+        { "type": "select", "id": "button_1_style", "label": "Button 1 type", "options": [{ "value": "solid", "label": "Solid" }, { "value": "outline", "label": "Outline" }], "default": "solid" },
+        { "type": "color", "id": "button_1_text_color", "label": "Button 1 text color", "default": "#FFFFFF" },
+        { "type": "color", "id": "button_1_background_color", "label": "Button 1 background color", "default": "#C56B3E" },
+        { "type": "text", "id": "button_2_label", "label": "Button 2 label" },
+        { "type": "url", "id": "button_2_link", "label": "Button 2 link" },
+        { "type": "select", "id": "button_2_style", "label": "Button 2 type", "options": [{ "value": "solid", "label": "Solid" }, { "value": "outline", "label": "Outline" }], "default": "outline" },
+        { "type": "color", "id": "button_2_text_color", "label": "Button 2 text color", "default": "#C56B3E" },
+        { "type": "color", "id": "button_2_background_color", "label": "Button 2 background color", "default": "#FFFFFF" }
       ]
     }
   ],

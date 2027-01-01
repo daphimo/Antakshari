@@ -74,9 +74,10 @@
           "type": "divider",
           "settings": {
             "enabled": true,
+            "motif_image": "shopify://shop_images/lotus-svgrepo-com_f748792c-09b5-4add-a5ed-ec8a1dcfaa84.svg",
             "motif": "lotus",
-            "motif_color": "#e8a53a",
-            "line_color": "#e8a53a",
+            "motif_color": "#6B1F2A",
+            "line_color": "#6B1F2A",
             "width": 80,
             "motif_size": 36,
             "alignment": "center",
@@ -97,7 +98,7 @@
         "button_wQ4bWP": {
           "type": "button",
           "settings": {
-            "label": "Shop bestsellers",
+            "label": "Shop Bestsellers",
             "url": "shopify://collections/best-sellers",
             "alignment": "start",
             "style": "filled",
@@ -112,29 +113,16 @@
         "button_T4jXnd": {
           "type": "button",
           "settings": {
-            "label": "Explore collections",
+            "label": "Explore Collections",
             "url": "shopify://collections",
             "alignment": "start",
             "style": "outline",
             "background_color": "#6b1f2a",
-            "text_color": "#6B1F2A",
+            "text_color": "#6b1f2a",
             "border_color": "#6b1f2a",
             "font_size": 16,
             "show_arrow": false,
             "icon_position": "right"
-          }
-        },
-        "floating_motif_qJpafh": {
-          "type": "floating_motif",
-          "settings": {
-            "motif": "flower",
-            "color": "#e8a53a",
-            "width": 120,
-            "top": 10,
-            "side": 90,
-            "opacity": 20,
-            "rotation": 0,
-            "animate": false
           }
         }
       },
@@ -148,8 +136,7 @@
         "divider_pQjPHL",
         "description_ng4pXF",
         "button_wQ4bWP",
-        "button_T4jXnd",
-        "floating_motif_qJpafh"
+        "button_T4jXnd"
       ],
       "name": "Festive split hero",
       "settings": {
@@ -1130,9 +1117,10 @@
           "type": "divider",
           "settings": {
             "visible": true,
+            "motif_image": "shopify://shop_images/lotus-svgrepo-com_f748792c-09b5-4add-a5ed-ec8a1dcfaa84.svg",
             "motif": "lotus",
-            "motif_color": "#e8a53a",
-            "line_color": "#e8a53a",
+            "motif_color": "{{ settings.color_palette.foreground }}",
+            "line_color": "#6B1F2A",
             "width": 80,
             "motif_size": 36,
             "alignment": "center",
@@ -1169,10 +1157,91 @@
         "question_LnBrXP": {
           "type": "question",
           "settings": {
-            "text": "Add a question or feature",
+            "text": "What should I wear for this festival?",
             "icon": "lotus",
+            "custom_icon": "shopify://shop_images/hanger-svgrepo-com.svg",
             "icon_color": "#c56b3e",
-            "icon_background": "#e8a53a",
+            "icon_background": "{{ settings.color_palette.color8 }}",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "#000000",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "question_AgMFFd": {
+          "type": "question",
+          "settings": {
+            "text": "Can I look beautiful and still feel comfortable all day?",
+            "icon": "lotus",
+            "custom_icon": "shopify://shop_images/lotus_inline.svg",
+            "icon_color": "#c56b3e",
+            "icon_background": "{{ settings.color_palette.color8 }}",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "#000000",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "question_npfwyA": {
+          "type": "question",
+          "settings": {
+            "text": "Can what I wear reflect our culture and traditions?",
+            "icon": "lotus",
+            "custom_icon": "shopify://shop_images/taj-mahal-india-svgrepo-com.svg",
+            "icon_color": "#c56b3e",
+            "icon_background": "{{ settings.color_palette.color8 }}",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "#000000",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "question_yxgWAH": {
+          "type": "question",
+          "settings": {
+            "text": "How do I pass our heritage and traditions on to my children?",
+            "icon": "lotus",
+            "custom_icon": "shopify://shop_images/people-svgrepo-com.svg",
+            "icon_color": "#c56b3e",
+            "icon_background": "{{ settings.color_palette.color8 }}",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "#000000",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "question_mWRR3f": {
+          "type": "question",
+          "settings": {
+            "text": "How do we create beautiful memories together as a family?",
+            "icon": "lotus",
+            "custom_icon": "shopify://shop_images/heart-svgrepo-com.svg",
+            "icon_color": "#c56b3e",
+            "icon_background": "{{ settings.color_palette.color8 }}",
             "icon_background_opacity": 15,
             "icon_size": 28,
             "icon_container_size": 48,
@@ -1189,9 +1258,10 @@
           "type": "divider",
           "settings": {
             "visible": true,
+            "motif_image": "shopify://shop_images/lotus-svgrepo-com_f748792c-09b5-4add-a5ed-ec8a1dcfaa84.svg",
             "motif": "lotus",
-            "motif_color": "#e8a53a",
-            "line_color": "#e8a53a",
+            "motif_color": "{{ settings.color_palette.foreground }}",
+            "line_color": "#6B1F2A",
             "width": 80,
             "motif_size": 36,
             "alignment": "center",
@@ -1229,8 +1299,8 @@
           "settings": {
             "text": "<p>So you can wear your roots, celebrate your heritage, and create memories that your family will cherish for generations.</p>",
             "alignment": "center",
-            "text_color": "#c56b3e",
-            "background_color": "#e8a53a",
+            "text_color": "#6B1F2A",
+            "background_color": "{{ settings.color_palette.color8 }}",
             "background_opacity": 15,
             "font_size": 19,
             "mobile_font_size": 17,
@@ -1247,28 +1317,15 @@
           "type": "divider",
           "settings": {
             "visible": true,
+            "motif_image": "shopify://shop_images/lotus-svgrepo-com_f748792c-09b5-4add-a5ed-ec8a1dcfaa84.svg",
             "motif": "lotus",
-            "motif_color": "#e8a53a",
-            "line_color": "#e8a53a",
+            "motif_color": "#6B1F2A",
+            "line_color": "#6B1F2A",
             "width": 80,
             "motif_size": 36,
             "alignment": "center",
             "spacing_top": 8,
             "spacing_bottom": 8
-          }
-        },
-        "floating_motif_hgkwAD": {
-          "type": "floating_motif",
-          "settings": {
-            "motif": "flower",
-            "color": "#e8a53a",
-            "width": 100,
-            "height": 100,
-            "opacity": 15,
-            "rotation": 0,
-            "position_x": 90,
-            "position_y": 10,
-            "animate": false
           }
         }
       },
@@ -1277,12 +1334,15 @@
         "heading_XqXqyX",
         "supporting_heading_raJymn",
         "question_LnBrXP",
+        "question_AgMFFd",
+        "question_npfwyA",
+        "question_yxgWAH",
+        "question_mWRR3f",
         "divider_mqnMaX",
         "brand_heading_UzH7Px",
         "brand_description_C3yjGN",
         "highlight_hy6PTX",
-        "divider_HJhNhz",
-        "floating_motif_hgkwAD"
+        "divider_HJhNhz"
       ],
       "name": "Festive brand story",
       "settings": {
