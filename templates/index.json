@@ -53,9 +53,9 @@
             "text": "Wear Your Roots. Celebrate Together.",
             "heading_level": "h1",
             "font_role": "heading",
-            "alignment": "center",
+            "alignment": "start",
             "text_color": "foreground",
-            "font_size": 56,
+            "font_size": 40,
             "mobile_font_size": 38,
             "line_height": 105
           }
@@ -75,8 +75,8 @@
           "settings": {
             "enabled": true,
             "motif": "lotus",
-            "motif_color": "#E8A53A",
-            "line_color": "#E8A53A",
+            "motif_color": "#e8a53a",
+            "line_color": "#e8a53a",
             "width": 80,
             "motif_size": 36,
             "alignment": "center",
@@ -98,8 +98,8 @@
           "type": "button",
           "settings": {
             "label": "Shop bestsellers",
-            "url": "",
-            "alignment": "center",
+            "url": "shopify://collections/best-sellers",
+            "alignment": "start",
             "style": "filled",
             "background_color": "scheme",
             "text_color": "scheme",
@@ -113,8 +113,8 @@
           "type": "button",
           "settings": {
             "label": "Explore collections",
-            "url": "",
-            "alignment": "center",
+            "url": "shopify://collections",
+            "alignment": "start",
             "style": "outline",
             "background_color": "scheme",
             "text_color": "scheme",
@@ -128,7 +128,7 @@
           "type": "floating_motif",
           "settings": {
             "motif": "flower",
-            "color": "#E8A53A",
+            "color": "#e8a53a",
             "width": 120,
             "top": 10,
             "side": 90,
