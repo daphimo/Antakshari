@@ -37,7 +37,7 @@
             {% if block.settings.visible %}
             <div class="festive-brand-story__divider festive-brand-story__divider--{{ block.settings.alignment }}" style="--fbs-divider-width: {{ block.settings.width }}%; --fbs-divider-motif-size: {{ block.settings.motif_size }}px; --fbs-divider-motif-color: {{ block.settings.motif_color }}; --fbs-divider-line-color: {{ block.settings.line_color }}; --fbs-divider-space-before: {{ block.settings.spacing_top }}px; --fbs-divider-space-after: {{ block.settings.spacing_bottom }}px;" {{ block.shopify_attributes }}>
                 <span class="festive-brand-story__divider-line" aria-hidden="true"></span>
-                {% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__divider-icon' %}
+                {% if block.settings.motif_image != blank %}{{ block.settings.motif_image | image_url: width: 240 | image_tag: class: 'festive-brand-story__divider-icon festive-brand-story__divider-image', alt: '', loading: 'lazy' }}{% else %}{% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__divider-icon' %}{% endif %}
                 <span class="festive-brand-story__divider-line" aria-hidden="true"></span>
               </div>
             {% endif %}
@@ -65,7 +65,7 @@
 
           {% when 'floating_motif' %}
             {% if section.settings.show_floating_motifs %}
-            <span class="festive-brand-story__floating-motif{% if block.settings.animate %} festive-brand-story__floating-motif--animated{% endif %}" style="--fbs-motif-color: {{ block.settings.color }}; --fbs-motif-width: {{ block.settings.width }}px; --fbs-motif-height: {{ block.settings.height }}px; --fbs-motif-x: {{ block.settings.position_x }}%; --fbs-motif-y: {{ block.settings.position_y }}%; --fbs-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fbs-motif-rotation: {{ block.settings.rotation }}deg;" aria-hidden="true" {{ block.shopify_attributes }}>{% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__floating-svg' %}</span>
+            <span class="festive-brand-story__floating-motif{% if block.settings.animate %} festive-brand-story__floating-motif--animated{% endif %}" style="--fbs-motif-color: {{ block.settings.color }}; --fbs-motif-width: {{ block.settings.width }}px; --fbs-motif-height: {{ block.settings.height }}px; --fbs-motif-x: {{ block.settings.position_x }}%; --fbs-motif-y: {{ block.settings.position_y }}%; --fbs-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fbs-motif-rotation: {{ block.settings.rotation }}deg;" aria-hidden="true" {{ block.shopify_attributes }}>{% if block.settings.motif_image != blank %}{{ block.settings.motif_image | image_url: width: 480 | image_tag: class: 'festive-brand-story__floating-svg festive-brand-story__floating-image', alt: '', loading: 'lazy' }}{% else %}{% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__floating-svg' %}{% endif %}</span>
             {% endif %}
         {% endcase %}
       {% endfor %}
@@ -215,6 +215,12 @@
           "id": "visible",
           "label": "Show divider",
           "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "motif_image",
+          "label": "Custom motif image",
+          "info": "Upload a transparent PNG. When selected, it replaces the motif above."
         },
         {
           "type": "select",
@@ -1081,6 +1087,12 @@
             }
           ],
           "default": "flower"
+        },
+        {
+          "type": "image_picker",
+          "id": "motif_image",
+          "label": "Custom motif image",
+          "info": "Upload a transparent PNG. When selected, it replaces the motif above."
         },
         {
           "type": "color",

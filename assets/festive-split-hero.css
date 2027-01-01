@@ -73,8 +73,10 @@ festive-split-hero.festive-split-hero {
 .festive-split-hero__divider--right { margin-inline: auto 0; }
 .festive-split-hero__divider-line { flex: 1; height: var(--style-border-width); background: var(--fsh-line-color); }
 .festive-split-hero__divider-motif { flex: 0 0 auto; width: var(--fsh-motif-size); height: var(--fsh-motif-size); color: var(--fsh-motif-color); }
+.festive-split-hero__divider-image { object-fit: contain; }
 .festive-split-hero__floating-motif { position: absolute; z-index: 0; top: var(--fsh-motif-top); inset-inline-start: var(--fsh-motif-side); width: var(--fsh-motif-width); max-width: 35%; color: var(--fsh-motif-color); opacity: var(--fsh-motif-opacity); transform: translate(-50%, -50%) rotate(var(--fsh-motif-rotation)); pointer-events: none; }
 .festive-split-hero__floating-svg { display: block; width: 100%; height: auto; }
+.festive-split-hero__floating-image { height: 100%; object-fit: contain; }
 .festive-split-hero__floating-motif--animate { animation: festive-split-hero-drift 5s ease-in-out infinite alternate; }
 .festive-split-hero__pagination { position: absolute; z-index: 3; inset-inline-start: var(--padding-xl); inset-block-end: var(--padding-xl); display: flex; gap: var(--gap-xs); }
 .festive-split-hero__pagination-button { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; padding: 0; border: 0; border-radius: var(--style-border-radius-50); background: transparent; color: var(--color-white); cursor: pointer; }

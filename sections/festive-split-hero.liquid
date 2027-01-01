@@ -206,10 +206,7 @@
                 {{ block.shopify_attributes }}
               >
                 <span class="festive-split-hero__divider-line"></span>
-                {%- render 'festive-split-hero-motif',
-                  motif: block.settings.motif,
-                  class: 'festive-split-hero__divider-motif'
-                -%}
+                {% if block.settings.motif_image != blank %}{{ block.settings.motif_image | image_url: width: 240 | image_tag: class: 'festive-split-hero__divider-motif festive-split-hero__divider-image', alt: '', loading: 'lazy' }}{% else %}{%- render 'festive-split-hero-motif', motif: block.settings.motif, class: 'festive-split-hero__divider-motif' -%}{% endif %}
                 <span class="festive-split-hero__divider-line"></span>
               </div>
             {% endif %}
@@ -221,10 +218,7 @@
               aria-hidden="true"
               {{ block.shopify_attributes }}
             >
-              {% render 'festive-split-hero-motif',
-                motif: block.settings.motif,
-                class: 'festive-split-hero__floating-svg'
-              %}
+              {% if block.settings.motif_image != blank %}{{ block.settings.motif_image | image_url: width: 600 | image_tag: class: 'festive-split-hero__floating-svg festive-split-hero__floating-image', alt: '', loading: 'lazy' }}{% else %}{% render 'festive-split-hero-motif', motif: block.settings.motif, class: 'festive-split-hero__floating-svg' %}{% endif %}
             </div>
         {% endcase %}
       {% endfor %}
@@ -827,6 +821,12 @@
           "default": true
         },
         {
+          "type": "image_picker",
+          "id": "motif_image",
+          "label": "Custom motif image",
+          "info": "Upload a transparent PNG. When selected, it replaces the motif above."
+        },
+        {
           "type": "select",
           "id": "motif",
           "label": "Motif",
@@ -933,6 +933,12 @@
             }
           ],
           "default": "flower"
+        },
+        {
+          "type": "image_picker",
+          "id": "motif_image",
+          "label": "Custom motif image",
+          "info": "Upload a transparent PNG. When selected, it replaces the motif above."
         },
         {
           "type": "color",
