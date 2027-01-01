@@ -1,0 +1,403 @@
+{{ 'collection-image-grid.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign image_shape = section.settings.image_shape
+%}
+
+<section
+  class="collection-image-grid color-{{ section.settings.color_scheme }}"
+  style="
+    --cig-columns-desktop: {{ section.settings.columns_desktop }};
+    --cig-columns-mobile: {{ section.settings.columns_mobile }};
+    --cig-gap: {{ section.settings.grid_gap }}px;
+    --cig-padding-top: {{ section.settings.padding_top }}px;
+    --cig-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --cig-eyebrow-color: {% if section.settings.eyebrow_color != blank %}{{ section.settings.eyebrow_color }}{% else %}var(--color-foreground-subdued, var(--color-foreground)){% endif %};
+    --cig-eyebrow-size: {{ section.settings.eyebrow_size }}px;
+    --cig-eyebrow-weight: {{ section.settings.eyebrow_weight }};
+    --cig-eyebrow-align: {{ section.settings.eyebrow_alignment }};
+    --cig-heading-color: {% if section.settings.heading_color != blank %}{{ section.settings.heading_color }}{% else %}var(--color-foreground){% endif %};
+    --cig-heading-size: {{ section.settings.heading_size }}px;
+    --cig-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --cig-heading-weight: {{ section.settings.heading_weight }};
+    --cig-heading-align: {{ section.settings.heading_alignment }};
+    --cig-name-color: {% if section.settings.collection_name_color != blank %}{{ section.settings.collection_name_color }}{% else %}var(--color-foreground){% endif %};
+    --cig-name-size: {{ section.settings.collection_name_size }}px;
+    --cig-name-weight: {{ section.settings.collection_name_weight }};
+    --cig-name-align: {{ section.settings.collection_name_alignment }};
+  "
+>
+  <div class="collection-image-grid__inner section section--page-width">
+    {% if section.settings.show_eyebrow and section.settings.eyebrow != blank %}
+      <p class="collection-image-grid__eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h2 class="collection-image-grid__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="collection-image-grid__items collection-image-grid__items--{{ image_shape }}">
+      {% for block in section.blocks %}
+        {% assign selected_collection = block.settings.collection %}
+        {% if selected_collection != blank or request.design_mode %}
+          {% assign collection_image = block.settings.image_override | default: selected_collection.featured_image %}
+          {% assign image_alt = block.settings.image_alt | default: selected_collection.title %}
+          {% assign creative_shape = section.settings.creative_shape %}
+
+          {% if creative_shape == 'random' %}
+            {% assign shape_index = forloop.index0 | modulo: 5 %}
+            {% case shape_index %}
+              {% when 0 %}{% assign creative_shape = 'organic-blob' %}
+              {% when 1 %}{% assign creative_shape = 'arch' %}
+              {% when 2 %}{% assign creative_shape = 'wave' %}
+              {% when 3 %}{% assign creative_shape = 'flower' %}
+              {% else %}{% assign creative_shape = 'diagonal' %}
+            {% endcase %}
+          {% endif %}
+
+          {% capture clip_id %}cig-clip-{{ section.id }}-{{ block.id }}{% endcapture %}
+          <article class="collection-image-grid__item" {{ block.shopify_attributes }}>
+            {% if selected_collection != blank %}
+              <a
+                class="collection-image-grid__image-link"
+                href="{{ selected_collection.url }}"
+                aria-label="{{ selected_collection.title | escape }}"
+              >
+                <div
+                  class="collection-image-grid__media{% if collection_image == blank %} collection-image-grid__media--empty{% endif %}"
+                  {% if image_shape == 'creative' %}style="--cig-clip-path: url(#{{ clip_id }});"{% endif %}
+                >
+                  {% if image_shape == 'creative' %}
+                    <svg class="collection-image-grid__clip-defs" aria-hidden="true" focusable="false">
+                      <defs>
+                        <clipPath id="{{ clip_id }}" clipPathUnits="objectBoundingBox">
+                          {% case creative_shape %}
+                            {% when 'arch' %}
+                              <path d="M .04 1 V .43 C .04 .2 .23 .02 .5 .02 S .96 .2 .96 .43 V 1 Z" />
+                            {% when 'wave' %}
+                              <path d="M 0 .12 C .24 .02 .27 .27 .5 .2 S .76 .05 1 .16 V 1 H 0 Z" />
+                            {% when 'flower' %}
+                              <path d="M .5 0 C .62 .13 .73 .13 .86 .08 C .82 .25 .89 .36 1 .5 C .86 .62 .86 .73 .92 .86 C .75 .82 .64 .89 .5 1 C .38 .86 .27 .86 .14 .92 C .18 .75 .11 .64 0 .5 C .14 .38 .14 .27 .08 .14 C .25 .18 .36 .11 .5 0 Z" />
+                            {% when 'diagonal' %}
+                              <path d="M .08 0 H 1 V .84 L .9 1 H 0 V .16 Z" />
+                            {% else %}
+                              <path d="M .5 .02 C .68 .02 .78 .1 .87 .18 C .98 .28 1 .4 .96 .53 C .93 .67 .85 .78 .72 .87 C .59 .96 .43 1 .3 .94 C .16 .88 .06 .77 .03 .63 C 0 .49 .04 .37 .12 .27 C .21 .16 .34 .02 .5 .02 Z" />
+                          {% endcase %}
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  {% endif %}
+
+                  {% if collection_image != blank %}
+                    {{ collection_image | image_url: width: 1600 | image_tag:
+                      class: 'collection-image-grid__image',
+                      loading: 'lazy',
+                      widths: '320, 480, 640, 800, 1200, 1600',
+                      sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+                      alt: image_alt
+                    }}
+                  {% else %}
+                    <div class="collection-image-grid__placeholder" aria-hidden="true">
+                      {{ 'collection-1' | placeholder_svg_tag: 'collection-image-grid__placeholder-icon' }}
+                    </div>
+                  {% endif %}
+                </div>
+              </a>
+
+              {% if section.settings.show_collection_name %}
+                <h3 class="collection-image-grid__name">
+                  <a href="{{ selected_collection.url }}">{{ selected_collection.title | escape }}</a>
+                </h3>
+              {% endif %}
+            {% else %}
+              <div class="collection-image-grid__media collection-image-grid__media--empty" aria-hidden="true">
+                <div class="collection-image-grid__placeholder">
+                  {{ 'collection-1' | placeholder_svg_tag: 'collection-image-grid__placeholder-icon' }}
+                </div>
+              </div>
+              <p class="collection-image-grid__editor-prompt">Select a collection</p>
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection image grid",
+  "max_blocks": 16,
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_override",
+          "label": "Custom image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Custom image alt text"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_eyebrow",
+      "label": "Show eyebrow",
+      "default": true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Explore our collections",
+      "visible_if": "{{ section.settings.show_eyebrow }}"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow color"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size",
+      "label": "Eyebrow font size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "eyebrow_weight",
+      "label": "Eyebrow font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "eyebrow_alignment",
+      "label": "Eyebrow alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Find your festive favorites"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 20,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 18,
+      "max": 42,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_name",
+      "label": "Show collection name",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "collection_name_color",
+      "label": "Collection name color"
+    },
+    {
+      "type": "range",
+      "id": "collection_name_size",
+      "label": "Collection name font size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "collection_name_weight",
+      "label": "Collection name font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500",
+      "visible_if": "{{ section.settings.show_collection_name }}"
+    },
+    {
+      "type": "select",
+      "id": "collection_name_alignment",
+      "label": "Collection name alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left",
+      "visible_if": "{{ section.settings.show_collection_name }}"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "Collection image shape",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "creative", "label": "Creative" },
+        { "value": "round", "label": "Round" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "landscape", "label": "Landscape" },
+        { "value": "original", "label": "Original" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "creative_shape",
+      "label": "Creative shape style",
+      "options": [
+        { "value": "organic-blob", "label": "Organic blob" },
+        { "value": "arch", "label": "Arch" },
+        { "value": "wave", "label": "Wave" },
+        { "value": "flower", "label": "Flower" },
+        { "value": "diagonal", "label": "Diagonal" },
+        { "value": "random", "label": "Random" }
+      ],
+      "default": "random",
+      "visible_if": "{{ section.settings.image_shape == 'creative' }}"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Collections per row (desktop)",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Collections per row (mobile)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection image grid",
+      "category": "Collections",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

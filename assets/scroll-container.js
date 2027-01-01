@@ -10,7 +10,7 @@ const SQUEEZE_QUERY = window.matchMedia('(min-width: 990px)');
  * @returns {Element} The scroll container element
  */
 function getScrollContainer() {
-  if (SQUEEZE_QUERY.matches) {
+  if (SQUEEZE_QUERY.matches && !window.Shopify?.designMode) {
     return document.querySelector(PAGE_WRAPPER_SELECTOR) ?? document.scrollingElement ?? document.documentElement;
   }
   return document.scrollingElement ?? document.documentElement;
@@ -52,12 +52,12 @@ function scrollTo(options) {
  * `pageshow` fires on every navigation (both bfcache and fresh loads). `popstate` is not
  * used because it doesn't fire for cross-document back navigation.
  */
-if (SQUEEZE_QUERY.matches) {
+if (SQUEEZE_QUERY.matches && !window.Shopify?.designMode) {
   history.scrollRestoration = 'manual';
 }
 
 SQUEEZE_QUERY.addEventListener('change', () => {
-  history.scrollRestoration = SQUEEZE_QUERY.matches ? 'manual' : 'auto';
+  history.scrollRestoration = SQUEEZE_QUERY.matches && !window.Shopify?.designMode ? 'manual' : 'auto';
 });
 
 /**
@@ -72,7 +72,9 @@ function saveScrollPosition() {
   }
 }
 
-window.addEventListener('pagehide', saveScrollPosition);
+if (!window.Shopify?.designMode) {
+  window.addEventListener('pagehide', saveScrollPosition);
+}
 
 /**
  * Restores a saved scroll position onto the current scroll container.
@@ -90,14 +92,16 @@ function restoreSavedScrollTop(savedScrollTop) {
   container.scrollTo({ top: targetScrollTop, behavior: 'instant' });
 }
 
-window.addEventListener('pageshow', () => {
-  const scrollTop = history.state?.scrollTop;
-  if (scrollTop == null) return;
+if (!window.Shopify?.designMode) {
+  window.addEventListener('pageshow', () => {
+    const scrollTop = history.state?.scrollTop;
+    if (scrollTop == null) return;
 
-  requestAnimationFrame(() => {
-    restoreSavedScrollTop(scrollTop);
+    requestAnimationFrame(() => {
+      restoreSavedScrollTop(scrollTop);
+    });
   });
-});
+}
 
 /**
  * Same-document scroll restoration for pushState navigation.
@@ -106,20 +110,22 @@ window.addEventListener('pageshow', () => {
  * pushState navigation (filters, pagination), we patch pushState to auto-save scroll
  * position before each new entry, and restore on popstate (back/forward).
  */
-const originalPushState = history.pushState.bind(history);
-history.pushState = function (state, title, url) {
-  saveScrollPosition();
-  originalPushState(state, title, url);
-};
+if (!window.Shopify?.designMode) {
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (state, title, url) {
+    saveScrollPosition();
+    originalPushState(state, title, url);
+  };
 
-window.addEventListener('popstate', () => {
-  const scrollTop = history.state?.scrollTop;
-  if (scrollTop == null) return;
+  window.addEventListener('popstate', () => {
+    const scrollTop = history.state?.scrollTop;
+    if (scrollTop == null) return;
 
-  requestAnimationFrame(() => {
-    restoreSavedScrollTop(scrollTop);
+    requestAnimationFrame(() => {
+      restoreSavedScrollTop(scrollTop);
+    });
   });
-});
+}
 
 /**
  * Returns the appropriate target for listening to scroll events.
@@ -129,7 +135,7 @@ window.addEventListener('popstate', () => {
  * @returns {EventTarget} The target to call addEventListener('scroll', ...) on
  */
 function getScrollEventTarget() {
-  if (SQUEEZE_QUERY.matches) {
+  if (SQUEEZE_QUERY.matches && !window.Shopify?.designMode) {
     return document.querySelector(PAGE_WRAPPER_SELECTOR) ?? document;
   }
   return document;
@@ -143,7 +149,7 @@ function getScrollEventTarget() {
  * @returns {Element | null} The root option for IntersectionObserver
  */
 function getIntersectionRoot() {
-  if (SQUEEZE_QUERY.matches) {
+  if (SQUEEZE_QUERY.matches && !window.Shopify?.designMode) {
     return document.querySelector(PAGE_WRAPPER_SELECTOR) ?? null;
   }
   return null;

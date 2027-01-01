@@ -1,0 +1,219 @@
+{{ 'festive-brand-story.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign story_image_alt = section.settings.image_alt | default: section.settings.image.alt
+  assign story_image_loading = 'lazy'
+  if section.index == 1
+    assign story_image_loading = 'eager'
+  endif
+-%}
+
+<section
+  id="FestiveBrandStory-{{ section.id }}"
+  class="festive-brand-story color-{{ section.settings.color_scheme }} festive-brand-story--image-{{ section.settings.image_position }}"
+  style="--fbs-image-width: {{ section.settings.image_width }}%; --fbs-min-height: {{ section.settings.minimum_height }}px; --fbs-mobile-image-height: {{ section.settings.mobile_image_height }}px; --fbs-content-x: {{ section.settings.content_padding_horizontal }}px; --fbs-content-y: {{ section.settings.content_padding_vertical }}px; --fbs-bottom-padding: {{ section.settings.bottom_padding }}px; --fbs-content-alignment: {{ section.settings.content_alignment }};"
+>
+  <div class="festive-brand-story__media">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          widths: '1600, 2000, 2400',
+          sizes: '(min-width: 750px) 50vw, 100vw',
+          loading: story_image_loading,
+          alt: story_image_alt,
+          class: 'festive-brand-story__image'
+      }}
+    {% elsif request.design_mode %}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'festive-brand-story__image festive-brand-story__placeholder' }}
+    {% endif %}
+  </div>
+
+  <div class="festive-brand-story__content">
+    <div class="festive-brand-story__content-inner">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'divider' %}
+            {% if block.settings.visible %}
+              {% capture divider_motif_color %}{% render 'festive-brand-story-color', token: block.settings.motif_color %}{% endcapture %}
+              {% capture divider_line_color %}{% render 'festive-brand-story-color', token: block.settings.line_color %}{% endcapture %}
+              <div class="festive-brand-story__divider festive-brand-story__divider--{{ block.settings.alignment }}" style="--fbs-divider-width: {{ block.settings.width }}%; --fbs-divider-motif-size: {{ block.settings.motif_size }}px; --fbs-divider-motif-color: {{ divider_motif_color | strip }}; --fbs-divider-line-color: {{ divider_line_color | strip }}; --fbs-divider-space-before: {{ block.settings.spacing_top }}px; --fbs-divider-space-after: {{ block.settings.spacing_bottom }}px;" {{ block.shopify_attributes }}>
+                <span class="festive-brand-story__divider-line" aria-hidden="true"></span>
+                {% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__divider-icon' %}
+                <span class="festive-brand-story__divider-line" aria-hidden="true"></span>
+              </div>
+            {% endif %}
+
+          {% when 'heading' %}
+            {% capture heading_color %}{% render 'festive-brand-story-color', token: block.settings.text_color %}{% endcapture %}
+            <{{ block.settings.heading_tag }} class="festive-brand-story__heading" style="--fbs-text-color: {{ heading_color | strip }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-max-width: {{ block.settings.max_width }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</{{ block.settings.heading_tag }}>
+
+          {% when 'supporting_heading' %}
+            {% capture supporting_color %}{% render 'festive-brand-story-color', token: block.settings.text_color %}{% endcapture %}
+            <div class="festive-brand-story__supporting-heading" style="--fbs-text-color: {{ supporting_color | strip }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }};" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {% when 'question' %}
+            {% capture question_color %}{% render 'festive-brand-story-color', token: block.settings.text_color %}{% endcapture %}
+            {% capture question_icon_color %}{% render 'festive-brand-story-color', token: block.settings.icon_color %}{% endcapture %}
+            {% capture question_icon_background %}{% render 'festive-brand-story-color', token: block.settings.icon_background %}{% endcapture %}
+            <div class="festive-brand-story__question" style="--fbs-text-color: {{ question_color | strip }}; --fbs-icon-color: {{ question_icon_color | strip }}; --fbs-icon-background: color-mix(in srgb, {{ question_icon_background | strip }} {{ block.settings.icon_background_opacity }}%, var(--color-background)); --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-icon-size: {{ block.settings.icon_size }}px; --fbs-icon-container-size: {{ block.settings.icon_container_size }}px; --fbs-question-gap: {{ block.settings.icon_text_gap }}px; --fbs-text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
+              <span class="festive-brand-story__question-icon" aria-hidden="true">{% render 'festive-brand-story-icon', icon: block.settings.icon, class: 'festive-brand-story__question-svg' %}</span>
+              <span class="festive-brand-story__question-text">{{ block.settings.text }}</span>
+            </div>
+
+          {% when 'brand_heading' %}
+            {% capture brand_heading_color %}{% render 'festive-brand-story-color', token: block.settings.text_color %}{% endcapture %}
+            <{{ block.settings.heading_tag }} class="festive-brand-story__brand-heading" style="--fbs-text-color: {{ brand_heading_color | strip }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }};" {{ block.shopify_attributes }}>{{ block.settings.text }}</{{ block.settings.heading_tag }}>
+
+          {% when 'brand_description' %}
+            {% capture description_color %}{% render 'festive-brand-story-color', token: block.settings.text_color %}{% endcapture %}
+            <div class="festive-brand-story__description rte" style="--fbs-text-color: {{ description_color | strip }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-max-width: {{ block.settings.max_width }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {% when 'highlight' %}
+            {% capture highlight_color %}{% render 'festive-brand-story-color', token: block.settings.text_color %}{% endcapture %}
+            {% capture highlight_background %}{% render 'festive-brand-story-color', token: block.settings.background_color %}{% endcapture %}
+            {% capture highlight_border %}{% render 'festive-brand-story-color', token: block.settings.border_color %}{% endcapture %}
+            <div class="festive-brand-story__highlight{% unless block.settings.show_border %} festive-brand-story__highlight--no-border{% endunless %}" style="--fbs-text-color: {{ highlight_color | strip }}; --fbs-highlight-background: color-mix(in srgb, {{ highlight_background | strip }} {{ block.settings.background_opacity }}%, var(--color-background)); --fbs-highlight-border: {{ highlight_border | strip }}; --fbs-text-align: {{ block.settings.alignment }}; --fbs-font-size: {{ block.settings.font_size }}px; --fbs-mobile-font-size: {{ block.settings.mobile_font_size }}px; --fbs-font-weight: {{ block.settings.font_weight }}; --fbs-line-height: {{ block.settings.line_height | divided_by: 100.0 }}; --fbs-highlight-padding-x: {{ block.settings.padding_horizontal }}px; --fbs-highlight-padding-y: {{ block.settings.padding_vertical }}px; --fbs-highlight-radius: {{ block.settings.border_radius }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {% when 'floating_motif' %}
+            {% if section.settings.show_floating_motifs %}
+              {% capture floating_color %}{% render 'festive-brand-story-color', token: block.settings.color %}{% endcapture %}
+              <span class="festive-brand-story__floating-motif{% if block.settings.animate %} festive-brand-story__floating-motif--animated{% endif %}" style="--fbs-motif-color: {{ floating_color | strip }}; --fbs-motif-width: {{ block.settings.width }}px; --fbs-motif-height: {{ block.settings.height }}px; --fbs-motif-x: {{ block.settings.position_x }}%; --fbs-motif-y: {{ block.settings.position_y }}%; --fbs-motif-opacity: {{ block.settings.opacity | divided_by: 100.0 }}; --fbs-motif-rotation: {{ block.settings.rotation }}deg;" aria-hidden="true" {{ block.shopify_attributes }}>{% render 'festive-brand-story-icon', icon: block.settings.motif, class: 'festive-brand-story__floating-svg' %}</span>
+            {% endif %}
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Festive brand story",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "image_picker", "id": "image", "label": "Lifestyle image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "info": "Leave blank to use the image's alt text." },
+    { "type": "range", "id": "image_width", "label": "Desktop image width", "min": 40, "max": 60, "step": 2, "unit": "%", "default": 50 },
+    { "type": "range", "id": "minimum_height", "label": "Desktop minimum height", "min": 480, "max": 960, "step": 20, "unit": "px", "default": 720 },
+    { "type": "range", "id": "mobile_image_height", "label": "Mobile image height", "min": 240, "max": 560, "step": 20, "unit": "px", "default": 360 },
+    { "type": "select", "id": "content_alignment", "label": "Content vertical alignment", "options": [{ "value": "flex-start", "label": "Top" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Bottom" }], "default": "center" },
+    { "type": "select", "id": "image_position", "label": "Image position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
+    { "type": "range", "id": "bottom_padding", "label": "Section bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "content_padding_horizontal", "label": "Content horizontal padding", "min": 16, "max": 96, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "content_padding_vertical", "label": "Content vertical padding", "min": 24, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "checkbox", "id": "show_floating_motifs", "label": "Show floating motifs", "default": true }
+  ],
+  "blocks": [
+    { "type": "divider", "name": "Motif divider", "settings": [
+      { "type": "checkbox", "id": "visible", "label": "Show divider", "default": true },
+      { "type": "select", "id": "motif", "label": "Motif", "options": [{ "value": "lotus", "label": "Lotus" }, { "value": "flower", "label": "Flower" }, { "value": "mandala", "label": "Mandala" }, { "value": "diya", "label": "Diya" }], "default": "lotus" },
+      { "type": "select", "id": "motif_color", "label": "Motif color", "options": [{ "value": "gold", "label": "Gold accent" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "scheme", "label": "Scheme text" }], "default": "gold" },
+      { "type": "select", "id": "line_color", "label": "Line color", "options": [{ "value": "gold", "label": "Gold accent" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "scheme", "label": "Scheme text" }], "default": "gold" },
+      { "type": "range", "id": "width", "label": "Divider width", "min": 40, "max": 100, "step": 5, "unit": "%", "default": 80 },
+      { "type": "range", "id": "motif_size", "label": "Motif size", "min": 20, "max": 60, "step": 2, "unit": "px", "default": 36 },
+      { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+      { "type": "range", "id": "spacing_top", "label": "Top spacing", "min": 0, "max": 48, "step": 4, "unit": "px", "default": 8 },
+      { "type": "range", "id": "spacing_bottom", "label": "Bottom spacing", "min": 0, "max": 48, "step": 4, "unit": "px", "default": 8 }
+    ] },
+    { "type": "heading", "name": "Main heading", "settings": [
+      { "type": "inline_richtext", "id": "text", "label": "Heading", "default": "Every Festival Has a Story. Make It Yours." },
+      { "type": "select", "id": "heading_tag", "label": "Heading level", "options": [{ "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }], "default": "h2" },
+      { "type": "select", "id": "alignment", "label": "Text alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "scheme", "label": "Scheme text" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }], "default": "scheme" },
+      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 32, "max": 64, "step": 2, "unit": "px", "default": 44 },
+      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 26, "max": 44, "step": 2, "unit": "px", "default": 32 },
+      { "type": "select", "id": "font_weight", "label": "Font weight", "options": [{ "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }], "default": "600" },
+      { "type": "range", "id": "line_height", "label": "Line height", "min": 90, "max": 140, "step": 5, "unit": "%", "default": 110 },
+      { "type": "range", "id": "max_width", "label": "Maximum text width", "min": 320, "max": 880, "step": 20, "unit": "px", "default": 760 }
+    ] },
+    { "type": "supporting_heading", "name": "Supporting heading", "settings": [
+      { "type": "inline_richtext", "id": "text", "label": "Text", "default": "The little things that make a festival special..." },
+      { "type": "select", "id": "alignment", "label": "Text alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "scheme", "label": "Scheme text" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }], "default": "scheme" },
+      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 18, "max": 36, "step": 1, "unit": "px", "default": 24 },
+      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 16, "max": 28, "step": 1, "unit": "px", "default": 20 },
+      { "type": "select", "id": "font_weight", "label": "Font weight", "options": [{ "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }], "default": "500" },
+      { "type": "range", "id": "line_height", "label": "Line height", "min": 110, "max": 160, "step": 5, "unit": "%", "default": 130 }
+    ] },
+    { "type": "question", "name": "Question / feature item", "settings": [
+      { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Add a question or feature" },
+      { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "hanger", "label": "Hanger" }, { "value": "lotus", "label": "Lotus" }, { "value": "temple", "label": "Temple" }, { "value": "family", "label": "Family" }, { "value": "heart", "label": "Heart" }, { "value": "diya", "label": "Diya" }, { "value": "spark", "label": "Spark" }], "default": "lotus" },
+      { "type": "select", "id": "icon_color", "label": "Icon color", "options": [{ "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }, { "value": "scheme", "label": "Scheme text" }], "default": "accent" },
+      { "type": "select", "id": "icon_background", "label": "Icon background color", "options": [{ "value": "gold", "label": "Gold accent" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "scheme", "label": "Scheme text" }], "default": "gold" },
+      { "type": "range", "id": "icon_background_opacity", "label": "Icon background tint", "min": 5, "max": 35, "step": 5, "unit": "%", "default": 15 },
+      { "type": "range", "id": "icon_size", "label": "Icon size", "min": 18, "max": 44, "step": 2, "unit": "px", "default": 28 },
+      { "type": "range", "id": "icon_container_size", "label": "Icon container size", "min": 36, "max": 64, "step": 2, "unit": "px", "default": 48 },
+      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "scheme", "label": "Scheme text" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }], "default": "scheme" },
+      { "type": "select", "id": "alignment", "label": "Text alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "left" },
+      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 15, "max": 24, "step": 1, "unit": "px", "default": 18 },
+      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 14, "max": 20, "step": 1, "unit": "px", "default": 16 },
+      { "type": "select", "id": "font_weight", "label": "Font weight", "options": [{ "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }], "default": "400" },
+      { "type": "range", "id": "line_height", "label": "Line height", "min": 110, "max": 160, "step": 5, "unit": "%", "default": 135 },
+      { "type": "range", "id": "icon_text_gap", "label": "Icon and text gap", "min": 8, "max": 28, "step": 2, "unit": "px", "default": 16 }
+    ] },
+    { "type": "brand_heading", "name": "Brand heading", "settings": [
+      { "type": "inline_richtext", "id": "text", "label": "Heading", "default": "We created Antakshari for exactly these moments." },
+      { "type": "select", "id": "heading_tag", "label": "Heading level", "options": [{ "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }, { "value": "h4", "label": "H4" }], "default": "h3" },
+      { "type": "select", "id": "alignment", "label": "Text alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "scheme", "label": "Scheme text" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }], "default": "scheme" },
+      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 18, "max": 32, "step": 1, "unit": "px", "default": 23 },
+      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 17, "max": 26, "step": 1, "unit": "px", "default": 20 },
+      { "type": "select", "id": "font_weight", "label": "Font weight", "options": [{ "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }], "default": "600" },
+      { "type": "range", "id": "line_height", "label": "Line height", "min": 110, "max": 160, "step": 5, "unit": "%", "default": 130 }
+    ] },
+    { "type": "brand_description", "name": "Brand description", "settings": [
+      { "type": "richtext", "id": "text", "label": "Description", "default": "<p>Antakshari brings modern Indian families together through comfortable celebration wear inspired by India’s rich regional crafts and traditions.</p>" },
+      { "type": "select", "id": "alignment", "label": "Text alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "scheme", "label": "Scheme text" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "gold", "label": "Gold accent" }], "default": "scheme" },
+      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 14, "max": 22, "step": 1, "unit": "px", "default": 17 },
+      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 14, "max": 20, "step": 1, "unit": "px", "default": 15 },
+      { "type": "range", "id": "line_height", "label": "Line height", "min": 120, "max": 180, "step": 5, "unit": "%", "default": 150 },
+      { "type": "range", "id": "max_width", "label": "Maximum content width", "min": 320, "max": 800, "step": 20, "unit": "px", "default": 680 }
+    ] },
+    { "type": "highlight", "name": "Highlighted statement", "settings": [
+      { "type": "richtext", "id": "text", "label": "Statement", "default": "<p>So you can wear your roots, celebrate your heritage, and create memories that your family will cherish for generations.</p>" },
+      { "type": "select", "id": "alignment", "label": "Text alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+      { "type": "select", "id": "text_color", "label": "Text color", "options": [{ "value": "accent", "label": "Terracotta accent" }, { "value": "scheme", "label": "Scheme text" }, { "value": "gold", "label": "Gold accent" }], "default": "accent" },
+      { "type": "select", "id": "background_color", "label": "Background color", "options": [{ "value": "gold", "label": "Gold accent" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "scheme", "label": "Scheme text" }], "default": "gold" },
+      { "type": "range", "id": "background_opacity", "label": "Background tint", "min": 5, "max": 40, "step": 5, "unit": "%", "default": 15 },
+      { "type": "range", "id": "font_size", "label": "Desktop font size", "min": 16, "max": 26, "step": 1, "unit": "px", "default": 19 },
+      { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 15, "max": 22, "step": 1, "unit": "px", "default": 17 },
+      { "type": "select", "id": "font_weight", "label": "Font weight", "options": [{ "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }], "default": "500" },
+      { "type": "range", "id": "line_height", "label": "Line height", "min": 120, "max": 170, "step": 5, "unit": "%", "default": 140 },
+      { "type": "range", "id": "padding_horizontal", "label": "Horizontal padding", "min": 12, "max": 48, "step": 4, "unit": "px", "default": 24 },
+      { "type": "range", "id": "padding_vertical", "label": "Vertical padding", "min": 8, "max": 32, "step": 4, "unit": "px", "default": 16 },
+      { "type": "range", "id": "border_radius", "label": "Corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 16 },
+      { "type": "checkbox", "id": "show_border", "label": "Show border", "default": false },
+      { "type": "select", "id": "border_color", "label": "Border color", "options": [{ "value": "gold", "label": "Gold accent" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "scheme", "label": "Scheme text" }], "default": "gold" }
+    ] },
+    { "type": "floating_motif", "name": "Floating motif", "settings": [
+      { "type": "select", "id": "motif", "label": "Motif", "options": [{ "value": "lotus", "label": "Lotus" }, { "value": "flower", "label": "Flower" }, { "value": "mandala", "label": "Mandala" }, { "value": "diya", "label": "Diya" }], "default": "flower" },
+      { "type": "select", "id": "color", "label": "Motif color", "options": [{ "value": "gold", "label": "Gold accent" }, { "value": "accent", "label": "Terracotta accent" }, { "value": "scheme", "label": "Scheme text" }], "default": "gold" },
+      { "type": "range", "id": "width", "label": "Width", "min": 40, "max": 180, "step": 10, "unit": "px", "default": 100 },
+      { "type": "range", "id": "height", "label": "Height", "min": 40, "max": 180, "step": 10, "unit": "px", "default": 100 },
+      { "type": "range", "id": "opacity", "label": "Opacity", "min": 5, "max": 50, "step": 5, "unit": "%", "default": 15 },
+      { "type": "range", "id": "rotation", "label": "Rotation", "min": -45, "max": 45, "step": 5, "default": 0 },
+      { "type": "range", "id": "position_x", "label": "Horizontal position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 90 },
+      { "type": "range", "id": "position_y", "label": "Vertical position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 10 },
+      { "type": "checkbox", "id": "animate", "label": "Subtle animation", "default": false }
+    ] }
+  ],
+  "max_blocks": 40,
+  "presets": [
+    { "name": "Festive brand story", "category": "Text", "blocks": [
+      { "type": "divider" },
+      { "type": "heading" },
+      { "type": "supporting_heading" },
+      { "type": "question" },
+      { "type": "divider" },
+      { "type": "brand_heading" },
+      { "type": "brand_description" },
+      { "type": "highlight" },
+      { "type": "divider" },
+      { "type": "floating_motif" }
+    ] }
+  ]
+}
+{% endschema %}

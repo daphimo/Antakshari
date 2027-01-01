@@ -1,0 +1,14 @@
+{%- liquid
+  assign motif = motif | default: 'lotus'
+  assign motif_class = class | default: 'festive-split-hero__motif'
+-%}
+<svg class="{{ motif_class }}" viewBox="0 0 64 48" fill="none" aria-hidden="true" focusable="false">
+  {% case motif %}
+    {% when 'flower' %}
+      <path d="M32 5c4 7 4 11 0 16-4-5-4-9 0-16Zm0 38c-4-7-4-11 0-16 4 5 4 9 0 16ZM5 24c7-4 11-4 16 0-5 4-9 4-16 0Zm54 0c-7 4-11 4-16 0 5-4 9-4 16 0ZM13 7c8 2 11 5 12 12-7-1-10-4-12-12Zm38 34c-8-2-11-5-12-12 7 1 10 4 12 12ZM51 7c-2 8-5 11-12 12 1-7 4-10 12-12ZM13 41c2-8 5-11 12-12-1 7-4 10-12 12Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="24" r="4" stroke="currentColor" stroke-width="2.5"/>
+    {% when 'diamond' %}
+      <path d="m32 4 23 20-23 20L9 24 32 4Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 24h46M21 14l11 30 11-30M21 14h22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    {% else %}
+      <path d="M32 43C20 43 12 36 12 27c0-8 8-15 20-22 12 7 20 14 20 22 0 9-8 16-20 16Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 43V12m0 19c-8-1-13-5-16-11m16 21c8-1 13-5 16-11m-16-1c6-1 10-4 13-9m-13 9c-6-1-10-4-13-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  {% endcase %}
+</svg>

@@ -40,6 +40,15 @@ html {
   }
 }
 
+/* Keep the document as the scroll container in the Theme Editor so Shopify's
+   native section selection and preview scroll restoration can reach sections. */
+html.shopify-design-mode,
+html.shopify-design-mode body {
+  height: auto;
+  overflow: visible;
+  scroll-behavior: auto;
+}
+
 html[scroll-lock],
 html[scroll-lock] .page-wrapper {
   overflow: hidden;
@@ -63,6 +72,15 @@ html[scroll-lock] .page-wrapper {
 
   .page-wrapper--drawer-open shopify-account::part(dialog) {
     translate: calc(-1 * var(--theme-drawer-width, var(--sidebar-width)));
+  }
+}
+
+@media (min-width: 990px) {
+  .shopify-design-mode .page-wrapper {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    scroll-behavior: auto;
   }
 }
 

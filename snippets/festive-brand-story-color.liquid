@@ -1,0 +1,6 @@
+{%- case token -%}
+  {%- when 'accent' -%}{{ settings.color_palette.color11 }}
+  {%- when 'gold' -%}{{ settings.color_palette.color15 }}
+  {%- when 'background' -%}var(--color-background)
+  {%- else -%}var(--color-foreground)
+{%- endcase -%}

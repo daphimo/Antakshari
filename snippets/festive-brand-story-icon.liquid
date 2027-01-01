@@ -1,0 +1,21 @@
+{%- assign icon_class = class | default: 'festive-brand-story__icon' -%}
+<svg class="{{ icon_class }}" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+  {% case icon %}
+    {% when 'hanger' %}
+      <path d="M32 15a7 7 0 1 0-7-7m7 7v8L8 41a5 5 0 0 0 3 9h42a5 5 0 0 0 3-9L32 23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    {% when 'temple' %}
+      <path d="M8 55h48M13 55V28h38v27M9 28h46L32 10 9 28Zm10 0v-7m26 7v-7M25 55V41a7 7 0 0 1 14 0v14M20 34h4m16 0h4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    {% when 'family' %}
+      <circle cx="32" cy="17" r="6" stroke="currentColor" stroke-width="2.6"/><circle cx="14" cy="25" r="5" stroke="currentColor" stroke-width="2.6"/><circle cx="50" cy="25" r="5" stroke="currentColor" stroke-width="2.6"/><circle cx="32" cy="36" r="5" stroke="currentColor" stroke-width="2.6"/><path d="M19 55v-5a13 13 0 0 1 26 0v5m-40 0v-5a9 9 0 0 1 12-8m30 0a9 9 0 0 1 12 8v5m-36 0v-6a9 9 0 0 1 18 0v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    {% when 'heart' %}
+      <path d="M32 54 10 33C-2 17 17 4 31 19l1 1 1-1C47 4 66 17 54 33L32 54Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    {% when 'diya' %}
+      <path d="M11 37h42c-3 12-11 18-21 18s-18-6-21-18Zm21-7c-8-7-7-14 0-23 7 9 8 16 0 23Zm-16 1c5-5 10-5 16 0 6-5 11-5 16 0" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    {% when 'spark' %}
+      <path d="M32 5 38 25 58 32 38 39 32 59 26 39 6 32 26 25 32 5Zm20 37 3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    {% when 'flower' %}
+      <path d="M32 6c5 8 5 13 0 18-5-5-5-10 0-18Zm0 52c-5-8-5-13 0-18 5 5 5 10 0 18ZM6 32c8-5 13-5 18 0-5 5-10 5-18 0Zm52 0c-8 5-13 5-18 0 5-5 10-5 18 0ZM13 13c9 1 13 5 14 14-9-1-13-5-14-14Zm38 38c-9-1-13-5-14-14 9 1 13 5 14 14ZM51 13c-1 9-5 13-14 14 1-9 5-13 14-14ZM13 51c1-9 5-13 14-14-1 9-5 13-14 14Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="4" stroke="currentColor" stroke-width="2.4"/>
+    {% else %}
+      <path d="M32 55C20 55 12 48 12 38c0-9 8-17 20-25 12 8 20 16 20 25 0 10-8 17-20 17Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 55V19m0 24c-8-1-13-5-16-11m16 17c8-1 13-5 16-11m-16-1c6-1 10-4 13-9m-13 9c-6-1-10-4-13-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  {% endcase %}
+</svg>

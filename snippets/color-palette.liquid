@@ -235,4 +235,43 @@
     color: var(--color-foreground);
     background-color: var(--color-background);
   }
+
+  {% for scheme in settings.color_schemes %}
+    {% capture scheme_hover_button_background %}
+      {% render 'util-palette-hover-shift', color: scheme.settings.button %}
+    {% endcapture %}
+    {% capture scheme_hover_secondary_background %}
+      {% render 'util-palette-hover-shift', color: scheme.settings.background %}
+    {% endcapture %}
+
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-background-rgb: {{ scheme.settings.background.rgb }};
+      --color-foreground: {{ scheme.settings.text }};
+      --color-foreground-rgb: {{ scheme.settings.text.rgb }};
+      --color-rgb: {{ scheme.settings.text.rgb }};
+      --color-border: {{ scheme.settings.text }};
+      --color-border-rgb: {{ scheme.settings.text.rgb }};
+      --color-primary-button-background: {{ scheme.settings.button }};
+      --color-primary-button-text: {{ scheme.settings.button_label }};
+      --color-primary-button-border: {{ scheme.settings.button }};
+      --color-primary-button-focus-outline: {{ scheme.settings.text }};
+      --color-primary-button-hover-background: {{ scheme_hover_button_background | strip }};
+      --color-primary-button-hover-text: {{ scheme.settings.button_label }};
+      --color-primary-button-hover-border: {{ scheme_hover_button_background | strip }};
+      --color-secondary-button-background: transparent;
+      --color-secondary-button-text: {{ scheme.settings.secondary_button_label }};
+      --color-secondary-button-border: {{ scheme.settings.secondary_button_label }};
+      --color-secondary-button-hover-background: {{ scheme_hover_secondary_background | strip }};
+      --color-secondary-button-hover-text: {{ scheme.settings.text }};
+      --color-secondary-button-hover-border: {{ scheme.settings.secondary_button_label }};
+      --color-shadow: {{ scheme.settings.shadow }};
+      --color-shadow-rgb: {{ scheme.settings.shadow.rgb }};
+
+      {% if scheme.settings.background_gradient != blank %}
+        --gradient-background: {{ scheme.settings.background_gradient }};
+        background-image: var(--gradient-background);
+      {% endif %}
+    }
+  {% endfor %}
 {% endstyle %}
