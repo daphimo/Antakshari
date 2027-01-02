@@ -135,7 +135,7 @@
                   },
                   "blocks": {}
                 },
-                "price_tVjtKg": {
+                "price_DpWjEF": {
                   "type": "price",
                   "settings": {
                     "show_sale_price_first": true,
@@ -156,11 +156,16 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "judge_me_reviews_preview_badge_KRCaQ9": {
+                  "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+                  "settings": {}
                 }
               },
               "block_order": [
                 "text_xrnftG",
-                "price_tVjtKg"
+                "price_DpWjEF",
+                "judge_me_reviews_preview_badge_KRCaQ9"
               ]
             },
             "divider_VJhene": {
