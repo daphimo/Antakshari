@@ -127,6 +127,11 @@
         "type": "shopify://apps/microsoft-clarity/blocks/brandAgents_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
         "disabled": true,
         "settings": {}
+      },
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
@@ -135,10 +140,10 @@
           "background": "#f7f1e3",
           "background_gradient": "",
           "text": "#000000",
-          "button": "#6B1F2A",
+          "button": "#6b1f2a",
           "button_label": "#f7f1e3",
-          "secondary_button_label": "#6B1F2A",
-          "shadow": "#6B1F2A"
+          "secondary_button_label": "#6b1f2a",
+          "shadow": "#6b1f2a"
         }
       },
       "scheme-2": {
