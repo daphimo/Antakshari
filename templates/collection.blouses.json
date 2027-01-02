@@ -15,6 +15,7 @@
         "slide_DMP6e8": {
           "type": "slide",
           "settings": {
+            "padding_bottom": 10,
             "image": "shopify://shop_images/20261230_Hero_Section_Festive_Indian_Family_Celebration.png",
             "alt_text": "Wear Your Roots. Celebrate Together."
           }
@@ -22,6 +23,7 @@
         "slide_kKwRLe": {
           "type": "slide",
           "settings": {
+            "padding_bottom": 10,
             "image": "shopify://shop_images/20261230_Hero_Section_Festive_Indian_Family_Celebration.png",
             "alt_text": "Wear Your Roots. Celebrate Together."
           }
@@ -29,6 +31,7 @@
         "slide_9cGbzC": {
           "type": "slide",
           "settings": {
+            "padding_bottom": 10,
             "image": "shopify://shop_images/20261230_Hero_Section_Festive_Indian_Family_Celebration.png",
             "alt_text": "Wear Your Roots. Celebrate Together."
           }
@@ -36,6 +39,7 @@
         "intro_DiHmhD": {
           "type": "intro",
           "settings": {
+            "padding_bottom": 10,
             "text": "Festive wear for the whole family",
             "alignment": "center",
             "text_color": "#f7f1e3",
@@ -50,6 +54,7 @@
         "heading_Cbb66c": {
           "type": "heading",
           "settings": {
+            "padding_bottom": 10,
             "text": "Wear Your Roots. Celebrate Together.",
             "heading_level": "h1",
             "alignment": "center",
@@ -62,6 +67,7 @@
         "subheading_LJJVjB": {
           "type": "subheading",
           "settings": {
+            "padding_bottom": 10,
             "text": "Every festival deserves to become a family memory.",
             "alignment": "center",
             "text_color": "#000000",
@@ -72,6 +78,7 @@
         "divider_pQjPHL": {
           "type": "divider",
           "settings": {
+            "padding_bottom": 10,
             "enabled": true,
             "motif_image": "shopify://shop_images/lotus-svgrepo-com_f748792c-09b5-4add-a5ed-ec8a1dcfaa84.svg",
             "motif": "lotus",
@@ -86,6 +93,7 @@
         "description_ng4pXF": {
           "type": "description",
           "settings": {
+            "padding_bottom": 10,
             "text": "<p>Comfortable celebration wear for women, men and children, inspired by India's beautiful regional crafts and traditions.</p>",
             "alignment": "center",
             "text_color": "#000000",
@@ -1112,13 +1120,6 @@
     "collection_image_grid_nQRCVY": {
       "type": "collection-image-grid",
       "blocks": {
-        "collection_FtQMYY": {
-          "type": "collection",
-          "settings": {
-            "collection": "navratri-blouses",
-            "image_alt": ""
-          }
-        },
         "collection_gtcaHc": {
           "type": "collection",
           "settings": {
@@ -1126,10 +1127,17 @@
             "image_alt": ""
           }
         },
+        "collection_FtQMYY": {
+          "type": "collection",
+          "settings": {
+            "collection": "work-wear",
+            "image_alt": ""
+          }
+        },
         "collection_QQmirx": {
           "type": "collection",
           "settings": {
-            "collection": "navratri-blouses",
+            "collection": "wedding-blouses",
             "image_alt": ""
           }
         },
@@ -1170,8 +1178,8 @@
         }
       },
       "block_order": [
-        "collection_FtQMYY",
         "collection_gtcaHc",
+        "collection_FtQMYY",
         "collection_QQmirx",
         "collection_cBAVgK",
         "collection_3qJi88",
