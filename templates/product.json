@@ -761,6 +761,288 @@
         "padding-block-end": 0
       }
     },
+    "festive_brand_story_xxL7rR": {
+      "type": "festive-brand-story",
+      "blocks": {
+        "divider_mbjzGq": {
+          "type": "divider",
+          "settings": {
+            "padding_bottom": 10,
+            "visible": true,
+            "motif_image": "shopify://shop_images/lotus-svgrepo-com_f748792c-09b5-4add-a5ed-ec8a1dcfaa84.svg",
+            "motif": "lotus",
+            "motif_color": "{{ settings.color_palette.foreground }}",
+            "line_color": "#6b1f2a",
+            "width": 80,
+            "motif_size": 36,
+            "alignment": "center",
+            "spacing_top": 8,
+            "spacing_bottom": 8
+          }
+        },
+        "heading_XqXqyX": {
+          "type": "heading",
+          "settings": {
+            "padding_bottom": 10,
+            "text": "Every Festival Has a Story. Make It Yours.",
+            "heading_tag": "h2",
+            "alignment": "center",
+            "text_color": "#000000",
+            "font_size": 40,
+            "mobile_font_size": 32,
+            "font_weight": "600",
+            "line_height": 110,
+            "max_width": 760
+          }
+        },
+        "supporting_heading_raJymn": {
+          "type": "supporting_heading",
+          "settings": {
+            "padding_bottom": 10,
+            "text": "The little things that make a festival special...",
+            "alignment": "center",
+            "text_color": "#000000",
+            "font_size": 24,
+            "mobile_font_size": 20,
+            "font_weight": "500",
+            "line_height": 130
+          }
+        },
+        "question_LnBrXP": {
+          "type": "question",
+          "settings": {
+            "padding_bottom": 0,
+            "text": "What should I wear for this festival?",
+            "icon": "lotus",
+            "custom_icon": "shopify://shop_images/hanger-svgrepo-com.svg",
+            "icon_color": "#c56b3e",
+            "icon_background": "{{ settings.color_palette.color8 }}",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "#000000",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "question_AgMFFd": {
+          "type": "question",
+          "settings": {
+            "padding_bottom": 0,
+            "text": "Can I look beautiful and still feel comfortable all day?",
+            "icon": "lotus",
+            "custom_icon": "shopify://shop_images/lotus_inline.svg",
+            "icon_color": "#c56b3e",
+            "icon_background": "{{ settings.color_palette.color8 }}",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "#000000",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "question_npfwyA": {
+          "type": "question",
+          "settings": {
+            "padding_bottom": 0,
+            "text": "Can what I wear reflect our culture and traditions?",
+            "icon": "lotus",
+            "custom_icon": "shopify://shop_images/taj-mahal-india-svgrepo-com.svg",
+            "icon_color": "#c56b3e",
+            "icon_background": "{{ settings.color_palette.color8 }}",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "#000000",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "question_yxgWAH": {
+          "type": "question",
+          "settings": {
+            "padding_bottom": 0,
+            "text": "How do I pass our heritage and traditions on to my children?",
+            "icon": "lotus",
+            "custom_icon": "shopify://shop_images/people-svgrepo-com.svg",
+            "icon_color": "#c56b3e",
+            "icon_background": "{{ settings.color_palette.color8 }}",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "#000000",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "question_mWRR3f": {
+          "type": "question",
+          "settings": {
+            "padding_bottom": 0,
+            "text": "How do we create beautiful memories together as a family?",
+            "icon": "lotus",
+            "custom_icon": "shopify://shop_images/heart-svgrepo-com.svg",
+            "icon_color": "#c56b3e",
+            "icon_background": "{{ settings.color_palette.color8 }}",
+            "icon_background_opacity": 15,
+            "icon_size": 28,
+            "icon_container_size": 48,
+            "text_color": "#000000",
+            "alignment": "left",
+            "font_size": 18,
+            "mobile_font_size": 16,
+            "font_weight": "400",
+            "line_height": 135,
+            "icon_text_gap": 16
+          }
+        },
+        "divider_mqnMaX": {
+          "type": "divider",
+          "settings": {
+            "padding_bottom": 10,
+            "visible": true,
+            "motif_image": "shopify://shop_images/lotus-svgrepo-com_f748792c-09b5-4add-a5ed-ec8a1dcfaa84.svg",
+            "motif": "lotus",
+            "motif_color": "{{ settings.color_palette.foreground }}",
+            "line_color": "#6b1f2a",
+            "width": 80,
+            "motif_size": 36,
+            "alignment": "center",
+            "spacing_top": 8,
+            "spacing_bottom": 8
+          }
+        },
+        "brand_heading_UzH7Px": {
+          "type": "brand_heading",
+          "settings": {
+            "padding_bottom": 10,
+            "text": "We created Antakshari for exactly these moments.",
+            "heading_tag": "h3",
+            "alignment": "center",
+            "text_color": "#000000",
+            "font_size": 23,
+            "mobile_font_size": 20,
+            "font_weight": "600",
+            "line_height": 130
+          }
+        },
+        "brand_description_C3yjGN": {
+          "type": "brand_description",
+          "settings": {
+            "padding_bottom": 10,
+            "text": "<p>Antakshari brings modern Indian families together through comfortable celebration wear inspired by India’s rich regional crafts and traditions.</p>",
+            "alignment": "center",
+            "text_color": "#000000",
+            "font_size": 17,
+            "mobile_font_size": 15,
+            "line_height": 150,
+            "max_width": 680
+          }
+        },
+        "highlight_hy6PTX": {
+          "type": "highlight",
+          "settings": {
+            "padding_bottom": 10,
+            "text": "<p>So you can wear your roots, celebrate your heritage, and create memories that your family will cherish for generations.</p>",
+            "alignment": "center",
+            "text_color": "#6b1f2a",
+            "background_color": "{{ settings.color_palette.color8 }}",
+            "background_opacity": 15,
+            "font_size": 19,
+            "mobile_font_size": 17,
+            "font_weight": "500",
+            "line_height": 140,
+            "padding_horizontal": 24,
+            "padding_vertical": 16,
+            "border_radius": 16,
+            "show_border": false,
+            "border_color": "#000000"
+          }
+        },
+        "divider_HJhNhz": {
+          "type": "divider",
+          "settings": {
+            "padding_bottom": 10,
+            "visible": true,
+            "motif_image": "shopify://shop_images/lotus-svgrepo-com_f748792c-09b5-4add-a5ed-ec8a1dcfaa84.svg",
+            "motif": "lotus",
+            "motif_color": "#6b1f2a",
+            "line_color": "#6b1f2a",
+            "width": 80,
+            "motif_size": 36,
+            "alignment": "center",
+            "spacing_top": 8,
+            "spacing_bottom": 8
+          }
+        },
+        "buttons_DmDtPk": {
+          "type": "buttons",
+          "settings": {
+            "padding_bottom": 0,
+            "alignment": "center",
+            "button_1_label": "Our Story",
+            "button_1_link": "shopify://pages/our-story",
+            "button_1_style": "solid",
+            "button_1_text_color": "#ffffff",
+            "button_1_background_color": "#6b1f2a",
+            "button_2_label": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_text_color": "#6b1f2a",
+            "button_2_background_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "divider_mbjzGq",
+        "heading_XqXqyX",
+        "supporting_heading_raJymn",
+        "question_LnBrXP",
+        "question_AgMFFd",
+        "question_npfwyA",
+        "question_yxgWAH",
+        "question_mWRR3f",
+        "divider_mqnMaX",
+        "brand_heading_UzH7Px",
+        "brand_description_C3yjGN",
+        "highlight_hy6PTX",
+        "divider_HJhNhz",
+        "buttons_DmDtPk"
+      ],
+      "name": "Festive brand story",
+      "settings": {
+        "image": "shopify://shop_images/20261230_Why_we_exist_Image_Mother_and_Daughter_Creating_a_Festive_Rangoli.png",
+        "panel_color": "#f7f1e3",
+        "section_text_color": "#000000",
+        "image_alt": "",
+        "image_width": 50,
+        "minimum_height": 720,
+        "mobile_image_height": 360,
+        "content_alignment": "center",
+        "image_position": "left",
+        "bottom_padding": 24,
+        "content_padding_horizontal": 48,
+        "content_padding_vertical": 56,
+        "show_floating_motifs": true
+      }
+    },
     "product_recommendations_qggXJq": {
       "type": "product-recommendations",
       "blocks": {
@@ -1060,6 +1342,7 @@
   },
   "order": [
     "main",
+    "festive_brand_story_xxL7rR",
     "product_recommendations_qggXJq",
     "17859950095b9d795e"
   ]
